@@ -25,6 +25,10 @@ import (
 
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	// Reemplazamos el logger por defecto para que las librerías que usan
+	// slog.Default() (hoy keyfunc/jwkset al refrescar el JWKS) emitan JSON
+	// a stdout en lugar del texto que trae log/slog por defecto a stderr.
+	slog.SetDefault(logger)
 
 	cfg, err := config.Load()
 	if err != nil {

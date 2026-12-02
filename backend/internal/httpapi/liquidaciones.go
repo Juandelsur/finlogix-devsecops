@@ -12,13 +12,13 @@ const grupoAuditores = "auditores"
 func (a *API) handleLiquidaciones(w http.ResponseWriter, r *http.Request) {
 	token, ok := extraerBearer(r)
 	if !ok {
-		writeError(w, http.StatusUnauthorized, "token de acceso ausente o invalido")
+		writeError(w, http.StatusUnauthorized, "token de acceso ausente o inválido")
 		return
 	}
 
 	identidad, err := a.Verificador.Verificar(r.Context(), token)
 	if err != nil {
-		writeError(w, http.StatusUnauthorized, "token de acceso ausente o invalido")
+		writeError(w, http.StatusUnauthorized, "token de acceso ausente o inválido")
 		return
 	}
 

@@ -26,7 +26,7 @@ type loginResponse struct {
 	TokenType   string `json:"token_type"`
 }
 
-const mensajeCredencialesInvalidas = "usuario, contrasena o codigo de verificacion incorrectos"
+const mensajeCredencialesInvalidas = "usuario, contraseña o código de verificación incorrectos"
 
 func (a *API) handleLogin(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxCuerpoLogin)
@@ -35,12 +35,12 @@ func (a *API) handleLogin(w http.ResponseWriter, r *http.Request) {
 	dec := json.NewDecoder(r.Body)
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "cuerpo de la peticion invalido")
+		writeError(w, http.StatusBadRequest, "cuerpo de la petición inválido")
 		return
 	}
 
 	if req.Usuario == "" || req.Password == "" || !codigoMFAValido.MatchString(req.CodigoMFA) {
-		writeError(w, http.StatusBadRequest, "faltan campos obligatorios o el codigo_mfa no tiene 6 digitos")
+		writeError(w, http.StatusBadRequest, "faltan campos obligatorios o el codigo_mfa no tiene 6 dígitos")
 		return
 	}
 
@@ -54,7 +54,7 @@ func (a *API) handleLogin(w http.ResponseWriter, r *http.Request) {
 		case errors.Is(err, auth.ErrConfiguracionPendiente):
 			writeError(w, http.StatusForbidden, "configuracion_de_cuenta_pendiente")
 		default:
-			writeError(w, http.StatusBadGateway, "no fue posible completar la autenticacion")
+			writeError(w, http.StatusBadGateway, "no fue posible completar la autenticación")
 		}
 		return
 	}

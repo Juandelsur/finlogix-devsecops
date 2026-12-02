@@ -9,12 +9,19 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider/types"
 )
 
+// clienteCognito es el subconjunto del cliente generado por el SDK que
+// usamos; permite probar CognitoAutenticador sin llamar a AWS.
+type clienteCognito interface {
+	InitiateAuth(ctx context.Context, params *cognitoidentityprovider.InitiateAuthInput, optFns ...func(*cognitoidentityprovider.Options)) (*cognitoidentityprovider.InitiateAuthOutput, error)
+	RespondToAuthChallenge(ctx context.Context, params *cognitoidentityprovider.RespondToAuthChallengeInput, optFns ...func(*cognitoidentityprovider.Options)) (*cognitoidentityprovider.RespondToAuthChallengeOutput, error)
+}
+
 // CognitoAutenticador implementa Autenticador contra un User Pool de Amazon
 // Cognito. InitiateAuth y RespondToAuthChallenge son operaciones no
 // autenticadas de Cognito (no evalúan políticas IAM), por lo que el cliente
 // se configura sin credenciales de AWS.
 type CognitoAutenticador struct {
-	Client       *cognitoidentityprovider.Client
+	Client       clienteCognito
 	ClientID     string
 	ClientSecret string
 }
