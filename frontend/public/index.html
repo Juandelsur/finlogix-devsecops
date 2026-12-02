@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LogixPortal — FinLogix Austral SpA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <span class="encabezado__marca">LogixPortal</span>
+    <span class="encabezado__empresa">FinLogix Austral SpA</span>
+  </header>
+
+  <main class="contenido">
+    <section id="vista-login" class="tarjeta">
+      <h1>Iniciar sesión</h1>
+      <form id="form-login" novalidate>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" required />
+
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+        <label for="codigo_mfa">Código de verificación (6 dígitos)</label>
+        <input
+          id="codigo_mfa"
+          name="codigo_mfa"
+          type="text"
+          inputmode="numeric"
+          pattern="\d{6}"
+          maxlength="6"
+          autocomplete="one-time-code"
+          required
+        />
+
+        <button type="submit">Ingresar</button>
+        <p id="login-error" class="mensaje-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="vista-liquidaciones" class="tarjeta" hidden>
+      <div class="liquidaciones__barra">
+        <h1>Liquidaciones</h1>
+        <button id="btn-logout" type="button" class="boton-secundario">Cerrar sesión</button>
+      </div>
+      <p id="liquidaciones-error" class="mensaje-error" role="alert" hidden></p>
+      <table id="tabla-liquidaciones">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Guía de despacho</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

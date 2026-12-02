@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+*.pem
+*.key
+credentials
+.aws/
+**/*_test.go
+bin/

@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light;
+  --color-fondo: #f1f3f6;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1b2430;
+  --color-texto-suave: #5b6878;
+  --color-borde: #d7dce3;
+  --color-primario: #1f3a5f;
+  --color-primario-hover: #16304e;
+  --color-error-fondo: #fdecea;
+  --color-error-texto: #8c2a21;
+  --color-estado-pagada: #1f6f43;
+  --color-estado-pendiente: #8a6d1d;
+  --color-estado-rechazada: #8c2a21;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.encabezado {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 1.1rem 2rem;
+  background: var(--color-primario);
+  color: #ffffff;
+}
+
+.encabezado__marca {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.encabezado__empresa {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.contenido {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+#vista-liquidaciones.tarjeta {
+  max-width: 720px;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+  margin-top: 0.6rem;
+}
+
+input {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+button {
+  margin-top: 1.4rem;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primario);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-primario-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.boton-secundario {
+  margin-top: 0;
+  background: transparent;
+  color: var(--color-primario);
+  border: 1px solid var(--color-borde);
+}
+
+.boton-secundario:hover {
+  background: var(--color-fondo);
+}
+
+.mensaje-error {
+  margin-top: 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: var(--color-error-fondo);
+  color: var(--color-error-texto);
+  font-size: 0.88rem;
+}
+
+.liquidaciones__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.liquidaciones__barra h1 {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+  color: var(--color-texto-suave);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.estado-pagada { color: var(--color-estado-pagada); font-weight: 600; }
+.estado-pendiente { color: var(--color-estado-pendiente); font-weight: 600; }
+.estado-rechazada { color: var(--color-estado-rechazada); font-weight: 600; }
