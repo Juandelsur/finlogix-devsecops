@@ -1,0 +1,102 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/aws/aws-sdk-go-v2/aws"
+	awsconfig "github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider"
+
+	"github.com/MicahParks/keyfunc/v3"
+
+	"github.com/Juandelsur/finlogix-devsecops/backend/internal/auth"
+	"github.com/Juandelsur/finlogix-devsecops/backend/internal/config"
+	"github.com/Juandelsur/finlogix-devsecops/backend/internal/httpapi"
+	"github.com/Juandelsur/finlogix-devsecops/backend/internal/liquidaciones"
+)
+
+func main() {
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+
+	cfg, err := config.Load()
+	if err != nil {
+		logger.Error("configuracion invalida", "error", err.Error())
+		os.Exit(1)
+	}
+
+	api, err := construirAPI(cfg, logger)
+	if err != nil {
+		logger.Error("no fue posible inicializar la API", "error", err.Error())
+		os.Exit(1)
+	}
+
+	servidor := api.NewServidor(":" + cfg.Port)
+
+	go func() {
+		logger.Info("servidor escuchando", "addr", servidor.Addr)
+		if err := servidor.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			logger.Error("error del servidor", "error", err.Error())
+			os.Exit(1)
+		}
+	}()
+
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	<-ctx.Done()
+
+	logger.Info("apagando servidor")
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	if err := servidor.Shutdown(shutdownCtx); err != nil {
+		logger.Error("error al apagar el servidor", "error", err.Error())
+		os.Exit(1)
+	}
+}
+
+func construirAPI(cfg config.Config, logger *slog.Logger) (*httpapi.API, error) {
+	ctx := context.Background()
+
+	// InitiateAuth/RespondToAuthChallenge no evaluan politicas IAM; evitamos
+	// depender de la cadena de credenciales de AWS.
+	awsCfg, err := awsconfig.LoadDefaultConfig(ctx,
+		awsconfig.WithRegion(cfg.AWSRegion),
+		awsconfig.WithCredentialsProvider(aws.AnonymousCredentials{}),
+	)
+	if err != nil {
+		return nil, fmt.Errorf("cargar configuracion de aws: %w", err)
+	}
+
+	cognitoClient := cognitoidentityprovider.NewFromConfig(awsCfg)
+
+	issuer := fmt.Sprintf("https://cognito-idp.%s.amazonaws.com/%s", cfg.AWSRegion, cfg.CognitoUserPoolID)
+	jwksURL := issuer + "/.well-known/jwks.json"
+
+	kf, err := keyfunc.NewDefaultCtx(ctx, []string{jwksURL})
+	if err != nil {
+		return nil, fmt.Errorf("inicializar jwks: %w", err)
+	}
+
+	return &httpapi.API{
+		Autenticador: &auth.CognitoAutenticador{
+			Client:       cognitoClient,
+			ClientID:     cfg.CognitoClientID,
+			ClientSecret: cfg.CognitoClientSecret,
+		},
+		Verificador: &auth.JWTVerificador{
+			Keyfunc:  kf.Keyfunc,
+			Issuer:   issuer,
+			ClientID: cfg.CognitoClientID,
+		},
+		Repositorio: liquidaciones.EnMemoria{},
+		Logger:      logger,
+	}, nil
+}
