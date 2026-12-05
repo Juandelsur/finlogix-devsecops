@@ -1,5 +1,4 @@
 FROM nginxinc/nginx-unprivileged:1.30.6-alpine
-# checkov:skip=CKV_DOCKER_3: la imagen base nginx-unprivileged ya crea y usa el usuario no root "nginx" (uid 101); no se declara USER propio porque no hay nada que cambiar.
 
 # La imagen base trae módulos de nginx que no usamos (geoip, image-filter,
 # njs, xslt) y fija nginx a una version exacta en /etc/apk/world. Quitamos
