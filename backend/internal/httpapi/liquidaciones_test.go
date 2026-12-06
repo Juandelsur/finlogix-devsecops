@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -75,5 +76,33 @@ func TestHandleLiquidaciones_AuditorVeTodas(t *testing.T) {
 	}
 	if len(got) != len(liquidacionesDeTest) {
 		t.Fatalf("len(got) = %d, esperado %d", len(got), len(liquidacionesDeTest))
+	}
+}
+
+func TestHandleLiquidaciones_TokenRevocadoEnCognito(t *testing.T) {
+	verif := fakeVerificador{identidades: map[string]auth.Identidad{
+		"token-revocado": {Username: "transportista01", Grupos: nil},
+	}}
+	api := nuevaAPIDeTestConRevocador(nil, verif, fakeRepositorio{liquidaciones: liquidacionesDeTest}, fakeRevocador{err: auth.ErrTokenRevocado})
+	rec := httptest.NewRecorder()
+
+	api.NewRouter().ServeHTTP(rec, peticionLiquidaciones("token-revocado"))
+
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("status = %d, esperado 401", rec.Code)
+	}
+}
+
+func TestHandleLiquidaciones_CognitoNoDisponible(t *testing.T) {
+	verif := fakeVerificador{identidades: map[string]auth.Identidad{
+		"token-valido": {Username: "transportista01", Grupos: nil},
+	}}
+	api := nuevaAPIDeTestConRevocador(nil, verif, fakeRepositorio{liquidaciones: liquidacionesDeTest}, fakeRevocador{err: errors.New("fallo de red hacia cognito")})
+	rec := httptest.NewRecorder()
+
+	api.NewRouter().ServeHTTP(rec, peticionLiquidaciones("token-valido"))
+
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d, esperado 503", rec.Code)
 	}
 }

@@ -1,9 +1,11 @@
 package httpapi
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
+	"github.com/Juandelsur/finlogix-devsecops/backend/internal/auth"
 	"github.com/Juandelsur/finlogix-devsecops/backend/internal/liquidaciones"
 )
 
@@ -19,6 +21,18 @@ func (a *API) handleLiquidaciones(w http.ResponseWriter, r *http.Request) {
 	identidad, err := a.Verificador.Verificar(r.Context(), token)
 	if err != nil {
 		writeError(w, http.StatusUnauthorized, "token de acceso ausente o inválido")
+		return
+	}
+
+	if err := a.Revocador.Vigente(r.Context(), token); err != nil {
+		if errors.Is(err, auth.ErrTokenRevocado) {
+			writeError(w, http.StatusUnauthorized, "token de acceso ausente o inválido")
+			return
+		}
+		// Fallamos cerrado: si no podemos confirmar con Cognito que el token
+		// sigue vigente, no asumimos autorizacion.
+		a.Logger.ErrorContext(r.Context(), "no fue posible confirmar la vigencia del token", "detalle", err.Error())
+		writeError(w, http.StatusServiceUnavailable, "servicio temporalmente no disponible")
 		return
 	}
 

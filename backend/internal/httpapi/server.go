@@ -13,6 +13,7 @@ import (
 type API struct {
 	Autenticador auth.Autenticador
 	Verificador  auth.Verificador
+	Revocador    auth.Revocador
 	Repositorio  liquidaciones.Repositorio
 	Logger       *slog.Logger
 }

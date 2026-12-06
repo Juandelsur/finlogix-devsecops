@@ -42,10 +42,25 @@ func (f fakeRepositorio) Listar(ctx context.Context) ([]liquidaciones.Liquidacio
 	return f.liquidaciones, nil
 }
 
+// fakeRevocador, con su valor por defecto (err nil), representa un token
+// vigente en Cognito.
+type fakeRevocador struct {
+	err error
+}
+
+func (f fakeRevocador) Vigente(ctx context.Context, accessToken string) error {
+	return f.err
+}
+
 func nuevaAPIDeTest(auten auth.Autenticador, verif auth.Verificador, repo liquidaciones.Repositorio) *API {
+	return nuevaAPIDeTestConRevocador(auten, verif, repo, fakeRevocador{})
+}
+
+func nuevaAPIDeTestConRevocador(auten auth.Autenticador, verif auth.Verificador, repo liquidaciones.Repositorio, revocador auth.Revocador) *API {
 	return &API{
 		Autenticador: auten,
 		Verificador:  verif,
+		Revocador:    revocador,
 		Repositorio:  repo,
 		Logger:       loggerSilencioso(),
 	}

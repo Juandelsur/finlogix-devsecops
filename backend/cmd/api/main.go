@@ -129,6 +129,9 @@ func construirAPI(cfg config.Config, logger *slog.Logger) (*httpapi.API, error) 
 			Issuer:   issuer,
 			ClientID: cfg.CognitoClientID,
 		},
+		Revocador: &auth.CognitoRevocador{
+			Client: cognitoClient,
+		},
 		Repositorio: liquidaciones.EnMemoria{},
 		Logger:      logger,
 	}, nil

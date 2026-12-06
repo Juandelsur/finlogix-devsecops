@@ -14,6 +14,14 @@ var (
 	ErrCredencialesInvalidas  = errors.New("credenciales invalidas")
 	ErrConfiguracionPendiente = errors.New("configuracion de cuenta pendiente")
 	ErrCognito                = errors.New("error inesperado del proveedor de identidad")
+
+	// ErrTokenRevocado indica que Cognito rechazo explicitamente el access
+	// token (por ejemplo, tras un GlobalSignOut).
+	ErrTokenRevocado = errors.New("token revocado")
+	// ErrProveedorNoDisponible indica que no fue posible consultar a Cognito
+	// si el token sigue vigente; se trata como fallo cerrado (503), no como
+	// autorizacion implicita.
+	ErrProveedorNoDisponible = errors.New("proveedor de identidad no disponible")
 )
 
 // TokensResult son los tokens devueltos tras un login exitoso. No incluimos
@@ -49,4 +57,12 @@ func (i Identidad) EnGrupo(grupo string) bool {
 // Verificador resuelve la identidad asociada a un token de acceso.
 type Verificador interface {
 	Verificar(ctx context.Context, token string) (Identidad, error)
+}
+
+// Revocador confirma ante el proveedor de identidad que un access token
+// sigue vigente. La verificacion local del JWT no refleja una revocacion
+// posterior a su emision (por ejemplo, un GlobalSignOut); por eso se
+// consulta a Cognito de forma adicional.
+type Revocador interface {
+	Vigente(ctx context.Context, accessToken string) error
 }
