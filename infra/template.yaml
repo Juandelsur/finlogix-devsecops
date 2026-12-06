@@ -1,0 +1,539 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  FinLogix Austral SpA - LogixPortal / LogixPay-API. Red multi-AZ, ALB publico
+  y computo endurecido (iteracion 4a). Cognito, Secrets Manager, S3 y
+  CloudTrail se agregan en la iteracion 4b.
+
+Parameters:
+  ImagenBackend:
+    Type: String
+    Description: Imagen de LogixPay-API en GHCR, con etiqueta.
+    Default: ghcr.io/juandelsur/finlogix-backend:latest
+
+  ImagenFrontend:
+    Type: String
+    Description: Imagen de LogixPortal en GHCR, con etiqueta.
+    Default: ghcr.io/juandelsur/finlogix-frontend:latest
+
+  TipoInstancia:
+    Type: String
+    Description: Tipo de instancia EC2 para los nodos de aplicacion.
+    Default: t3.micro
+    AllowedValues:
+      - t2.micro
+      - t3.micro
+      - t3.small
+
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+
+  # ---------------------------------------------------------------------
+  # Red
+  # ---------------------------------------------------------------------
+
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: finlogix-vpc
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: finlogix-igw
+
+  VpcGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  SubnetAlbA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.0.0/24
+      AvailabilityZone: us-east-1a
+      Tags:
+        - Key: Name
+          Value: finlogix-subnet-alb-a
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            - W3010 # Proyecto fijado a us-east-1 (restriccion del Lab); us-east-1a/1b son requisito explicito.
+
+  SubnetAlbB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: us-east-1b
+      Tags:
+        - Key: Name
+          Value: finlogix-subnet-alb-b
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            - W3010 # Proyecto fijado a us-east-1 (restriccion del Lab); us-east-1a/1b son requisito explicito.
+
+  SubnetAppA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.10.0/24
+      AvailabilityZone: us-east-1a
+      # Sin NAT en esta fase: las instancias necesitan IP publica propia
+      # para resolver y descargar las imagenes desde GHCR.
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: finlogix-subnet-app-a
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            - W3010 # Proyecto fijado a us-east-1 (restriccion del Lab); us-east-1a/1b son requisito explicito.
+
+  SubnetAppB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.11.0/24
+      AvailabilityZone: us-east-1b
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: finlogix-subnet-app-b
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            - W3010 # Proyecto fijado a us-east-1 (restriccion del Lab); us-east-1a/1b son requisito explicito.
+
+  RouteTablePublica:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - Key: Name
+          Value: finlogix-rt-publica
+
+  RutaPublicaDefault:
+    Type: AWS::EC2::Route
+    DependsOn: VpcGatewayAttachment
+    Properties:
+      RouteTableId: !Ref RouteTablePublica
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  AsociacionRutaAlbA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SubnetAlbA
+      RouteTableId: !Ref RouteTablePublica
+
+  AsociacionRutaAlbB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SubnetAlbB
+      RouteTableId: !Ref RouteTablePublica
+
+  AsociacionRutaAppA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SubnetAppA
+      RouteTableId: !Ref RouteTablePublica
+
+  AsociacionRutaAppB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SubnetAppB
+      RouteTableId: !Ref RouteTablePublica
+
+  # ---------------------------------------------------------------------
+  # Security Groups encadenados
+  # ---------------------------------------------------------------------
+
+  SgAlb:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SG del ALB publico de LogixPortal/LogixPay-API
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: HTTP publico
+      # Sin reglas inline de salida: se agregan como recursos separados
+      # (SgAlbEgressFrontend/Backend) para evitar una referencia circular
+      # con SgApp. Esta lista vacia anula el egress "allow all" por defecto.
+      SecurityGroupEgress: []
+      Tags:
+        - Key: Name
+          Value: finlogix-sg-alb
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_260"
+            comment: "El ALB es el frente publico del sistema; debe aceptar HTTP 80 desde cualquier origen por diseno."
+
+  SgApp:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SG de las instancias de aplicacion (frontend+backend)
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8080
+          ToPort: 8080
+          SourceSecurityGroupId: !Ref SgAlb
+          Description: Frontend, solo desde el ALB
+        - IpProtocol: tcp
+          FromPort: 8081
+          ToPort: 8081
+          SourceSecurityGroupId: !Ref SgAlb
+          Description: Backend, solo desde el ALB
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS saliente (pull de imagenes GHCR, llamadas a AWS)
+      Tags:
+        - Key: Name
+          Value: finlogix-sg-app
+
+  SgAlbEgressFrontend:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref SgAlb
+      IpProtocol: tcp
+      FromPort: 8080
+      ToPort: 8080
+      DestinationSecurityGroupId: !Ref SgApp
+      Description: Hacia el frontend
+
+  SgAlbEgressBackend:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref SgAlb
+      IpProtocol: tcp
+      FromPort: 8081
+      ToPort: 8081
+      DestinationSecurityGroupId: !Ref SgApp
+      Description: Hacia el backend
+
+  # ---------------------------------------------------------------------
+  # ALB
+  # ---------------------------------------------------------------------
+
+  ApplicationLoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: finlogix-alb
+      Scheme: internet-facing
+      Type: application
+      SecurityGroups:
+        - !Ref SgAlb
+      Subnets:
+        - !Ref SubnetAlbA
+        - !Ref SubnetAlbB
+      LoadBalancerAttributes:
+        - Key: routing.http.drop_invalid_header_fields.enabled
+          Value: "true"
+      Tags:
+        - Key: Name
+          Value: finlogix-alb
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_150"
+            comment: "deletion_protection queda apagado mientras el stack se recrea entre las iteraciones 4a-4b-5; se evaluara antes de un corte a produccion real."
+          - id: "CKV_AWS_91"
+            comment: "Los access logs del ALB requieren un bucket S3, que se crea en la iteracion 4b (el bucket de CloudTrail/evidencias); se conecta en esa iteracion."
+
+  TargetGroupFrontend:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: finlogix-tg-frontend
+      VpcId: !Ref Vpc
+      Protocol: HTTP
+      Port: 8080
+      TargetType: instance
+      HealthCheckProtocol: HTTP
+      HealthCheckPath: /
+      # Intervalo de 10s y umbral de 2 detectan un nodo caido en ~20s;
+      # deregistration_delay bajo evita retener conexiones durante el
+      # failover hacia el nodo sano de la otra AZ.
+      HealthCheckIntervalSeconds: 10
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 2
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: "15"
+      Targets:
+        - Id: !Ref InstanceAppA
+          Port: 8080
+        - Id: !Ref InstanceAppB
+          Port: 8080
+      Tags:
+        - Key: Name
+          Value: finlogix-tg-frontend
+
+  TargetGroupBackend:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: finlogix-tg-backend
+      VpcId: !Ref Vpc
+      Protocol: HTTP
+      Port: 8081
+      TargetType: instance
+      HealthCheckProtocol: HTTP
+      HealthCheckPath: /health
+      HealthCheckIntervalSeconds: 10
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 2
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: "15"
+      Targets:
+        - Id: !Ref InstanceAppA
+          Port: 8081
+        - Id: !Ref InstanceAppB
+          Port: 8081
+      Tags:
+        - Key: Name
+          Value: finlogix-tg-backend
+
+  HttpListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref ApplicationLoadBalancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroupFrontend
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_2"
+            comment: "Sin certificado ACM ni dominio propio en esta fase del laboratorio; el listener queda en HTTP:80. TLS se evaluara cuando exista un dominio para emitir el certificado."
+          - id: "CKV_AWS_103"
+            comment: "Misma causa que CKV_AWS_2: sin TLS en esta fase no hay version minima de TLS que exigir."
+
+  ListenerRuleApi:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref HttpListener
+      Priority: 1
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /api/*
+              - /health
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroupBackend
+
+  # ---------------------------------------------------------------------
+  # Computo
+  # ---------------------------------------------------------------------
+
+  AppLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: finlogix-app-lt
+      LaunchTemplateData:
+        ImageId: !Ref AmiId
+        InstanceType: !Ref TipoInstancia
+        IamInstanceProfile:
+          Name: LabInstanceProfile
+        SecurityGroupIds:
+          - !Ref SgApp
+        Monitoring:
+          Enabled: true
+        MetadataOptions:
+          HttpEndpoint: enabled
+          HttpTokens: required
+          HttpPutResponseHopLimit: 1
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              VolumeSize: 20
+              VolumeType: gp3
+              Encrypted: true
+              DeleteOnTermination: true
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - Key: Name
+                Value: finlogix-app
+          - ResourceType: volume
+            Tags:
+              - Key: Name
+                Value: finlogix-app-vol
+        UserData:
+          Fn::Base64:
+            Fn::Join:
+              - ""
+              - - !Sub |
+                    #!/bin/bash
+                    IMAGEN_BACKEND="${ImagenBackend}"
+                    IMAGEN_FRONTEND="${ImagenFrontend}"
+                - |
+
+                  dnf install -y docker
+                  systemctl enable --now docker
+
+                  TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+                  INSTANCE_ID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+                  REGION=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/region)
+
+                  # La instancia descubre su propio stack/logical-id por las
+                  # tags que CloudFormation asigna automaticamente, para que
+                  # ambos nodos comparten un unico UserData sin duplicarlo.
+                  STACK_NAME=$(aws ec2 describe-tags --region "$REGION" --filters "Name=resource-id,Values=$INSTANCE_ID" "Name=key,Values=aws:cloudformation:stack-name" --query 'Tags[0].Value' --output text)
+                  LOGICAL_ID=$(aws ec2 describe-tags --region "$REGION" --filters "Name=resource-id,Values=$INSTANCE_ID" "Name=key,Values=aws:cloudformation:logical-id" --query 'Tags[0].Value' --output text)
+
+                  pull_con_reintentos() {
+                    for i in $(seq 1 10); do
+                      if docker pull "$1"; then
+                        return 0
+                      fi
+                      sleep 10
+                    done
+                    return 1
+                  }
+
+                  pull_con_reintentos "$IMAGEN_FRONTEND"
+                  pull_con_reintentos "$IMAGEN_BACKEND"
+
+                  docker run -d \
+                    --name frontend \
+                    --restart unless-stopped \
+                    --read-only \
+                    --cap-drop ALL \
+                    --security-opt no-new-privileges \
+                    --tmpfs /tmp \
+                    --tmpfs /var/cache/nginx \
+                    --tmpfs /var/run \
+                    --log-driver json-file \
+                    --log-opt max-size=10m \
+                    --log-opt max-file=3 \
+                    -p 8080:8080 \
+                    "$IMAGEN_FRONTEND"
+
+                  # Valores de Cognito provisionales: la iteracion 4b crea el
+                  # User Pool real y estos pasan a venir de SSM/Secrets
+                  # Manager. Hasta entonces, /health y el frontend igual
+                  # quedan operativos; login y liquidaciones no.
+                  docker run -d \
+                    --name backend \
+                    --restart unless-stopped \
+                    --read-only \
+                    --cap-drop ALL \
+                    --security-opt no-new-privileges \
+                    --log-driver json-file \
+                    --log-opt max-size=10m \
+                    --log-opt max-file=3 \
+                    -p 8081:8080 \
+                    -e PORT=8080 \
+                    -e AWS_REGION="$REGION" \
+                    -e COGNITO_USER_POOL_ID=PROVISIONAL_HASTA_4B \
+                    -e COGNITO_CLIENT_ID=PROVISIONAL_HASTA_4B \
+                    -e COGNITO_CLIENT_SECRET=PROVISIONAL_HASTA_4B \
+                    "$IMAGEN_BACKEND"
+
+                  READY=0
+                  for i in $(seq 1 30); do
+                    if curl -fs http://127.0.0.1:8080/ >/dev/null 2>&1 && curl -fs http://127.0.0.1:8081/health >/dev/null 2>&1; then
+                      READY=1
+                      break
+                    fi
+                    sleep 10
+                  done
+
+                  if [ "$READY" -eq 1 ]; then
+                    STATUS=SUCCESS
+                  else
+                    STATUS=FAILURE
+                  fi
+
+                  aws cloudformation signal-resource --region "$REGION" --stack-name "$STACK_NAME" --logical-resource-id "$LOGICAL_ID" --unique-id "$INSTANCE_ID" --status "$STATUS"
+
+  InstanceAppA:
+    Type: AWS::EC2::Instance
+    CreationPolicy:
+      ResourceSignal:
+        Count: 1
+        Timeout: PT10M
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref AppLaunchTemplate
+        Version: !GetAtt AppLaunchTemplate.LatestVersionNumber
+      SubnetId: !Ref SubnetAppA
+      Tags:
+        - Key: Name
+          Value: finlogix-app-a
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_88"
+            comment: "Sin NAT Gateway en esta fase: la instancia necesita IP publica propia para descargar las imagenes desde GHCR. El SG de aplicacion solo acepta entrada desde el SG del ALB."
+
+  InstanceAppB:
+    Type: AWS::EC2::Instance
+    CreationPolicy:
+      ResourceSignal:
+        Count: 1
+        Timeout: PT10M
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref AppLaunchTemplate
+        Version: !GetAtt AppLaunchTemplate.LatestVersionNumber
+      SubnetId: !Ref SubnetAppB
+      Tags:
+        - Key: Name
+          Value: finlogix-app-b
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_88"
+            comment: "Sin NAT Gateway en esta fase: la instancia necesita IP publica propia para descargar las imagenes desde GHCR. El SG de aplicacion solo acepta entrada desde el SG del ALB."
+
+Outputs:
+  AlbDnsName:
+    Description: DNS publico del ALB
+    Value: !GetAtt ApplicationLoadBalancer.DNSName
+
+  InstanceAppAId:
+    Description: ID de la instancia de aplicacion en us-east-1a
+    Value: !Ref InstanceAppA
+
+  InstanceAppAPublicIp:
+    Description: IP publica de la instancia en us-east-1a
+    Value: !GetAtt InstanceAppA.PublicIp
+
+  InstanceAppBId:
+    Description: ID de la instancia de aplicacion en us-east-1b
+    Value: !Ref InstanceAppB
+
+  InstanceAppBPublicIp:
+    Description: IP publica de la instancia en us-east-1b
+    Value: !GetAtt InstanceAppB.PublicIp
