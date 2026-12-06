@@ -1,8 +1,9 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >
-  FinLogix Austral SpA - LogixPortal / LogixPay-API. Red multi-AZ, ALB publico
-  y computo endurecido (iteracion 4a). Cognito, Secrets Manager, S3 y
-  CloudTrail se agregan en la iteracion 4b.
+  FinLogix Austral SpA - LogixPortal / LogixPay-API. Red multi-AZ, ALB
+  publico y computo endurecido (iteracion 4a), Cognito, Secrets Manager y
+  almacenamiento de la aplicacion (iteracion 4b). El trail y el bucket de
+  auditoria viven en el stack separado finlogix-auditoria.
 
 Parameters:
   ImagenBackend:
@@ -27,6 +28,25 @@ Parameters:
   AmiId:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+  ProteccionBorradoCognito:
+    Type: String
+    Description: >
+      Proteccion contra borrado del User Pool. En el Lab el stack finlogix se
+      recrea seguido y ACTIVE bloquearia el delete-user-pool; en produccion
+      debe ir ACTIVE.
+    Default: INACTIVE
+    AllowedValues:
+      - ACTIVE
+      - INACTIVE
+
+  LabRoleUniqueId:
+    Type: String
+    Description: >
+      RoleId fijo de LabRole en esta cuenta (no se crea ni se modifica el
+      rol; solo se referencia su identificador unico, estable durante toda
+      la vida del rol) para acotar por aws:userid las politicas de bucket.
+    Default: AROA2DB4WOJ23KV2CEO76
 
 Resources:
 
@@ -236,11 +256,224 @@ Resources:
       Description: Hacia el backend
 
   # ---------------------------------------------------------------------
+  # Identidad y secretos
+  # ---------------------------------------------------------------------
+
+  CognitoUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: finlogix-usuarios
+      UserPoolTier: ESSENTIALS
+      DeletionProtection: !Ref ProteccionBorradoCognito
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: admin_only
+            Priority: 1
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 10
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          PasswordHistorySize: 5
+          TemporaryPasswordValidityDays: 3
+      MfaConfiguration: "ON"
+      EnabledMfas:
+        - SOFTWARE_TOKEN_MFA
+      UsernameConfiguration:
+        CaseSensitive: false
+      # Sin DeviceConfiguration: el seguimiento de dispositivos queda
+      # desactivado al no declararlo.
+      UserPoolTags:
+        Name: finlogix-usuarios
+
+  GrupoTransportistas:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref CognitoUserPool
+      GroupName: transportistas
+
+  GrupoClientes:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref CognitoUserPool
+      GroupName: clientes
+
+  GrupoAuditores:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref CognitoUserPool
+      GroupName: auditores
+
+  CognitoAppClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: finlogix-app-client
+      UserPoolId: !Ref CognitoUserPool
+      GenerateSecret: true
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 12
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: hours
+      AuthSessionValidity: 3
+
+  SecretoCognitoClient:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: finlogix/cognito/app-client-secret
+      Description: Client secret del app client de Cognito (LogixPay-API).
+      SecretString: !GetAtt CognitoAppClient.ClientSecret
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_149"
+            comment: "Se usa la llave administrada aws/secretsmanager; una CMK dedicada y la rotacion automatica quedan pendientes (riesgo residual documentado en CLAUDE.md)."
+
+  # ---------------------------------------------------------------------
+  # Almacenamiento de la aplicacion
+  # ---------------------------------------------------------------------
+
+  BucketLogs:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub finlogix-logs-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Name
+          Value: finlogix-logs
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_18"
+            comment: "Es el destino final de los logs (ALB + acceso del bucket de artefactos); no tiene sentido que se loguee a si mismo."
+
+  BucketLogsPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketLogs
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ExigirTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt BucketLogs.Arn
+              - !Sub "${BucketLogs.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+          - Sid: PermitirAccessLogsDelAlb
+            Effect: Allow
+            Principal:
+              # Cuenta de entrega de logs de Elastic Load Balancing para la
+              # region us-east-1 (valor fijo documentado por AWS; no es un
+              # recurso de esta cuenta).
+              AWS: "arn:aws:iam::127311923021:root"
+            Action: s3:PutObject
+            Resource: !Sub "${BucketLogs.Arn}/alb/AWSLogs/${AWS::AccountId}/*"
+          - Sid: PermitirAccessLogsDeArtefactos
+            Effect: Allow
+            Principal:
+              Service: logging.s3.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub "${BucketLogs.Arn}/s3-artefactos/*"
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref "AWS::AccountId"
+              ArnLike:
+                # ARN construido como cadena (no via GetAtt) para no crear
+                # una dependencia circular entre BucketLogs y BucketArtefactos.
+                aws:SourceArn: !Sub "arn:aws:s3:::finlogix-artefactos-${AWS::AccountId}"
+
+  BucketArtefactos:
+    Type: AWS::S3::Bucket
+    DependsOn: BucketLogsPolicy
+    Properties:
+      BucketName: !Sub finlogix-artefactos-${AWS::AccountId}
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LoggingConfiguration:
+        DestinationBucketName: !Ref BucketLogs
+        LogFilePrefix: s3-artefactos/
+      Tags:
+        - Key: Name
+          Value: finlogix-artefactos
+
+  BucketArtefactosPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketArtefactos
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ExigirTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt BucketArtefactos.Arn
+              - !Sub "${BucketArtefactos.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+          - Sid: DenegarAccionesDestructivasDesdeInstancias
+            Effect: Deny
+            Principal: "*"
+            Action:
+              - s3:DeleteBucket
+              - s3:DeleteObjectVersion
+              - s3:PutBucketPolicy
+            Resource:
+              - !GetAtt BucketArtefactos.Arn
+              - !Sub "${BucketArtefactos.Arn}/*"
+            Condition:
+              StringLike:
+                aws:userid:
+                  # Cubre tanto la sesion propia del instance profile
+                  # (nombre de sesion = ID de instancia) como la sesion
+                  # restringida que lee el secreto de Cognito.
+                  - !Sub "${LabRoleUniqueId}:i-*"
+                  - !Sub "${LabRoleUniqueId}:finlogix-carga-*"
+
+  # ---------------------------------------------------------------------
   # ALB
   # ---------------------------------------------------------------------
 
   ApplicationLoadBalancer:
     Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    DependsOn: BucketLogsPolicy
     Properties:
       Name: finlogix-alb
       Scheme: internet-facing
@@ -253,6 +486,12 @@ Resources:
       LoadBalancerAttributes:
         - Key: routing.http.drop_invalid_header_fields.enabled
           Value: "true"
+        - Key: access_logs.s3.enabled
+          Value: "true"
+        - Key: access_logs.s3.bucket
+          Value: !Ref BucketLogs
+        - Key: access_logs.s3.prefix
+          Value: alb
       Tags:
         - Key: Name
           Value: finlogix-alb
@@ -261,8 +500,6 @@ Resources:
         skip:
           - id: "CKV_AWS_150"
             comment: "deletion_protection queda apagado mientras el stack se recrea entre las iteraciones 4a-4b-5; se evaluara antes de un corte a produccion real."
-          - id: "CKV_AWS_91"
-            comment: "Los access logs del ALB requieren un bucket S3, que se crea en la iteracion 4b (el bucket de CloudTrail/evidencias); se conecta en esa iteracion."
 
   TargetGroupFrontend:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
@@ -396,9 +633,13 @@ Resources:
                     #!/bin/bash
                     IMAGEN_BACKEND="${ImagenBackend}"
                     IMAGEN_FRONTEND="${ImagenFrontend}"
+                    COGNITO_USER_POOL_ID="${CognitoUserPool}"
+                    COGNITO_CLIENT_ID="${CognitoAppClient}"
+                    SECRET_ARN="${SecretoCognitoClient}"
+                    LAB_ROLE_ARN="arn:aws:iam::${AWS::AccountId}:role/LabRole"
                 - |
 
-                  dnf install -y docker
+                  dnf install -y docker jq
                   systemctl enable --now docker
 
                   TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
@@ -439,10 +680,32 @@ Resources:
                     -p 8080:8080 \
                     "$IMAGEN_FRONTEND"
 
-                  # Valores de Cognito provisionales: la iteracion 4b crea el
-                  # User Pool real y estos pasan a venir de SSM/Secrets
-                  # Manager. Hasta entonces, /health y el frontend igual
-                  # quedan operativos; login y liquidaciones no.
+                  # Dejamos un script reutilizable que repite exactamente la
+                  # misma sesion acotada (asumir LabRole con una politica de
+                  # sesion que solo permite leer este secreto). Lo usamos a
+                  # continuacion para el arranque del backend, y queda
+                  # disponible a demanda para la Prueba 3 de la iteracion 6.
+                  cat > /usr/local/bin/finlogix-sesion-restringida <<EOF
+                  #!/bin/bash
+                  SECRET_ARN="$SECRET_ARN"
+                  LAB_ROLE_ARN="$LAB_ROLE_ARN"
+                  TOKEN=\$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+                  INSTANCE_ID=\$(curl -s -H "X-aws-ec2-metadata-token: \$TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+                  POLICY="{\\"Version\\":\\"2012-10-17\\",\\"Statement\\":[{\\"Effect\\":\\"Allow\\",\\"Action\\":\\"secretsmanager:GetSecretValue\\",\\"Resource\\":\\"\$SECRET_ARN\\"}]}"
+                  aws sts assume-role --role-arn "\$LAB_ROLE_ARN" --role-session-name "finlogix-carga-\$INSTANCE_ID" --policy "\$POLICY" --output json
+                  EOF
+                  chmod 755 /usr/local/bin/finlogix-sesion-restringida
+
+                  # Sesion acotada para leer el client secret real de Cognito:
+                  # las credenciales anchas del instance profile nunca se
+                  # usan para esto, y nunca llegan a los contenedores (hop
+                  # limit 1 de IMDSv2 ya los deja sin acceso a IMDS).
+                  CRED_JSON=$(/usr/local/bin/finlogix-sesion-restringida)
+                  AK=$(echo "$CRED_JSON" | jq -r '.Credentials.AccessKeyId')
+                  SK=$(echo "$CRED_JSON" | jq -r '.Credentials.SecretAccessKey')
+                  ST=$(echo "$CRED_JSON" | jq -r '.Credentials.SessionToken')
+                  COGNITO_CLIENT_SECRET=$(AWS_ACCESS_KEY_ID="$AK" AWS_SECRET_ACCESS_KEY="$SK" AWS_SESSION_TOKEN="$ST" aws secretsmanager get-secret-value --region "$REGION" --secret-id "$SECRET_ARN" --query SecretString --output text)
+
                   docker run -d \
                     --name backend \
                     --restart unless-stopped \
@@ -455,9 +718,9 @@ Resources:
                     -p 8081:8080 \
                     -e PORT=8080 \
                     -e AWS_REGION="$REGION" \
-                    -e COGNITO_USER_POOL_ID=PROVISIONAL_HASTA_4B \
-                    -e COGNITO_CLIENT_ID=PROVISIONAL_HASTA_4B \
-                    -e COGNITO_CLIENT_SECRET=PROVISIONAL_HASTA_4B \
+                    -e COGNITO_USER_POOL_ID="$COGNITO_USER_POOL_ID" \
+                    -e COGNITO_CLIENT_ID="$COGNITO_CLIENT_ID" \
+                    -e COGNITO_CLIENT_SECRET="$COGNITO_CLIENT_SECRET" \
                     "$IMAGEN_BACKEND"
 
                   READY=0
