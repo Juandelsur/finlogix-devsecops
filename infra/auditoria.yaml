@@ -1,0 +1,172 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  FinLogix Austral SpA - Stack de auditoria permanente (iteracion 4b-1).
+  Bucket y trail de CloudTrail, separados del stack de la aplicacion
+  (finlogix) para que los registros sobrevivan cuando ese stack se recree.
+
+Resources:
+
+  AuditoriaKmsKey:
+    Type: AWS::KMS::Key
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Description: Cifra los logs de CloudTrail y el bucket de auditoria de FinLogix
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: PermitirAdministracionDeLaCuenta
+            Effect: Allow
+            Principal:
+              AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+            Action: "kms:*"
+            Resource: "*"
+          - Sid: PermitirCloudTrailCifrar
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action:
+              - kms:GenerateDataKey*
+              - kms:DescribeKey
+            Resource: "*"
+            Condition:
+              StringEquals:
+                aws:SourceArn: !Sub "arn:aws:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/finlogix-trail"
+          - Sid: PermitirDescifrarParaValidarIntegridad
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: kms:Decrypt
+            Resource: "*"
+            Condition:
+              "Null":
+                "kms:EncryptionContext:aws:cloudtrail:arn": "false"
+          - Sid: PermitirDescifradoACuentasDeLaMismaCuenta
+            Effect: Allow
+            Principal:
+              AWS: "*"
+            Action: kms:Decrypt
+            Resource: "*"
+            Condition:
+              StringEquals:
+                kms:CallerAccount: !Ref "AWS::AccountId"
+              "Null":
+                "kms:EncryptionContext:aws:cloudtrail:arn": "false"
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_33"
+            comment: "Principal \"*\" es el patron documentado por AWS para permitir que cualquier rol de esta cuenta descifre logs de CloudTrail (una politica de llave no admite wildcards dentro de un ARN de rol); queda acotado por las condiciones kms:CallerAccount y el EncryptionContext propio de CloudTrail. Sin esta regla nadie podria leer los logs para las evidencias de auditoria."
+
+  BucketAuditoria:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub finlogix-auditoria-${AWS::AccountId}
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: !Ref AuditoriaKmsKey
+            BucketKeyEnabled: true
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Name
+          Value: finlogix-auditoria
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_18"
+            comment: "Es el propio bucket de logs/auditoria: no tiene sentido que se loguee a si mismo (regresion infinita). El bucket de logs de la aplicacion se agrega en una iteracion posterior."
+
+  BucketAuditoriaPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketAuditoria
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ExigirTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt BucketAuditoria.Arn
+              - !Sub "${BucketAuditoria.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+          - Sid: AWSCloudTrailAclCheck
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: s3:GetBucketAcl
+            Resource: !GetAtt BucketAuditoria.Arn
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+                aws:SourceArn: !Sub "arn:aws:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/finlogix-trail"
+          - Sid: AWSCloudTrailWrite
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub "${BucketAuditoria.Arn}/AWSLogs/${AWS::AccountId}/*"
+            Condition:
+              StringEquals:
+                s3:x-amz-acl: bucket-owner-full-control
+                aws:SourceAccount: !Ref AWS::AccountId
+                aws:SourceArn: !Sub "arn:aws:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/finlogix-trail"
+
+  Trail:
+    Type: AWS::CloudTrail::Trail
+    DependsOn: BucketAuditoriaPolicy
+    Properties:
+      TrailName: finlogix-trail
+      S3BucketName: !Ref BucketAuditoria
+      IsLogging: true
+      IsMultiRegionTrail: true
+      IncludeGlobalServiceEvents: true
+      EnableLogFileValidation: true
+      KMSKeyId: !GetAtt AuditoriaKmsKey.Arn
+      AdvancedEventSelectors:
+        - Name: Eventos de administracion (lectura y escritura)
+          FieldSelectors:
+            - Field: eventCategory
+              Equals:
+                - Management
+        - Name: Eventos de datos S3 - buckets finlogix-artefactos-*
+          FieldSelectors:
+            - Field: eventCategory
+              Equals:
+                - Data
+            - Field: resources.type
+              Equals:
+                - AWS::S3::Object
+            - Field: resources.ARN
+              StartsWith:
+                - "arn:aws:s3:::finlogix-artefactos-"
+      Tags:
+        - Key: Name
+          Value: finlogix-trail
+
+Outputs:
+  BucketAuditoriaName:
+    Description: Nombre del bucket de auditoria
+    Value: !Ref BucketAuditoria
+    Export:
+      Name: finlogix-auditoria-BucketName
+
+  TrailName:
+    Description: Nombre del trail de CloudTrail
+    Value: !Ref Trail
+    Export:
+      Name: finlogix-auditoria-TrailName
