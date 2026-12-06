@@ -811,6 +811,14 @@ Outputs:
     Description: DNS publico del ALB
     Value: !GetAtt ApplicationLoadBalancer.DNSName
 
+  CognitoUserPoolId:
+    Description: ID del User Pool de Cognito (nunca un secreto)
+    Value: !Ref CognitoUserPool
+
+  CognitoAppClientId:
+    Description: ID del app client de Cognito (nunca el client secret)
+    Value: !Ref CognitoAppClient
+
   InstanceAppAId:
     Description: ID de la instancia de aplicacion en us-east-1a
     Value: !Ref InstanceAppA

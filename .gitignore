@@ -16,6 +16,11 @@ vendor/
 go.work
 go.work.sum
 
+# ---- Python ----
+scripts/.venv/
+__pycache__/
+*.pyc
+
 # ---- macOS ----
 .DS_Store
 .AppleDouble
