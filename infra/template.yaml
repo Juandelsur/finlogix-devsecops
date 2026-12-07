@@ -644,6 +644,10 @@ Resources:
               - ""
               - - !Sub |
                     #!/bin/bash
+                    # Cualquier cambio en este bloque genera una nueva version de la
+                    # plantilla de lanzamiento y por lo tanto un reemplazo de instancias;
+                    # lo aprovechamos para forzar actualizaciones graduales controladas
+                    # durante las pruebas de la iteracion 5a.
                     IMAGEN_BACKEND="${ImagenBackend}"
                     IMAGEN_FRONTEND="${ImagenFrontend}"
                     COGNITO_USER_POOL_ID="${CognitoUserPool}"
@@ -765,12 +769,13 @@ Resources:
         Timeout: PT10M
     UpdatePolicy:
       AutoScalingRollingUpdate:
-        # Un nodo a la vez (MaxBatchSize 1) y al menos uno en servicio
-        # (MinInstancesInService 1): el tamano del grupo (2) nunca se
-        # excede durante el reemplazo, y el otro AZ sigue sirviendo
-        # trafico sin caida mientras se renueva la primera.
+        # Un nodo a la vez (MaxBatchSize 1) y las dos instancias habituales
+        # en servicio (MinInstancesInService 2): el ASG lanza primero la
+        # instancia de reemplazo, espera su señal, y solo entonces retira
+        # la antigua. MaxSize sube a 3 para permitir esa tercera instancia
+        # temporal durante el reemplazo.
         MaxBatchSize: 1
-        MinInstancesInService: 1
+        MinInstancesInService: 2
         # Cota superior conservadora para el arranque de un nodo: dnf
         # install de Docker, reintentos de pull de ambas imagenes desde
         # GHCR y el bucle de verificacion de /  y /health (hasta 300s)
@@ -791,7 +796,7 @@ Resources:
     Properties:
       AutoScalingGroupName: finlogix-asg-app
       MinSize: "2"
-      MaxSize: "2"
+      MaxSize: "3"
       DesiredCapacity: "2"
       VPCZoneIdentifier:
         - !Ref SubnetAppA
