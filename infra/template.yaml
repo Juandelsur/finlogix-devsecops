@@ -3,7 +3,8 @@ Description: >
   FinLogix Austral SpA - LogixPortal / LogixPay-API. Red multi-AZ, ALB
   publico y computo endurecido (iteracion 4a), Cognito, Secrets Manager y
   almacenamiento de la aplicacion (iteracion 4b), HTTPS en el ALB (iteracion
-  4c-1). El trail y el bucket de auditoria viven en el stack separado
+  4c-1), Auto Scaling Group con actualizacion gradual (iteracion 5a). El
+  trail y el bucket de auditoria viven en el stack separado
   finlogix-auditoria.
 
 Parameters:
@@ -533,11 +534,6 @@ Resources:
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "15"
-      Targets:
-        - Id: !Ref InstanceAppA
-          Port: 8080
-        - Id: !Ref InstanceAppB
-          Port: 8080
       Tags:
         - Key: Name
           Value: finlogix-tg-frontend
@@ -559,11 +555,6 @@ Resources:
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "15"
-      Targets:
-        - Id: !Ref InstanceAppA
-          Port: 8081
-        - Id: !Ref InstanceAppB
-          Port: 8081
       Tags:
         - Key: Name
           Value: finlogix-tg-backend
@@ -643,10 +634,6 @@ Resources:
               Encrypted: true
               DeleteOnTermination: true
         TagSpecifications:
-          - ResourceType: instance
-            Tags:
-              - Key: Name
-                Value: finlogix-app
           - ResourceType: volume
             Tags:
               - Key: Name
@@ -766,45 +753,72 @@ Resources:
 
                   aws cloudformation signal-resource --region "$REGION" --stack-name "$STACK_NAME" --logical-resource-id "$LOGICAL_ID" --unique-id "$INSTANCE_ID" --status "$STATUS"
 
-  InstanceAppA:
-    Type: AWS::EC2::Instance
+  AutoScalingGroupApp:
+    Type: AWS::AutoScaling::AutoScalingGroup
     CreationPolicy:
+      # CREATE_COMPLETE del stack sigue exigiendo que ambos nodos (uno por
+      # AZ) respondan: el ASG espera las dos senales, cada una emitida por
+      # cfn-signal al final del UserData una vez que frontend y backend
+      # contestan en localhost.
       ResourceSignal:
-        Count: 1
+        Count: 2
         Timeout: PT10M
+    UpdatePolicy:
+      AutoScalingRollingUpdate:
+        # Un nodo a la vez (MaxBatchSize 1) y al menos uno en servicio
+        # (MinInstancesInService 1): el tamano del grupo (2) nunca se
+        # excede durante el reemplazo, y el otro AZ sigue sirviendo
+        # trafico sin caida mientras se renueva la primera.
+        MaxBatchSize: 1
+        MinInstancesInService: 1
+        # Cota superior conservadora para el arranque de un nodo: dnf
+        # install de Docker, reintentos de pull de ambas imagenes desde
+        # GHCR y el bucle de verificacion de /  y /health (hasta 300s)
+        # antes de que cfn-signal reporte SUCCESS o FAILURE. Igual al
+        # Timeout del CreationPolicy.
+        PauseTime: PT10M
+        WaitOnResourceSignals: true
+        # Suspendidos durante la actualizacion por recomendacion de AWS:
+        # evitan que el propio ASG reaccione (reemplazando nodos que aun
+        # no terminaron de arrancar, rebalanceando AZ o reescalando) a la
+        # vez que CloudFormation esta haciendo el reemplazo gradual.
+        SuspendProcesses:
+          - HealthCheck
+          - ReplaceUnhealthy
+          - AZRebalance
+          - AlarmNotification
+          - ScheduledActions
     Properties:
+      AutoScalingGroupName: finlogix-asg-app
+      MinSize: "2"
+      MaxSize: "2"
+      DesiredCapacity: "2"
+      VPCZoneIdentifier:
+        - !Ref SubnetAppA
+        - !Ref SubnetAppB
       LaunchTemplate:
         LaunchTemplateId: !Ref AppLaunchTemplate
         Version: !GetAtt AppLaunchTemplate.LatestVersionNumber
-      SubnetId: !Ref SubnetAppA
+      TargetGroupARNs:
+        - !Ref TargetGroupFrontend
+        - !Ref TargetGroupBackend
+      HealthCheckType: ELB
+      # Mismo margen que el PauseTime/Timeout de arriba: el ALB no debe
+      # reemplazar un nodo que todavia esta instalando Docker o esperando
+      # el pull de las imagenes.
+      HealthCheckGracePeriod: 600
       Tags:
+        - Key: Proyecto
+          Value: FinLogix
+          PropagateAtLaunch: true
         - Key: Name
-          Value: finlogix-app-a
+          Value: finlogix-app
+          PropagateAtLaunch: true
     Metadata:
       checkov:
         skip:
           - id: "CKV_AWS_88"
-            comment: "Sin NAT Gateway en esta fase: la instancia necesita IP publica propia para descargar las imagenes desde GHCR. El SG de aplicacion solo acepta entrada desde el SG del ALB."
-
-  InstanceAppB:
-    Type: AWS::EC2::Instance
-    CreationPolicy:
-      ResourceSignal:
-        Count: 1
-        Timeout: PT10M
-    Properties:
-      LaunchTemplate:
-        LaunchTemplateId: !Ref AppLaunchTemplate
-        Version: !GetAtt AppLaunchTemplate.LatestVersionNumber
-      SubnetId: !Ref SubnetAppB
-      Tags:
-        - Key: Name
-          Value: finlogix-app-b
-    Metadata:
-      checkov:
-        skip:
-          - id: "CKV_AWS_88"
-            comment: "Sin NAT Gateway en esta fase: la instancia necesita IP publica propia para descargar las imagenes desde GHCR. El SG de aplicacion solo acepta entrada desde el SG del ALB."
+            comment: "Sin NAT Gateway en esta fase: las instancias necesitan IP publica propia para descargar las imagenes desde GHCR. El SG de aplicacion solo acepta entrada desde el SG del ALB."
 
 Outputs:
   AlbDnsName:
@@ -819,18 +833,11 @@ Outputs:
     Description: ID del app client de Cognito (nunca el client secret)
     Value: !Ref CognitoAppClient
 
-  InstanceAppAId:
-    Description: ID de la instancia de aplicacion en us-east-1a
-    Value: !Ref InstanceAppA
-
-  InstanceAppAPublicIp:
-    Description: IP publica de la instancia en us-east-1a
-    Value: !GetAtt InstanceAppA.PublicIp
-
-  InstanceAppBId:
-    Description: ID de la instancia de aplicacion en us-east-1b
-    Value: !Ref InstanceAppB
-
-  InstanceAppBPublicIp:
-    Description: IP publica de la instancia en us-east-1b
-    Value: !GetAtt InstanceAppB.PublicIp
+  AutoScalingGroupName:
+    Description: >
+      Nombre del Auto Scaling Group de aplicacion. CloudFormation no expone
+      los IDs de instancia de un ASG como atributo: se obtienen en el
+      momento con
+      aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names <este-valor>
+      o aws ec2 describe-instances --filters Name=tag:aws:autoscaling:groupName,Values=<este-valor>
+    Value: !Ref AutoScalingGroupApp
