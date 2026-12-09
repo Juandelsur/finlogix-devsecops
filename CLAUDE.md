@@ -27,7 +27,7 @@ Proyecto académico (TI3062, Unidad 4, INACAP). Rediseño seguro de la plataform
 2. Frontend, Dockerfiles y docker compose local
 3. Pipeline con los tres security gates
 4. Plantilla CloudFormation
-5. Despliegue desde el pipeline
+5. Despliegue desde el pipeline (5a: actualización gradual del ASG sin hueco de capacidad; 5b: job `desplegar` con aprobación manual del environment `produccion`, completo)
 6. Pruebas de validación y evidencias
 
 ## Proyecto de referencia

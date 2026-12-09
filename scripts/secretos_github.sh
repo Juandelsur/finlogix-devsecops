@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Renueva los secretos del repositorio que usa el pipeline (AWS_ACCESS_KEY_ID,
-# AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN) a partir de las credenciales
-# temporales del perfil default de ~/.aws/credentials (las que entrega AWS
-# Academy Learner Lab en cada sesion).
+# Renueva los secretos del environment 'produccion' que usa el job de
+# despliegue (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN) a
+# partir de las credenciales temporales del perfil default de
+# ~/.aws/credentials (las que entrega AWS Academy Learner Lab en cada
+# sesion). Van al environment, no al repositorio: solo el job 'desplegar'
+# (con revision manual) puede leerlos.
 #
 # Las credenciales nunca se escriben en disco ni se imprimen en pantalla:
 # se leen con 'aws configure get' y se entregan a 'gh secret set' por
@@ -10,6 +12,7 @@
 set -euo pipefail
 
 PERFIL="default"
+ENTORNO="produccion"
 REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 
 leer_credencial() {
@@ -36,11 +39,11 @@ if ! AWS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID" \
 fi
 echo "Credenciales vigentes."
 
-echo "Cargando secretos en $REPO..."
-printf '%s' "$AWS_ACCESS_KEY_ID" | gh secret set AWS_ACCESS_KEY_ID --repo "$REPO"
-printf '%s' "$AWS_SECRET_ACCESS_KEY" | gh secret set AWS_SECRET_ACCESS_KEY --repo "$REPO"
-printf '%s' "$AWS_SESSION_TOKEN" | gh secret set AWS_SESSION_TOKEN --repo "$REPO"
+echo "Cargando secretos en el environment '$ENTORNO' de $REPO..."
+printf '%s' "$AWS_ACCESS_KEY_ID" | gh secret set AWS_ACCESS_KEY_ID --repo "$REPO" --env "$ENTORNO"
+printf '%s' "$AWS_SECRET_ACCESS_KEY" | gh secret set AWS_SECRET_ACCESS_KEY --repo "$REPO" --env "$ENTORNO"
+printf '%s' "$AWS_SESSION_TOKEN" | gh secret set AWS_SESSION_TOKEN --repo "$REPO" --env "$ENTORNO"
 
 echo
-echo "Secretos del repositorio (solo nombre y fecha de actualizacion):"
-gh secret list --repo "$REPO"
+echo "Secretos del environment '$ENTORNO' (solo nombre y fecha de actualizacion):"
+gh secret list --repo "$REPO" --env "$ENTORNO"

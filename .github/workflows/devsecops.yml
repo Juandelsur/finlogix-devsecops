@@ -164,6 +164,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       packages: write
+    outputs:
+      backend_digest: ${{ steps.publicar_backend.outputs.digest }}
+      frontend_digest: ${{ steps.publicar_frontend.outputs.digest }}
     steps:
       - name: Descargar imagenes escaneadas
         uses: actions/download-artifact@v8.0.2
@@ -184,13 +187,129 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publicar backend
+        id: publicar_backend
         run: |
           docker tag "${{ env.BACKEND_IMAGE }}:${{ github.sha }}" "${{ env.BACKEND_IMAGE }}:latest"
-          docker push "${{ env.BACKEND_IMAGE }}:${{ github.sha }}"
+          docker push "${{ env.BACKEND_IMAGE }}:${{ github.sha }}" | tee push-backend.log
           docker push "${{ env.BACKEND_IMAGE }}:latest"
+          DIGEST=$(grep -oE 'sha256:[0-9a-f]{64}' push-backend.log | head -1)
+          echo "digest=${DIGEST}" >> "$GITHUB_OUTPUT"
 
       - name: Publicar frontend
+        id: publicar_frontend
         run: |
           docker tag "${{ env.FRONTEND_IMAGE }}:${{ github.sha }}" "${{ env.FRONTEND_IMAGE }}:latest"
-          docker push "${{ env.FRONTEND_IMAGE }}:${{ github.sha }}"
+          docker push "${{ env.FRONTEND_IMAGE }}:${{ github.sha }}" | tee push-frontend.log
           docker push "${{ env.FRONTEND_IMAGE }}:latest"
+          DIGEST=$(grep -oE 'sha256:[0-9a-f]{64}' push-frontend.log | head -1)
+          echo "digest=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+  desplegar:
+    name: Desplegar en produccion
+    runs-on: ubuntu-latest
+    needs: [publicar]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: produccion
+    concurrency:
+      group: desplegar-produccion
+      cancel-in-progress: false
+    # Dos lotes secuenciales de actualizacion gradual del ASG (PT10M de
+    # PauseTime cada uno) mas el margen de la prueba de humo y el registro
+    # en S3.
+    timeout-minutes: 30
+    env:
+      AWS_SDK_UA_APP_ID: finlogix-pipeline
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Configurar credenciales AWS
+        id: configurar_aws
+        continue-on-error: true
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Verificar vigencia de credenciales
+        if: steps.configurar_aws.outcome == 'failure'
+        run: |
+          echo "::error::Las credenciales de AWS del environment 'produccion' estan vencidas o son invalidas. Renuevalas con scripts/secretos_github.sh (expiran en cada sesion del Lab) y vuelve a ejecutar el workflow."
+          exit 1
+
+      - name: Desplegar stack finlogix
+        run: |
+          aws cloudformation deploy \
+            --stack-name finlogix \
+            --template-file infra/template.yaml \
+            --region us-east-1 \
+            --capabilities CAPABILITY_IAM \
+            --no-fail-on-empty-changeset \
+            --parameter-overrides \
+              ImagenBackend=${{ env.BACKEND_IMAGE }}:${{ github.sha }} \
+              ImagenFrontend=${{ env.FRONTEND_IMAGE }}:${{ github.sha }}
+
+      - name: Descargar reportes de Trivy de este run
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: trivy-reports
+          path: trivy-reports
+
+      - name: Registrar el despliegue en S3
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          BUCKET="finlogix-artefactos-${ACCOUNT_ID}"
+          DESTINO="deployments/${{ github.sha }}"
+          FECHA_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+          cat > resumen.json <<EOF
+          {
+            "commit": "${{ github.sha }}",
+            "run_id": "${{ github.run_id }}",
+            "run_url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+            "actor": "${{ github.actor }}",
+            "fecha_utc": "${FECHA_UTC}",
+            "imagenes": {
+              "backend": {
+                "referencia": "${{ env.BACKEND_IMAGE }}:${{ github.sha }}",
+                "digest": "${{ needs.publicar.outputs.backend_digest }}"
+              },
+              "frontend": {
+                "referencia": "${{ env.FRONTEND_IMAGE }}:${{ github.sha }}",
+                "digest": "${{ needs.publicar.outputs.frontend_digest }}"
+              }
+            }
+          }
+          EOF
+
+          aws s3 cp infra/template.yaml "s3://${BUCKET}/${DESTINO}/template.yaml"
+          aws s3 cp resumen.json "s3://${BUCKET}/${DESTINO}/resumen.json"
+          aws s3 cp trivy-reports/trivy-backend-report.txt "s3://${BUCKET}/${DESTINO}/trivy/trivy-backend-report.txt"
+          aws s3 cp trivy-reports/trivy-frontend-report.txt "s3://${BUCKET}/${DESTINO}/trivy/trivy-frontend-report.txt"
+
+      - name: Prueba de humo
+        run: |
+          ALB=$(aws cloudformation describe-stacks --stack-name finlogix --region us-east-1 \
+            --query "Stacks[0].Outputs[?OutputKey=='AlbDnsName'].OutputValue" --output text)
+          BASE="https://${ALB}"
+
+          verificar() {
+            local ruta="$1" esperado="$2" intentos=0 codigo=""
+            while [ "$intentos" -lt 10 ]; do
+              codigo=$(curl -k -s -o /dev/null -w '%{http_code}' --max-time 5 "${BASE}${ruta}" || true)
+              if [ "$codigo" = "$esperado" ]; then
+                echo "OK    ${ruta} -> ${codigo}"
+                return 0
+              fi
+              intentos=$((intentos + 1))
+              sleep 6
+            done
+            echo "::error::Prueba de humo fallo en ${ruta} (esperado ${esperado}, obtenido ${codigo})"
+            return 1
+          }
+
+          verificar "/" 200
+          verificar "/health" 200
+          verificar "/api/v1/liquidaciones" 401
