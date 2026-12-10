@@ -31,7 +31,9 @@ docker compose down
 
 ## Pipeline DevSecOps
 
-En `.github/workflows/devsecops.yml`, cada gate bloquea al siguiente (push a `main`, pull request hacia `main` o manual):
+En `.github/workflows/devsecops.yml`, cada gate bloquea al siguiente (push a `main`, pull request hacia `main` o manual).
+
+Un job inicial, **Detectar cambios**, compara el commit del evento contra su base (`git diff` contra el commit previo del push o la base del PR) y determina si se modificó `backend/`, `frontend/`, `infra/` o `.github/workflows/`. **Gitleaks** y **Checkov** se ejecutan siempre. Los pasos 3 a 6 (pruebas, build & scan, publicar y desplegar) se ejecutan solo si hubo cambios en esas rutas; de lo contrario quedan como omitidos (*skipped*), el run termina en verde y no se solicita aprobación. En ejecuciones manuales, o si no hay un commit base utilizable, se ejecuta el flujo completo.
 
 1. **Gitleaks** — secretos en todo el historial de git. Bloquea si encuentra cualquier secreto.
 2. **Checkov** — IaC (`cloudformation`, `dockerfile`, `github_actions`). Bloquea ante cualquier check fallido; las excepciones se suprimen una por una, en el archivo correspondiente, con un comentario que las justifica.

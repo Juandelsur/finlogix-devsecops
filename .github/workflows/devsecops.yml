@@ -16,6 +16,46 @@ env:
   FRONTEND_IMAGE: ghcr.io/juandelsur/finlogix-frontend
 
 jobs:
+  cambios:
+    name: Detectar cambios en codigo e infraestructura
+    runs-on: ubuntu-latest
+    outputs:
+      codigo: ${{ steps.filtrar.outputs.codigo }}
+    steps:
+      - name: Checkout (historial completo)
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Comparar contra el commit base
+        id: filtrar
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          BASE_PUSH: ${{ github.event.before }}
+        run: |
+          BASE=""
+          case "${EVENTO}" in
+            pull_request) BASE="${BASE_PR}" ;;
+            push) BASE="${BASE_PUSH}" ;;
+          esac
+
+          # Sin commit base utilizable (ejecucion manual, primer push o base
+          # ausente del historial) ejecutamos el flujo completo.
+          if [ -z "${BASE}" ] || [ "${BASE//0/}" = "" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            echo "Sin commit base utilizable: se ejecuta el flujo completo."
+            echo "codigo=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git diff --name-only "${BASE}" "${GITHUB_SHA}" | tee cambios.txt
+          if grep -qE '^(backend/|frontend/|infra/|\.github/workflows/)' cambios.txt; then
+            echo "codigo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Sin cambios en backend/, frontend/, infra/ ni .github/workflows/."
+            echo "codigo=false" >> "$GITHUB_OUTPUT"
+          fi
+
   gitleaks:
     name: Gitleaks (secretos)
     runs-on: ubuntu-latest
@@ -69,7 +109,8 @@ jobs:
   pruebas:
     name: Pruebas backend (go vet + go test)
     runs-on: ubuntu-latest
-    needs: [gitleaks, checkov]
+    needs: [cambios, gitleaks, checkov]
+    if: needs.cambios.outputs.codigo == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
