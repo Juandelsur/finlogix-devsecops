@@ -17,7 +17,8 @@ Despliegue: run 48701320597 (push a main), stack finlogix en UPDATE_COMPLETE; We
 - El bloqueo por frecuencia comenzo en el intento 23 (03:00:41Z), no en el 11. AWS WAF evalua las reglas de frecuencia de forma aproximada y aplica el bloqueo con un retraso de hasta decenas de segundos; el umbral configurado es de 10 solicitudes por 60 s y, una vez activo, el bloqueo se mantuvo en todos los intentos restantes.
 - Los 403 del WAF vienen de `awselb/2.0` con cuerpo HTML; los 401 vienen del backend con cuerpo JSON. Asi se distingue el origen de cada respuesta.
 - Los logs completos de S3 registran 10 BLOCK (XSS, SQLi y 8 de frecuencia) y 29 ALLOW, consistentes con las solicitudes de muestra del Web ACL.
-- Las solicitudes de esta prueba no llevaron los headers `authorization` ni `cookie`, de modo que los logs no permiten comprobar la ocultacion de esos campos; esta configurada en `RedactedFields` de `WebAclLogging`.
+- El ocultamiento de `authorization` y `cookie` se comprobo con una solicitud bloqueada que los llevaba: ambos valores figuran como REDACTED en el log de S3 (10_ocultamiento_headers.txt).
+- Nota: los logs de las demas pruebas no incluian esos headers.
 - La IP publica del cliente se omitio de las evidencias.
 
 ## Archivos
@@ -26,3 +27,4 @@ Despliegue: run 48701320597 (push a main), stack finlogix en UPDATE_COMPLETE; We
 - 01_cfn-lint.txt, 02_checkov_completo.txt, 03_checkov_checks_waf.txt, 04_wcu.txt: validaciones de la plantilla (cfn-lint sin hallazgos; Checkov 0 fallos; 1139 WCU).
 - 05_despliegue.txt, 06_pruebas_trafico.txt, 07_fuerza_bruta.txt: despliegue y pruebas.
 - 08_muestras_waf.txt, 09_logs_waf_s3.txt: regla terminante de cada bloqueo (solicitudes de muestra y logs de S3).
+- 10_ocultamiento_headers.txt: registro literal con authorization y cookie en REDACTED.

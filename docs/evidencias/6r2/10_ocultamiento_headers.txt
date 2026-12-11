@@ -1,0 +1,103 @@
+# Comprobacion del ocultamiento de headers en los logs del WAF
+
+Solicitud enviada 2026-12-11T03:28:31Z (respuesta 403 del WAF):
+
+  curl -k -H 'Authorization: Bearer prueba-ocultamiento' -H 'Cookie: sesion=prueba' \
+    'https://finlogix-alb-1876451750.us-east-1.elb.amazonaws.com/?q=<script>alert(1)</script>&marca=ocultamiento-headers'
+
+Objeto de S3 que contiene el registro:
+  s3://aws-waf-logs-finlogix-693764518517/AWSLogs/693764518517/WAFLogs/us-east-1/finlogix-waf/2026/12/11/03/25/693764518517_waflogs_us-east-1_finlogix-waf_20261211T0325Z_bd9f06a1.log.gz
+
+Registro literal (formateado con indentacion; solo se reemplazo clientIp por <IP-cliente>):
+
+{
+  "timestamp": 1796959711755,
+  "formatVersion": 1,
+  "webaclId": "arn:aws:wafv2:us-east-1:693764518517:regional/webacl/finlogix-waf/f0178154-0b3a-4c27-b004-e7e008284c15",
+  "terminatingRuleId": "AWSManagedRulesCommonRuleSet",
+  "terminatingRuleType": "MANAGED_RULE_GROUP",
+  "action": "BLOCK",
+  "terminatingRuleMatchDetails": [
+    {
+      "conditionType": "XSS",
+      "location": "ALL_QUERY_ARGS",
+      "matchedData": [
+        "<",
+        "script"
+      ],
+      "matchedFieldName": "q"
+    }
+  ],
+  "httpSourceName": "ALB",
+  "httpSourceId": "693764518517-app/finlogix-alb/d136d89ddf5fd9ec",
+  "ruleGroupList": [
+    {
+      "ruleGroupId": "AWS#AWSManagedRulesAmazonIpReputationList",
+      "terminatingRule": null,
+      "nonTerminatingMatchingRules": [],
+      "excludedRules": null,
+      "customerConfig": null
+    },
+    {
+      "ruleGroupId": "AWS#AWSManagedRulesCommonRuleSet",
+      "terminatingRule": {
+        "ruleId": "CrossSiteScripting_QUERYARGUMENTS",
+        "action": "BLOCK",
+        "ruleMatchDetails": null
+      },
+      "nonTerminatingMatchingRules": [],
+      "excludedRules": null,
+      "customerConfig": null
+    }
+  ],
+  "rateBasedRuleList": [],
+  "nonTerminatingMatchingRules": [],
+  "requestHeadersInserted": null,
+  "responseCodeSent": null,
+  "httpRequest": {
+    "clientIp": "<IP-cliente>",
+    "country": "CL",
+    "headers": [
+      {
+        "name": "host",
+        "value": "finlogix-alb-1876451750.us-east-1.elb.amazonaws.com"
+      },
+      {
+        "name": "user-agent",
+        "value": "curl/8.7.1"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "authorization",
+        "value": "REDACTED"
+      },
+      {
+        "name": "cookie",
+        "value": "REDACTED"
+      }
+    ],
+    "uri": "/",
+    "args": "q=<script>alert(1)</script>&marca=ocultamiento-headers",
+    "httpVersion": "HTTP/2.0",
+    "httpMethod": "GET",
+    "requestId": "1-6b1b6ddf-46a6013355781b342d4e16c9",
+    "fragment": "",
+    "scheme": "https",
+    "host": "finlogix-alb-1876451750.us-east-1.elb.amazonaws.com"
+  },
+  "labels": [
+    {
+      "name": "awswaf:managed:aws:core-rule-set:CrossSiteScripting_QueryArguments"
+    }
+  ],
+  "ja3Fingerprint": "375c6162a492dfbf2795909110ce8424",
+  "ja4Fingerprint": "t13d4907h2_0d8feac7bc37_7395dae3b2f3"
+}
+
+Verificacion:
+  - headers authorization y cookie: value = "REDACTED" (RedactedFields de WebAclLogging).
+  - Las cadenas "prueba-ocultamiento" y "sesion=prueba" no aparecen en el registro: 0 coincidencias.
+  - terminatingRuleId: AWSManagedRulesCommonRuleSet, action: BLOCK.
