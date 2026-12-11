@@ -420,6 +420,17 @@ Resources:
                 # ARN construido como cadena (no via GetAtt) para no crear
                 # una dependencia circular entre BucketLogs y BucketArtefactos.
                 aws:SourceArn: !Sub "arn:aws:s3:::finlogix-artefactos-${AWS::AccountId}"
+          - Sid: PermitirAccessLogsDeLogsWaf
+            Effect: Allow
+            Principal:
+              Service: logging.s3.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub "${BucketLogs.Arn}/s3-waf/*"
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref "AWS::AccountId"
+              ArnLike:
+                aws:SourceArn: !Sub "arn:aws:s3:::aws-waf-logs-finlogix-${AWS::AccountId}"
 
   BucketArtefactos:
     Type: AWS::S3::Bucket
@@ -825,7 +836,196 @@ Resources:
           - id: "CKV_AWS_88"
             comment: "Sin NAT Gateway en esta fase: las instancias necesitan IP publica propia para descargar las imagenes desde GHCR. El SG de aplicacion solo acepta entrada desde el SG del ALB."
 
+  # ---------------------------------------------------------------------
+  # Proteccion perimetral: AWS WAF delante del ALB
+  # ---------------------------------------------------------------------
+
+  # Capacidad (WCU) de las reglas: IpReputationList 25 + CommonRuleSet 700 +
+  # KnownBadInputs 200 + SQLiRuleSet 200 + regla de frecuencia con alcance
+  # acotado a una ruta (menos de 20) = alrededor de 1145, bajo el limite por
+  # defecto de 1500 WCU del Web ACL.
+  WebAclAlb:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: finlogix-waf
+      Scope: REGIONAL
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: finlogix-waf
+      CustomResponseBodies:
+        DemasiadosIntentos:
+          ContentType: APPLICATION_JSON
+          Content: '{"error":"demasiados_intentos"}'
+      Rules:
+        - Name: AWSManagedRulesAmazonIpReputationList
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAmazonIpReputationList
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: finlogix-waf-ip-reputation
+        - Name: AWSManagedRulesCommonRuleSet
+          Priority: 2
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesCommonRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: finlogix-waf-common
+        - Name: AWSManagedRulesKnownBadInputsRuleSet
+          Priority: 3
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesKnownBadInputsRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: finlogix-waf-known-bad-inputs
+        - Name: AWSManagedRulesSQLiRuleSet
+          Priority: 4
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesSQLiRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: finlogix-waf-sqli
+        - Name: LimiteIntentosLogin
+          Priority: 5
+          Action:
+            Block:
+              CustomResponse:
+                ResponseCode: 429
+                CustomResponseBodyKey: DemasiadosIntentos
+          Statement:
+            RateBasedStatement:
+              Limit: 10
+              EvaluationWindowSec: 60
+              AggregateKeyType: IP
+              ScopeDownStatement:
+                ByteMatchStatement:
+                  SearchString: /api/v1/auth/login
+                  FieldToMatch:
+                    UriPath: {}
+                  PositionalConstraint: EXACTLY
+                  TextTransformations:
+                    - Priority: 0
+                      Type: LOWERCASE
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: finlogix-waf-login-rate
+      Tags:
+        - Key: Name
+          Value: finlogix-waf
+
+  WebAclAsociacionAlb:
+    Type: AWS::WAFv2::WebACLAssociation
+    Properties:
+      ResourceArn: !Ref ApplicationLoadBalancer
+      WebACLArn: !GetAtt WebAclAlb.Arn
+
+  BucketLogsWaf:
+    Type: AWS::S3::Bucket
+    DependsOn: BucketLogsPolicy
+    Properties:
+      # El prefijo aws-waf-logs- es obligatorio para los destinos S3 de WAF.
+      BucketName: !Sub aws-waf-logs-finlogix-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LoggingConfiguration:
+        DestinationBucketName: !Ref BucketLogs
+        LogFilePrefix: s3-waf/
+      Tags:
+        - Key: Name
+          Value: finlogix-waf-logs
+
+  BucketLogsWafPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketLogsWaf
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ExigirTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt BucketLogsWaf.Arn
+              - !Sub "${BucketLogsWaf.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+          - Sid: EntregaDeLogsDeWaf
+            Effect: Allow
+            Principal:
+              Service: delivery.logs.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub "${BucketLogsWaf.Arn}/AWSLogs/${AWS::AccountId}/*"
+            Condition:
+              StringEquals:
+                s3:x-amz-acl: bucket-owner-full-control
+                aws:SourceAccount: !Ref "AWS::AccountId"
+              ArnLike:
+                aws:SourceArn: !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:*"
+          - Sid: EntregaDeLogsDeWaf-LecturaAcl
+            Effect: Allow
+            Principal:
+              Service: delivery.logs.amazonaws.com
+            Action: s3:GetBucketAcl
+            Resource: !GetAtt BucketLogsWaf.Arn
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref "AWS::AccountId"
+              ArnLike:
+                aws:SourceArn: !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:*"
+
+  WebAclLogging:
+    Type: AWS::WAFv2::LoggingConfiguration
+    DependsOn: BucketLogsWafPolicy
+    Properties:
+      ResourceArn: !GetAtt WebAclAlb.Arn
+      LogDestinationConfigs:
+        - !GetAtt BucketLogsWaf.Arn
+      RedactedFields:
+        - SingleHeader:
+            Name: authorization
+        - SingleHeader:
+            Name: cookie
+
 Outputs:
+  WebAclArn:
+    Description: ARN del Web ACL de AWS WAF asociado al ALB
+    Value: !GetAtt WebAclAlb.Arn
+
   AlbDnsName:
     Description: DNS publico del ALB
     Value: !GetAtt ApplicationLoadBalancer.DNSName

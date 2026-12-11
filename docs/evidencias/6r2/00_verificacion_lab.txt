@@ -1,0 +1,51 @@
+# Verificacion del Lab (wafv2) - 2026-12-11T02:44:05Z
+$ aws wafv2 create-web-acl (REGIONAL, default Allow)
+{
+    "Summary": {
+        "Name": "prueba-lab-waf",
+        "Id": "f1953a3a-0c2d-447c-8abf-de12763d5519",
+        "Description": "",
+        "LockToken": "6c7f741e-4ee1-4223-9a3e-b7edd9b6315e",
+        "ARN": "arn:aws:wafv2:us-east-1:693764518517:regional/webacl/prueba-lab-waf/f1953a3a-0c2d-447c-8abf-de12763d5519"
+    }
+}
+$ aws s3api create-bucket aws-waf-logs-prueba-lab-693764518517
+{
+    "Location": "/aws-waf-logs-prueba-lab-693764518517",
+    "BucketArn": "arn:aws:s3:::aws-waf-logs-prueba-lab-693764518517"
+}
+
+$ aws s3api put-bucket-policy (politica de entrega de logs)
+ok
+$ aws wafv2 put-logging-configuration (S3, campos ocultos authorization y cookie)
+{
+    "LoggingConfiguration": {
+        "ResourceArn": "arn:aws:wafv2:us-east-1:693764518517:regional/webacl/prueba-lab-waf/f1953a3a-0c2d-447c-8abf-de12763d5519",
+        "LogDestinationConfigs": [
+            "arn:aws:s3:::aws-waf-logs-prueba-lab-693764518517"
+        ],
+        "RedactedFields": [
+            {
+                "SingleHeader": {
+                    "Name": "authorization"
+                }
+            },
+            {
+                "SingleHeader": {
+                    "Name": "cookie"
+                }
+            }
+        ],
+        "ManagedByFirewallManager": false,
+        "LogType": "WAF_LOGS",
+        "LogScope": "CUSTOMER"
+    }
+}
+
+$ limpieza
+logging eliminado
+web acl eliminado
+delete: s3://aws-waf-logs-prueba-lab-693764518517/AWSLogs/693764518517/
+remove_bucket: aws-waf-logs-prueba-lab-693764518517
+web acls restantes:
+Resultado: wafv2 permite crear/eliminar Web ACL REGIONAL y configurar logging hacia aws-waf-logs-* en S3.

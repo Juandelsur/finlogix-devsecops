@@ -1,0 +1,1088 @@
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.14 
+
+cloudformation scan results:
+
+Passed checks: 55, Failed checks: 0, Skipped checks: 6
+
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgAlb
+	File: /infra/template.yaml:196-223
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_23: "Ensure every security groups rule has a description"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgAlb
+	File: /infra/template.yaml:196-223
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgAlb
+	File: /infra/template.yaml:196-223
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgApp
+	File: /infra/template.yaml:225-249
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgApp
+	File: /infra/template.yaml:225-249
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_23: "Ensure every security groups rule has a description"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgApp
+	File: /infra/template.yaml:225-249
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: AWS::EC2::SecurityGroup.SgApp
+	File: /infra/template.yaml:225-249
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_23: "Ensure every security groups rule has a description"
+	PASSED for resource: AWS::EC2::SecurityGroupEgress.SgAlbEgressFrontend
+	File: /infra/template.yaml:251-259
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_23: "Ensure every security groups rule has a description"
+	PASSED for resource: AWS::EC2::SecurityGroupEgress.SgAlbEgressBackend
+	File: /infra/template.yaml:261-269
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_19: "Ensure the S3 bucket has server-side-encryption enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV_AWS_20: "Ensure the S3 bucket does not allow READ permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19
+Check: CKV_AWS_57: "Ensure the S3 bucket does not allow WRITE permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20
+Check: CKV_AWS_21: "Ensure the S3 bucket has versioning enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21
+Check: CKV_AWS_56: "Ensure S3 bucket has RestrictPublicBuckets enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogs
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22
+Check: CKV_AWS_19: "Ensure the S3 bucket has server-side-encryption enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV_AWS_20: "Ensure the S3 bucket does not allow READ permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19
+Check: CKV_AWS_57: "Ensure the S3 bucket does not allow WRITE permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20
+Check: CKV_AWS_21: "Ensure the S3 bucket has versioning enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21
+Check: CKV_AWS_56: "Ensure S3 bucket has RestrictPublicBuckets enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketArtefactos
+	File: /infra/template.yaml:435-456
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22
+Check: CKV_AWS_91: "Ensure the ELBv2 (Application/Network) has access logging enabled"
+	PASSED for resource: AWS::ElasticLoadBalancingV2::LoadBalancer.ApplicationLoadBalancer
+	File: /infra/template.yaml:498-526
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-logging-22
+Check: CKV_AWS_131: "Ensure that ALB drops HTTP headers"
+	PASSED for resource: AWS::ElasticLoadBalancingV2::LoadBalancer.ApplicationLoadBalancer
+	File: /infra/template.yaml:498-526
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-alb-drops-http-headers
+Check: CKV_AWS_103: "Ensure that Load Balancer Listener is using at least TLS v1.2"
+	PASSED for resource: AWS::ElasticLoadBalancingV2::Listener.HttpListener
+	File: /infra/template.yaml:573-589
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-43
+Check: CKV_AWS_103: "Ensure that Load Balancer Listener is using at least TLS v1.2"
+	PASSED for resource: AWS::ElasticLoadBalancingV2::Listener.HttpsListener
+	File: /infra/template.yaml:591-602
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-43
+Check: CKV_AWS_2: "Ensure ALB protocol is HTTPS"
+	PASSED for resource: AWS::ElasticLoadBalancingV2::Listener.HttpsListener
+	File: /infra/template.yaml:591-602
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-29
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	PASSED for resource: AWS::EC2::LaunchTemplate.AppLaunchTemplate
+	File: /infra/template.yaml:623-769
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-31
+Check: CKV_AWS_88: "EC2 instance should not have public IP."
+	PASSED for resource: AWS::EC2::LaunchTemplate.AppLaunchTemplate
+	File: /infra/template.yaml:623-769
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-12
+Check: CKV_AWS_192: "Ensure WAF prevents message lookup in Log4j2. See CVE-2021-44228 aka log4jshell"
+	PASSED for resource: AWS::WAFv2::WebACL.WebAclAlb
+	File: /infra/template.yaml:847-938
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-waf-prevents-message-lookup-in-log4j2
+Check: CKV_AWS_19: "Ensure the S3 bucket has server-side-encryption enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV_AWS_20: "Ensure the S3 bucket does not allow READ permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19
+Check: CKV_AWS_57: "Ensure the S3 bucket does not allow WRITE permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20
+Check: CKV_AWS_21: "Ensure the S3 bucket has versioning enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21
+Check: CKV_AWS_56: "Ensure S3 bucket has RestrictPublicBuckets enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketLogsWaf
+	File: /infra/template.yaml:946-968
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: AWS::KMS::Key.AuditoriaKmsKey
+	File: /infra/auditoria.yaml:9-60
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+Check: CKV_AWS_19: "Ensure the S3 bucket has server-side-encryption enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV_AWS_20: "Ensure the S3 bucket does not allow READ permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19
+Check: CKV_AWS_57: "Ensure the S3 bucket does not allow WRITE permissions to everyone"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20
+Check: CKV_AWS_21: "Ensure the S3 bucket has versioning enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21
+Check: CKV_AWS_56: "Ensure S3 bucket has RestrictPublicBuckets enabled"
+	PASSED for resource: AWS::S3::Bucket.BucketAuditoria
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22
+Check: CKV_AWS_36: "Ensure CloudTrail log file validation is enabled"
+	PASSED for resource: AWS::CloudTrail::Trail.Trail
+	File: /infra/auditoria.yaml:129-159
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-2
+Check: CKV_AWS_67: "Ensure CloudTrail is enabled in all Regions"
+	PASSED for resource: AWS::CloudTrail::Trail.Trail
+	File: /infra/auditoria.yaml:129-159
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-1
+Check: CKV_AWS_35: "Ensure CloudTrail logs are encrypted at rest using KMS CMKs"
+	PASSED for resource: AWS::CloudTrail::Trail.Trail
+	File: /infra/auditoria.yaml:129-159
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-7
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	SKIPPED for resource: AWS::EC2::SecurityGroup.SgAlb
+	Suppress comment: El ALB es el frente publico del sistema; el puerto 80 queda abierto solo para redirigir con 301 a HTTPS, y el 443 porque sirve trafico publico por diseno.
+	File: /infra/template.yaml:196-223
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+Check: CKV_AWS_149: "Ensure that Secrets Manager secret is encrypted using KMS CMK"
+	SKIPPED for resource: AWS::SecretsManager::Secret.SecretoCognitoClient
+	Suppress comment: Se usa la llave administrada aws/secretsmanager; una CMK dedicada y la rotacion automatica quedan pendientes (riesgo residual documentado en CLAUDE.md).
+	File: /infra/template.yaml:344-354
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-secrets-manager-secret-is-encrypted-using-kms
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	SKIPPED for resource: AWS::S3::Bucket.BucketLogs
+	Suppress comment: Es el destino final de los logs (ALB + acceso del bucket de artefactos); no tiene sentido que se loguee a si mismo.
+	File: /infra/template.yaml:360-382
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+Check: CKV_AWS_2: "Ensure ALB protocol is HTTPS"
+	SKIPPED for resource: AWS::ElasticLoadBalancingV2::Listener.HttpListener
+	Suppress comment: Este listener no sirve trafico de aplicacion: su unica accion es redirigir con 301 a HTTPS:443, donde si se exige TLS.
+	File: /infra/template.yaml:573-589
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-29
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	SKIPPED for resource: AWS::KMS::Key.AuditoriaKmsKey
+	Suppress comment: Principal "*" es el patron documentado por AWS para permitir que cualquier rol de esta cuenta descifre logs de CloudTrail (una politica de llave no admite wildcards dentro de un ARN de rol); queda acotado por las condiciones kms:CallerAccount y el EncryptionContext propio de CloudTrail. Sin esta regla nadie podria leer los logs para las evidencias de auditoria.
+	File: /infra/auditoria.yaml:9-60
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-kms-key-policy-does-not-contain-wildcard-principal
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	SKIPPED for resource: AWS::S3::Bucket.BucketAuditoria
+	Suppress comment: Es el propio bucket de logs/auditoria: no tiene sentido que se loguee a si mismo (regresion infinita). El bucket de logs de la aplicacion se agrega en una iteracion posterior.
+	File: /infra/auditoria.yaml:62-88
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+dockerfile scan results:
+
+Passed checks: 78, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+	PASSED for resource: /backend/Dockerfile.
+	File: /backend/Dockerfile:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	PASSED for resource: /backend/Dockerfile.FROM
+	File: /backend/Dockerfile:14-14
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+	PASSED for resource: /backend/Dockerfile.
+	File: /backend/Dockerfile:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+	PASSED for resource: /backend/Dockerfile.
+	File: /backend/Dockerfile:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+	PASSED for resource: /backend/Dockerfile.
+	File: /backend/Dockerfile:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+Check: CKV_DOCKER_8: "Ensure the last USER is not root"
+	PASSED for resource: /backend/Dockerfile.USER
+	File: /backend/Dockerfile:18-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-last-user-is-not-root
+Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+	PASSED for resource: /backend/Dockerfile.
+	File: /backend/Dockerfile:1-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	PASSED for resource: /backend/Dockerfile.HEALTHCHECK
+	File: /backend/Dockerfile:21-22
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	PASSED for resource: /backend/Dockerfile.USER
+	File: /backend/Dockerfile:18-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+	PASSED for resource: /frontend/Dockerfile.
+	File: /frontend/Dockerfile:1-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	PASSED for resource: /frontend/Dockerfile.FROM
+	File: /frontend/Dockerfile:1-1
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+	PASSED for resource: /frontend/Dockerfile.
+	File: /frontend/Dockerfile:1-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+	PASSED for resource: /frontend/Dockerfile.
+	File: /frontend/Dockerfile:1-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+Check: CKV_DOCKER_8: "Ensure the last USER is not root"
+	PASSED for resource: /frontend/Dockerfile.USER
+	File: /frontend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-last-user-is-not-root
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	PASSED for resource: /frontend/Dockerfile.HEALTHCHECK
+	File: /frontend/Dockerfile:17-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	PASSED for resource: /frontend/Dockerfile.USER
+	File: /frontend/Dockerfile:7-7
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	PASSED for resource: /frontend/Dockerfile.USER
+	File: /frontend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /backend/Dockerfile.ARG
+	File: /backend/Dockerfile:10-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /backend/Dockerfile.ENV
+	File: /backend/Dockerfile:11-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /backend/Dockerfile.ARG
+	File: /backend/Dockerfile:10-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /backend/Dockerfile.ENV
+	File: /backend/Dockerfile:11-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /backend/Dockerfile.ARG
+	File: /backend/Dockerfile:10-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /backend/Dockerfile.ENV
+	File: /backend/Dockerfile:11-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /backend/Dockerfile.ARG
+	File: /backend/Dockerfile:10-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /backend/Dockerfile.ENV
+	File: /backend/Dockerfile:11-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /backend/Dockerfile.ARG
+	File: /backend/Dockerfile:10-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /backend/Dockerfile.ENV
+	File: /backend/Dockerfile:11-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /backend/Dockerfile.RUN
+	File: /backend/Dockerfile:12-12
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /frontend/Dockerfile.RUN
+	File: /frontend/Dockerfile:8-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+github_actions scan results:
+
+Passed checks: 168, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_GHA_6: "Found artifact build without evidence of cosign sbom attestation in pipeline"
+	PASSED for resource: jobs
+	File: /.github/workflows/devsecops.yml:19-358
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(cambios)
+	File: /.github/workflows/devsecops.yml:20-60
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(gitleaks)
+	File: /.github/workflows/devsecops.yml:60-77
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(checkov)
+	File: /.github/workflows/devsecops.yml:77-110
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(pruebas)
+	File: /.github/workflows/devsecops.yml:110-133
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan)
+	File: /.github/workflows/devsecops.yml:133-202
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(publicar)
+	File: /.github/workflows/devsecops.yml:202-249
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar)
+	File: /.github/workflows/devsecops.yml:249-358
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(cambios)
+	File: /.github/workflows/devsecops.yml:20-60
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(gitleaks)
+	File: /.github/workflows/devsecops.yml:60-77
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(checkov)
+	File: /.github/workflows/devsecops.yml:77-110
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(pruebas)
+	File: /.github/workflows/devsecops.yml:110-133
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan)
+	File: /.github/workflows/devsecops.yml:133-202
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(publicar)
+	File: /.github/workflows/devsecops.yml:202-249
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar)
+	File: /.github/workflows/devsecops.yml:249-358
+Check: CKV_GHA_5: "Found artifact build without evidence of cosign sign execution in pipeline"
+	PASSED for resource: jobs
+	File: /.github/workflows/devsecops.yml:19-358
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(cambios)
+	File: /.github/workflows/devsecops.yml:20-60
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(gitleaks)
+	File: /.github/workflows/devsecops.yml:60-77
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(checkov)
+	File: /.github/workflows/devsecops.yml:77-110
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(pruebas)
+	File: /.github/workflows/devsecops.yml:110-133
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan)
+	File: /.github/workflows/devsecops.yml:133-202
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(publicar)
+	File: /.github/workflows/devsecops.yml:202-249
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar)
+	File: /.github/workflows/devsecops.yml:249-358
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(cambios)
+	File: /.github/workflows/devsecops.yml:20-60
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(gitleaks)
+	File: /.github/workflows/devsecops.yml:60-77
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(checkov)
+	File: /.github/workflows/devsecops.yml:77-110
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(pruebas)
+	File: /.github/workflows/devsecops.yml:110-133
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan)
+	File: /.github/workflows/devsecops.yml:133-202
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(publicar)
+	File: /.github/workflows/devsecops.yml:202-249
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar)
+	File: /.github/workflows/devsecops.yml:249-358
+Check: CKV_GHA_7: "The build output cannot be affected by user parameters other than the build entry point and the top-level source location. GitHub Actions workflow_dispatch inputs MUST be empty. "
+	PASSED for resource: on(DevSecOps)
+	File: /.github/workflows/devsecops.yml:4-11
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(cambios).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:25-31
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(cambios).steps[2](Comparar contra el commit base)
+	File: /.github/workflows/devsecops.yml:30-60
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(gitleaks).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:66-72
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(gitleaks).steps[2](Escanear secretos con Gitleaks)
+	File: /.github/workflows/devsecops.yml:71-77
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(checkov).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:80-84
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(checkov).steps[2](Instalar Python)
+	File: /.github/workflows/devsecops.yml:83-89
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(checkov).steps[3](Instalar Checkov)
+	File: /.github/workflows/devsecops.yml:88-92
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(checkov).steps[4](Ejecutar Checkov (cloudformation, dockerfile, github_actions))
+	File: /.github/workflows/devsecops.yml:91-99
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(checkov).steps[5](Publicar reporte en el resumen del job)
+	File: /.github/workflows/devsecops.yml:98-110
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(pruebas).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:115-119
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(pruebas).steps[2](Instalar Go)
+	File: /.github/workflows/devsecops.yml:118-125
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(pruebas).steps[3](go vet)
+	File: /.github/workflows/devsecops.yml:124-129
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(pruebas).steps[4](go test)
+	File: /.github/workflows/devsecops.yml:128-133
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:137-141
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[2](Configurar Buildx)
+	File: /.github/workflows/devsecops.yml:140-144
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[3](Construir imagen backend)
+	File: /.github/workflows/devsecops.yml:143-152
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[4](Construir imagen frontend)
+	File: /.github/workflows/devsecops.yml:151-160
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[5](Escanear backend con Trivy)
+	File: /.github/workflows/devsecops.yml:159-170
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[6](Escanear frontend con Trivy)
+	File: /.github/workflows/devsecops.yml:169-181
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[7](Guardar imagenes escaneadas para publicacion)
+	File: /.github/workflows/devsecops.yml:180-187
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[8](Subir reportes de Trivy)
+	File: /.github/workflows/devsecops.yml:186-196
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(build-scan).steps[9](Subir imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:195-202
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(publicar).steps[1](Descargar imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:212-219
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(publicar).steps[2](Cargar imagenes en Docker)
+	File: /.github/workflows/devsecops.yml:218-224
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(publicar).steps[3](Autenticar en GHCR)
+	File: /.github/workflows/devsecops.yml:223-231
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(publicar).steps[4](Publicar backend)
+	File: /.github/workflows/devsecops.yml:230-240
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(publicar).steps[5](Publicar frontend)
+	File: /.github/workflows/devsecops.yml:239-249
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:264-268
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[2](Configurar credenciales AWS)
+	File: /.github/workflows/devsecops.yml:267-278
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[3](Verificar vigencia de credenciales)
+	File: /.github/workflows/devsecops.yml:277-284
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[4](Desplegar stack finlogix)
+	File: /.github/workflows/devsecops.yml:283-296
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[5](Descargar reportes de Trivy de este run)
+	File: /.github/workflows/devsecops.yml:295-302
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[6](Registrar el despliegue en S3)
+	File: /.github/workflows/devsecops.yml:301-334
+Check: CKV_GHA_3: "Suspicious use of curl with secrets"
+	PASSED for resource: jobs(desplegar).steps[7](Prueba de humo)
+	File: /.github/workflows/devsecops.yml:333-358
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(cambios).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:25-31
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(cambios).steps[2](Comparar contra el commit base)
+	File: /.github/workflows/devsecops.yml:30-60
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(gitleaks).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:66-72
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(gitleaks).steps[2](Escanear secretos con Gitleaks)
+	File: /.github/workflows/devsecops.yml:71-77
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(checkov).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:80-84
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(checkov).steps[2](Instalar Python)
+	File: /.github/workflows/devsecops.yml:83-89
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(checkov).steps[3](Instalar Checkov)
+	File: /.github/workflows/devsecops.yml:88-92
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(checkov).steps[4](Ejecutar Checkov (cloudformation, dockerfile, github_actions))
+	File: /.github/workflows/devsecops.yml:91-99
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(checkov).steps[5](Publicar reporte en el resumen del job)
+	File: /.github/workflows/devsecops.yml:98-110
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(pruebas).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:115-119
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(pruebas).steps[2](Instalar Go)
+	File: /.github/workflows/devsecops.yml:118-125
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(pruebas).steps[3](go vet)
+	File: /.github/workflows/devsecops.yml:124-129
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(pruebas).steps[4](go test)
+	File: /.github/workflows/devsecops.yml:128-133
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:137-141
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[2](Configurar Buildx)
+	File: /.github/workflows/devsecops.yml:140-144
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[3](Construir imagen backend)
+	File: /.github/workflows/devsecops.yml:143-152
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[4](Construir imagen frontend)
+	File: /.github/workflows/devsecops.yml:151-160
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[5](Escanear backend con Trivy)
+	File: /.github/workflows/devsecops.yml:159-170
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[6](Escanear frontend con Trivy)
+	File: /.github/workflows/devsecops.yml:169-181
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[7](Guardar imagenes escaneadas para publicacion)
+	File: /.github/workflows/devsecops.yml:180-187
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[8](Subir reportes de Trivy)
+	File: /.github/workflows/devsecops.yml:186-196
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(build-scan).steps[9](Subir imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:195-202
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(publicar).steps[1](Descargar imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:212-219
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(publicar).steps[2](Cargar imagenes en Docker)
+	File: /.github/workflows/devsecops.yml:218-224
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(publicar).steps[3](Autenticar en GHCR)
+	File: /.github/workflows/devsecops.yml:223-231
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(publicar).steps[4](Publicar backend)
+	File: /.github/workflows/devsecops.yml:230-240
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(publicar).steps[5](Publicar frontend)
+	File: /.github/workflows/devsecops.yml:239-249
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:264-268
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[2](Configurar credenciales AWS)
+	File: /.github/workflows/devsecops.yml:267-278
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[3](Verificar vigencia de credenciales)
+	File: /.github/workflows/devsecops.yml:277-284
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[4](Desplegar stack finlogix)
+	File: /.github/workflows/devsecops.yml:283-296
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[5](Descargar reportes de Trivy de este run)
+	File: /.github/workflows/devsecops.yml:295-302
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[6](Registrar el despliegue en S3)
+	File: /.github/workflows/devsecops.yml:301-334
+Check: CKV_GHA_1: "Ensure ACTIONS_ALLOW_UNSECURE_COMMANDS isn't true on environment variables"
+	PASSED for resource: jobs(desplegar).steps[7](Prueba de humo)
+	File: /.github/workflows/devsecops.yml:333-358
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(cambios).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:25-31
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(cambios).steps[2](Comparar contra el commit base)
+	File: /.github/workflows/devsecops.yml:30-60
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(gitleaks).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:66-72
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(gitleaks).steps[2](Escanear secretos con Gitleaks)
+	File: /.github/workflows/devsecops.yml:71-77
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(checkov).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:80-84
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(checkov).steps[2](Instalar Python)
+	File: /.github/workflows/devsecops.yml:83-89
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(checkov).steps[3](Instalar Checkov)
+	File: /.github/workflows/devsecops.yml:88-92
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(checkov).steps[4](Ejecutar Checkov (cloudformation, dockerfile, github_actions))
+	File: /.github/workflows/devsecops.yml:91-99
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(checkov).steps[5](Publicar reporte en el resumen del job)
+	File: /.github/workflows/devsecops.yml:98-110
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(pruebas).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:115-119
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(pruebas).steps[2](Instalar Go)
+	File: /.github/workflows/devsecops.yml:118-125
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(pruebas).steps[3](go vet)
+	File: /.github/workflows/devsecops.yml:124-129
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(pruebas).steps[4](go test)
+	File: /.github/workflows/devsecops.yml:128-133
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:137-141
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[2](Configurar Buildx)
+	File: /.github/workflows/devsecops.yml:140-144
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[3](Construir imagen backend)
+	File: /.github/workflows/devsecops.yml:143-152
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[4](Construir imagen frontend)
+	File: /.github/workflows/devsecops.yml:151-160
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[5](Escanear backend con Trivy)
+	File: /.github/workflows/devsecops.yml:159-170
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[6](Escanear frontend con Trivy)
+	File: /.github/workflows/devsecops.yml:169-181
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[7](Guardar imagenes escaneadas para publicacion)
+	File: /.github/workflows/devsecops.yml:180-187
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[8](Subir reportes de Trivy)
+	File: /.github/workflows/devsecops.yml:186-196
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(build-scan).steps[9](Subir imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:195-202
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(publicar).steps[1](Descargar imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:212-219
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(publicar).steps[2](Cargar imagenes en Docker)
+	File: /.github/workflows/devsecops.yml:218-224
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(publicar).steps[3](Autenticar en GHCR)
+	File: /.github/workflows/devsecops.yml:223-231
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(publicar).steps[4](Publicar backend)
+	File: /.github/workflows/devsecops.yml:230-240
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(publicar).steps[5](Publicar frontend)
+	File: /.github/workflows/devsecops.yml:239-249
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:264-268
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[2](Configurar credenciales AWS)
+	File: /.github/workflows/devsecops.yml:267-278
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[3](Verificar vigencia de credenciales)
+	File: /.github/workflows/devsecops.yml:277-284
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[4](Desplegar stack finlogix)
+	File: /.github/workflows/devsecops.yml:283-296
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[5](Descargar reportes de Trivy de este run)
+	File: /.github/workflows/devsecops.yml:295-302
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[6](Registrar el despliegue en S3)
+	File: /.github/workflows/devsecops.yml:301-334
+Check: CKV_GHA_2: "Ensure run commands are not vulnerable to shell injection"
+	PASSED for resource: jobs(desplegar).steps[7](Prueba de humo)
+	File: /.github/workflows/devsecops.yml:333-358
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(cambios).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:25-31
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(cambios).steps[2](Comparar contra el commit base)
+	File: /.github/workflows/devsecops.yml:30-60
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(gitleaks).steps[1](Checkout (historial completo))
+	File: /.github/workflows/devsecops.yml:66-72
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(gitleaks).steps[2](Escanear secretos con Gitleaks)
+	File: /.github/workflows/devsecops.yml:71-77
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(checkov).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:80-84
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(checkov).steps[2](Instalar Python)
+	File: /.github/workflows/devsecops.yml:83-89
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(checkov).steps[3](Instalar Checkov)
+	File: /.github/workflows/devsecops.yml:88-92
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(checkov).steps[4](Ejecutar Checkov (cloudformation, dockerfile, github_actions))
+	File: /.github/workflows/devsecops.yml:91-99
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(checkov).steps[5](Publicar reporte en el resumen del job)
+	File: /.github/workflows/devsecops.yml:98-110
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(pruebas).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:115-119
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(pruebas).steps[2](Instalar Go)
+	File: /.github/workflows/devsecops.yml:118-125
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(pruebas).steps[3](go vet)
+	File: /.github/workflows/devsecops.yml:124-129
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(pruebas).steps[4](go test)
+	File: /.github/workflows/devsecops.yml:128-133
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:137-141
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[2](Configurar Buildx)
+	File: /.github/workflows/devsecops.yml:140-144
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[3](Construir imagen backend)
+	File: /.github/workflows/devsecops.yml:143-152
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[4](Construir imagen frontend)
+	File: /.github/workflows/devsecops.yml:151-160
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[5](Escanear backend con Trivy)
+	File: /.github/workflows/devsecops.yml:159-170
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[6](Escanear frontend con Trivy)
+	File: /.github/workflows/devsecops.yml:169-181
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[7](Guardar imagenes escaneadas para publicacion)
+	File: /.github/workflows/devsecops.yml:180-187
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[8](Subir reportes de Trivy)
+	File: /.github/workflows/devsecops.yml:186-196
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(build-scan).steps[9](Subir imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:195-202
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(publicar).steps[1](Descargar imagenes escaneadas)
+	File: /.github/workflows/devsecops.yml:212-219
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(publicar).steps[2](Cargar imagenes en Docker)
+	File: /.github/workflows/devsecops.yml:218-224
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(publicar).steps[3](Autenticar en GHCR)
+	File: /.github/workflows/devsecops.yml:223-231
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(publicar).steps[4](Publicar backend)
+	File: /.github/workflows/devsecops.yml:230-240
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(publicar).steps[5](Publicar frontend)
+	File: /.github/workflows/devsecops.yml:239-249
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[1](Checkout)
+	File: /.github/workflows/devsecops.yml:264-268
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[2](Configurar credenciales AWS)
+	File: /.github/workflows/devsecops.yml:267-278
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[3](Verificar vigencia de credenciales)
+	File: /.github/workflows/devsecops.yml:277-284
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[4](Desplegar stack finlogix)
+	File: /.github/workflows/devsecops.yml:283-296
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[5](Descargar reportes de Trivy de este run)
+	File: /.github/workflows/devsecops.yml:295-302
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[6](Registrar el despliegue en S3)
+	File: /.github/workflows/devsecops.yml:301-334
+Check: CKV_GHA_4: "Suspicious use of netcat with IP address"
+	PASSED for resource: jobs(desplegar).steps[7](Prueba de humo)
+	File: /.github/workflows/devsecops.yml:333-358
+Check: CKV2_GHA_1: "Ensure top-level permissions are not set to write-all"
+	PASSED for resource: on(DevSecOps)
+	File: /.github/workflows/devsecops.yml:11-14
+

@@ -1,0 +1,18 @@
+# Checks de Checkov relacionados con WAF y con el bucket de logs de WAF que pasan (infra/template.yaml)
+# En esta version de Checkov para CloudFormation el unico check propio de AWS::WAFv2::WebACL es CKV_AWS_192.
+# Capacidad del Web ACL: 1139 WCU (limite por defecto 1500), ver 04_wcu.txt.
+
+CKV_AWS_18 AWS::S3::Bucket.BucketLogsWaf - Ensure the S3 bucket has access logging enabled
+CKV_AWS_19 AWS::S3::Bucket.BucketLogsWaf - Ensure the S3 bucket has server-side-encryption enabled
+CKV_AWS_192 AWS::WAFv2::WebACL.WebAclAlb - Ensure WAF prevents message lookup in Log4j2. See CVE-2021-44228 aka log4jshell
+CKV_AWS_20 AWS::S3::Bucket.BucketLogsWaf - Ensure the S3 bucket does not allow READ permissions to everyone
+CKV_AWS_21 AWS::S3::Bucket.BucketLogsWaf - Ensure the S3 bucket has versioning enabled
+CKV_AWS_53 AWS::S3::Bucket.BucketLogsWaf - Ensure S3 bucket has block public ACLs enabled
+CKV_AWS_54 AWS::S3::Bucket.BucketLogsWaf - Ensure S3 bucket has block public policy enabled
+CKV_AWS_55 AWS::S3::Bucket.BucketLogsWaf - Ensure S3 bucket has ignore public ACLs enabled
+CKV_AWS_56 AWS::S3::Bucket.BucketLogsWaf - Ensure S3 bucket has RestrictPublicBuckets enabled
+CKV_AWS_57 AWS::S3::Bucket.BucketLogsWaf - Ensure the S3 bucket does not allow WRITE permissions to everyone
+SKIP CKV_AWS_149 AWS::SecretsManager::Secret.SecretoCognitoClient
+SKIP CKV_AWS_18 AWS::S3::Bucket.BucketLogs
+SKIP CKV_AWS_2 AWS::ElasticLoadBalancingV2::Listener.HttpListener
+SKIP CKV_AWS_260 AWS::EC2::SecurityGroup.SgAlb

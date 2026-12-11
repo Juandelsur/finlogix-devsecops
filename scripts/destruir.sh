@@ -15,6 +15,8 @@ if [ "$CONFIRMACION" != "destruir" ]; then
   exit 1
 fi
 
+# Incluye todos los buckets del stack, entre ellos aws-waf-logs-finlogix-<cuenta>
+# (logs de AWS WAF), que se vacia igual que los demas antes de eliminar el stack.
 BUCKETS=$(aws cloudformation describe-stack-resources --stack-name "$STACK_NAME" --region "$REGION" \
   --query "StackResources[?ResourceType=='AWS::S3::Bucket'].PhysicalResourceId" --output text)
 

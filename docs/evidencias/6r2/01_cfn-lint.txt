@@ -1,0 +1,3 @@
+# cfn-lint 2026-12-11T02:45:44Z
+$ cfn-lint infra/template.yaml
+exit=0
