@@ -1,0 +1,19 @@
+# Solicitudes de muestra del Web ACL finlogix-waf (2026-12-11T02:31:02Z a 2026-12-11T03:03:02Z)
+
+## Regla AWSManagedRulesCommonRuleSet
+2026-12-10T23:59:57.200000-03:00 BLOCK regla= AWS#AWSManagedRulesCommonRuleSet#CrossSiteScripting_QUERYARGUMENTS GET /?q=<script>alert(1)</script> <IP-cliente>  
+muestras: 1
+
+## Regla AWSManagedRulesSQLiRuleSet
+2026-12-10T23:59:57.757000-03:00 BLOCK regla= AWS#AWSManagedRulesSQLiRuleSet#SQLi_QUERYARGUMENTS GET /api/v1/liquidaciones?titular=%27%20OR%20%271%27=%271 <IP-cliente>  
+muestras: 1
+
+## Regla LimiteIntentosLogin
+2026-12-11T00:00:50.920000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+2026-12-11T00:00:46.307000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+2026-12-11T00:00:44.693000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+2026-12-11T00:00:41.516000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+2026-12-11T00:00:47.852000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+2026-12-11T00:00:43.097000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+2026-12-11T00:00:49.352000-03:00 BLOCK regla= - POST /api/v1/auth/login <IP-cliente> custom429 429
+muestras: 7

@@ -1,0 +1,44 @@
+# Pruebas de trafico (ALB finlogix-alb-1876451750.us-east-1.elb.amazonaws.com)
+
+[2026-12-11T02:59:54Z] $ curl -k -s -o /dev/null -w '%{http_code}' https://ALB/
+HTTP/2 200 
+server: nginx
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LogixPortal — FinLogix Austral SpA</title>
+  <lin
+
+[2026-12-11T02:59:55Z] $ curl -k -s -o /dev/null -w '%{http_code}' https://ALB/health
+HTTP/2 200 
+{"status":"ok"}
+
+
+[2026-12-11T02:59:56Z] $ curl -k -s -o /dev/null -w '%{http_code}' https://ALB/api/v1/liquidaciones (sin token)
+HTTP/2 401 
+{"error":"token de acceso ausente o inválido"}
+
+
+[2026-12-11T02:59:56Z] $ curl -k -s -o /dev/null -w '%{http_code}' XSS https://ALB/?q=<script>alert(1)</script>
+HTTP/2 403 
+server: awselb/2.0
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+</body>
+</html>
+
+
+[2026-12-11T02:59:57Z] $ curl -k -s -o /dev/null -w '%{http_code}' SQLi https://ALB/api/v1/liquidaciones?titular=' OR '1'='1
+HTTP/2 403 
+server: awselb/2.0
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+</body>
+</html>
+

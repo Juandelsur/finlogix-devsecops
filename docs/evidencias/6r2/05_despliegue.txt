@@ -1,0 +1,10 @@
+# Estado del despliegue 2026-12-11T02:59:50Z
+UPDATE_COMPLETE
+AWS::S3::Bucket	BucketArtefactos	UPDATE_COMPLETE
+AWS::S3::Bucket	BucketLogs	UPDATE_COMPLETE
+AWS::S3::Bucket	BucketLogsWaf	CREATE_COMPLETE
+AWS::WAFv2::WebACL	WebAclAlb	CREATE_COMPLETE
+AWS::WAFv2::WebACLAssociation	WebAclAsociacionAlb	CREATE_COMPLETE
+AWS::WAFv2::LoggingConfiguration	WebAclLogging	CREATE_COMPLETE
+WebACL asociado al ALB:
+finlogix-waf	1139

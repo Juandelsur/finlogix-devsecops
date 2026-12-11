@@ -1,0 +1,14 @@
+# Logs de WAF (S3, aws-waf-logs-finlogix-693764518517): solicitudes con accion BLOCK (IP del cliente omitida)
+hora UTC | accion | terminatingRuleId | regla dentro del grupo | solicitud | codigo
+2026-12-11T02:59:57Z | BLOCK | AWSManagedRulesCommonRuleSet | CrossSiteScripting_QUERYARGUMENTS | GET /?q=<script>alert(1)</script> | None
+2026-12-11T02:59:57Z | BLOCK | AWSManagedRulesSQLiRuleSet | SQLi_QUERYARGUMENTS | GET /api/v1/liquidaciones?titular=%27%20OR%20%271%27=%271 | None
+2026-12-11T03:00:41Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:43Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:44Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:46Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:47Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:49Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:50Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+2026-12-11T03:00:52Z | BLOCK | LimiteIntentosLogin | - | POST /api/v1/auth/login | 429
+total BLOCK: 10 | total ALLOW: 29
+campos ocultos / headers sensibles vistos: []

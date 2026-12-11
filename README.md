@@ -42,6 +42,20 @@ docker compose down
 
 Cada 403 se registra como evento de auditoría (`evento=acceso_denegado`, solicitante, grupos y titular pedido); el registro no incluye el token.
 
+## Protección perimetral (AWS WAF)
+
+Un Web ACL regional (`finlogix-waf`, acción por defecto Allow, 1139 de 1500 WCU) se asocia al ALB y evalúa las solicitudes antes de que lleguen a los contenedores. Reglas en orden:
+
+| # | Regla | Función | Acción |
+|---|---|---|---|
+| 1 | `AWSManagedRulesAmazonIpReputationList` | IP con mala reputación | Block (403) |
+| 2 | `AWSManagedRulesCommonRuleSet` | OWASP general, incluido XSS | Block (403) |
+| 3 | `AWSManagedRulesKnownBadInputsRuleSet` | Entradas maliciosas conocidas (Log4j, etc.) | Block (403) |
+| 4 | `AWSManagedRulesSQLiRuleSet` | Inyección SQL | Block (403) |
+| 5 | `LimiteIntentosLogin` | Más de 10 solicitudes por IP en 60 s a `/api/v1/auth/login` | Block (429, `{"error":"demasiados_intentos"}`) |
+
+La regla de frecuencia complementa, no sustituye, la protección de Cognito contra fuerza bruta. Los logs del WAF se entregan al bucket `aws-waf-logs-finlogix-<cuenta>` (cifrado, sin acceso público, solo TLS) con los headers `authorization` y `cookie` ocultos. `scripts/destruir.sh` lo vacía junto con los demás buckets del stack. Evidencias en `docs/evidencias/6r2/`.
+
 ## Pipeline DevSecOps
 
 En `.github/workflows/devsecops.yml`, cada gate bloquea al siguiente (push a `main`, pull request hacia `main` o manual).

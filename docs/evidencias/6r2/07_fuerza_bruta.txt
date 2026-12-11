@@ -1,0 +1,54 @@
+# Fuerza bruta: 30 POST /api/v1/auth/login, uno por segundo, credenciales invalidas
+intento | hora UTC | codigo | cuerpo
+1 | 2026-12-11T03:00:02Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+2 | 2026-12-11T03:00:04Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+3 | 2026-12-11T03:00:06Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+4 | 2026-12-11T03:00:08Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+5 | 2026-12-11T03:00:09Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+6 | 2026-12-11T03:00:11Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+7 | 2026-12-11T03:00:13Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+8 | 2026-12-11T03:00:15Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+9 | 2026-12-11T03:00:17Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+10 | 2026-12-11T03:00:19Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+11 | 2026-12-11T03:00:20Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+12 | 2026-12-11T03:00:22Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+13 | 2026-12-11T03:00:24Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+14 | 2026-12-11T03:00:25Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+15 | 2026-12-11T03:00:27Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+16 | 2026-12-11T03:00:29Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+17 | 2026-12-11T03:00:30Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+18 | 2026-12-11T03:00:32Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+19 | 2026-12-11T03:00:34Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+20 | 2026-12-11T03:00:36Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+21 | 2026-12-11T03:00:37Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+22 | 2026-12-11T03:00:39Z | 401 | {"error":"usuario, contraseña o código de verificación incorrectos"}
+
+23 | 2026-12-11T03:00:41Z | 429 | {"error":"demasiados_intentos"}
+24 | 2026-12-11T03:00:42Z | 429 | {"error":"demasiados_intentos"}
+25 | 2026-12-11T03:00:44Z | 429 | {"error":"demasiados_intentos"}
+26 | 2026-12-11T03:00:45Z | 429 | {"error":"demasiados_intentos"}
+27 | 2026-12-11T03:00:47Z | 429 | {"error":"demasiados_intentos"}
+28 | 2026-12-11T03:00:48Z | 429 | {"error":"demasiados_intentos"}
+29 | 2026-12-11T03:00:50Z | 429 | {"error":"demasiados_intentos"}
+30 | 2026-12-11T03:00:52Z | 429 | {"error":"demasiados_intentos"}
