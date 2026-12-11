@@ -842,8 +842,8 @@ Resources:
 
   # Capacidad (WCU) de las reglas: IpReputationList 25 + CommonRuleSet 700 +
   # KnownBadInputs 200 + SQLiRuleSet 200 + regla de frecuencia con alcance
-  # acotado a una ruta (menos de 20) = alrededor de 1145, bajo el limite por
-  # defecto de 1500 WCU del Web ACL.
+  # acotado a una ruta = 1139 WCU (medido con wafv2 check-capacity), bajo el
+  # limite por defecto de 1500 WCU del Web ACL.
   WebAclAlb:
     Type: AWS::WAFv2::WebACL
     Properties:
