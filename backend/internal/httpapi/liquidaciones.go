@@ -44,8 +44,30 @@ func (a *API) handleLiquidaciones(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resultado := todas
-	if !identidad.EnGrupo(grupoAuditores) {
+	esAuditor := identidad.EnGrupo(grupoAuditores)
+	titular := r.URL.Query().Get("titular")
+
+	// Rechazamos de forma explicita la consulta de un titular ajeno por parte
+	// de quien no pertenece al grupo auditores. Registramos el evento sin el
+	// token.
+	if titular != "" && titular != identidad.Username && !esAuditor {
+		a.Logger.WarnContext(r.Context(), "acceso denegado a liquidaciones de otro titular",
+			"evento", "acceso_denegado",
+			"solicitante", identidad.Username,
+			"grupos", identidad.Grupos,
+			"titular_solicitado", titular,
+		)
+		writeError(w, http.StatusForbidden, "acceso_denegado")
+		return
+	}
+
+	var resultado []liquidaciones.Liquidacion
+	switch {
+	case titular != "":
+		resultado = filtrarPorTitular(todas, titular)
+	case esAuditor:
+		resultado = todas
+	default:
 		resultado = filtrarPorTitular(todas, identidad.Username)
 	}
 

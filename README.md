@@ -29,6 +29,19 @@ docker compose down
 
 `edge` (puerto `127.0.0.1:8000`) imita, solo en local, las reglas de enrutamiento del ALB: `/health` y `/api/*` van al backend, el resto al frontend. `backend` y `frontend` no publican puertos propios.
 
+## Control de acceso por grupo
+
+`GET /api/v1/liquidaciones` acepta el parámetro opcional `titular`. El grupo proviene de Cognito (claim `cognito:groups` del access token).
+
+| Solicitud | transportistas | clientes | auditores |
+|---|---|---|---|
+| Sin `titular` | 200, solo las propias | 200, solo las propias | 200, todas |
+| `titular` = su propio usuario | 200, las propias | 200, las propias | 200, las propias |
+| `titular` = otro usuario | 403 `{"error":"acceso_denegado"}` | 403 `{"error":"acceso_denegado"}` | 200, solo las de ese titular |
+| Sin token, token inválido o revocado | 401 | 401 | 401 |
+
+Cada 403 se registra como evento de auditoría (`evento=acceso_denegado`, solicitante, grupos y titular pedido); el registro no incluye el token.
+
 ## Pipeline DevSecOps
 
 En `.github/workflows/devsecops.yml`, cada gate bloquea al siguiente (push a `main`, pull request hacia `main` o manual).

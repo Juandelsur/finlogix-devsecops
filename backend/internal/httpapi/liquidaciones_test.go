@@ -1,10 +1,13 @@
 package httpapi
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/Juandelsur/finlogix-devsecops/backend/internal/auth"
@@ -104,5 +107,101 @@ func TestHandleLiquidaciones_CognitoNoDisponible(t *testing.T) {
 
 	if rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("status = %d, esperado 503", rec.Code)
+	}
+}
+
+func peticionConTitular(bearer, titular string) *http.Request {
+	req := peticionLiquidaciones(bearer)
+	q := req.URL.Query()
+	q.Set("titular", titular)
+	req.URL.RawQuery = q.Encode()
+	return req
+}
+
+func apiConIdentidades() *API {
+	verif := fakeVerificador{identidades: map[string]auth.Identidad{
+		"token-transportista": {Username: "transportista01", Grupos: []string{"transportistas"}},
+		"token-cliente":       {Username: "cliente01", Grupos: []string{"clientes"}},
+		"token-auditor":       {Username: "auditor01", Grupos: []string{"auditores"}},
+	}}
+	return nuevaAPIDeTest(nil, verif, fakeRepositorio{liquidaciones: liquidacionesDeTest})
+}
+
+func TestHandleLiquidaciones_Titular(t *testing.T) {
+	casos := []struct {
+		nombre         string
+		token          string
+		titular        string
+		estado         int
+		titularesEsper []string
+	}{
+		{"transportista pide lo propio", "token-transportista", "transportista01", http.StatusOK, []string{"transportista01"}},
+		{"cliente pide lo propio", "token-cliente", "cliente01", http.StatusOK, []string{"cliente01"}},
+		{"transportista pide cliente01", "token-transportista", "cliente01", http.StatusForbidden, nil},
+		{"cliente pide transportista01", "token-cliente", "transportista01", http.StatusForbidden, nil},
+		{"auditor pide cliente01", "token-auditor", "cliente01", http.StatusOK, []string{"cliente01"}},
+		{"auditor pide transportista01", "token-auditor", "transportista01", http.StatusOK, []string{"transportista01"}},
+		{"auditor pide titular sin liquidaciones", "token-auditor", "nadie", http.StatusOK, []string{}},
+	}
+	for _, c := range casos {
+		t.Run(c.nombre, func(t *testing.T) {
+			rec := httptest.NewRecorder()
+			apiConIdentidades().NewRouter().ServeHTTP(rec, peticionConTitular(c.token, c.titular))
+
+			if rec.Code != c.estado {
+				t.Fatalf("status = %d, esperado %d (body=%s)", rec.Code, c.estado, rec.Body.String())
+			}
+			if c.estado == http.StatusForbidden {
+				var e map[string]string
+				if err := json.Unmarshal(rec.Body.Bytes(), &e); err != nil || e["error"] != "acceso_denegado" {
+					t.Fatalf("body = %s, esperado {\"error\":\"acceso_denegado\"}", rec.Body.String())
+				}
+				return
+			}
+			var got []liquidaciones.Liquidacion
+			if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
+				t.Fatalf("decode body: %v", err)
+			}
+			if len(got) != len(c.titularesEsper) {
+				t.Fatalf("len(got) = %d, esperado %d", len(got), len(c.titularesEsper))
+			}
+			for _, l := range got {
+				if l.Titular != c.titularesEsper[0] {
+					t.Fatalf("titular inesperado %q", l.Titular)
+				}
+			}
+		})
+	}
+}
+
+func TestHandleLiquidaciones_TitularVacioEquivaleASinTitular(t *testing.T) {
+	rec := httptest.NewRecorder()
+	apiConIdentidades().NewRouter().ServeHTTP(rec, peticionConTitular("token-transportista", ""))
+
+	var got []liquidaciones.Liquidacion
+	if rec.Code != http.StatusOK || json.Unmarshal(rec.Body.Bytes(), &got) != nil || len(got) != 1 {
+		t.Fatalf("status = %d, body = %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestHandleLiquidaciones_Rechazo403SeRegistraSinToken(t *testing.T) {
+	var buf bytes.Buffer
+	api := apiConIdentidades()
+	api.Logger = slog.New(slog.NewTextHandler(&buf, nil))
+	rec := httptest.NewRecorder()
+
+	api.NewRouter().ServeHTTP(rec, peticionConTitular("token-cliente", "transportista01"))
+
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("status = %d, esperado 403", rec.Code)
+	}
+	log := buf.String()
+	for _, esperado := range []string{"acceso_denegado", "solicitante=cliente01", "clientes", "titular_solicitado=transportista01"} {
+		if !strings.Contains(log, esperado) {
+			t.Errorf("el registro no contiene %q: %s", esperado, log)
+		}
+	}
+	if strings.Contains(log, "token-cliente") {
+		t.Errorf("el registro contiene el token: %s", log)
 	}
 }

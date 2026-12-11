@@ -85,8 +85,16 @@ for usuario in transportista01 cliente01; do
   cuerpo=$(cuerpo_de "$resp")
   verificar "GET liquidaciones de $usuario -> 200" "200" "$estado"
 
+  propias=$(printf '%s' "$cuerpo" | jq -r --arg u "$usuario" '[.[] | select(.titular == $u)] | length')
+  echo "      $usuario ve $propias liquidaciones propias"
+  mayor_que_cero="false"
+  if [ "${propias:-0}" -gt 0 ] 2>/dev/null; then
+    mayor_que_cero="true"
+  fi
+  verificar "$usuario ve al menos una liquidacion propia" "true" "$mayor_que_cero"
+
   otros=$(printf '%s' "$cuerpo" | jq -r --arg u "$usuario" '[.[] | select(.titular != $u)] | length')
-  verificar "$usuario solo ve sus propias liquidaciones" "0" "$otros"
+  verificar "$usuario solo ve sus propias liquidaciones (ajenas)" "0" "$otros"
 done
 
 resp=$(peticion GET /api/v1/liquidaciones "" "${TOKEN[auditor01]}")
@@ -95,11 +103,31 @@ cuerpo=$(cuerpo_de "$resp")
 verificar "GET liquidaciones de auditor01 -> 200" "200" "$estado"
 
 titulares=$(printf '%s' "$cuerpo" | jq -r '[.[].titular] | unique | length')
+echo "      auditor01 ve liquidaciones de $titulares titulares"
 mas_de_un_titular="false"
 if [ "${titulares:-0}" -gt 1 ] 2>/dev/null; then
   mas_de_un_titular="true"
 fi
 verificar "auditor01 ve liquidaciones de mas de un titular" "true" "$mas_de_un_titular"
+echo
+
+echo "--- Rechazo explicito por grupo (parametro titular) ---"
+resp=$(peticion GET "/api/v1/liquidaciones?titular=cliente01" "" "${TOKEN[transportista01]}")
+verificar "transportista01 pide titular=cliente01 -> 403" "403" "$(estado_de "$resp")"
+verificar "cuerpo del 403 (transportista01)" "acceso_denegado" "$(cuerpo_de "$resp" | jq -r '.error // empty')"
+
+resp=$(peticion GET "/api/v1/liquidaciones?titular=transportista01" "" "${TOKEN[cliente01]}")
+verificar "cliente01 pide titular=transportista01 -> 403" "403" "$(estado_de "$resp")"
+verificar "cuerpo del 403 (cliente01)" "acceso_denegado" "$(cuerpo_de "$resp" | jq -r '.error // empty')"
+
+resp=$(peticion GET "/api/v1/liquidaciones?titular=cliente01" "" "${TOKEN[auditor01]}")
+cuerpo=$(cuerpo_de "$resp")
+verificar "auditor01 pide titular=cliente01 -> 200" "200" "$(estado_de "$resp")"
+total=$(printf '%s' "$cuerpo" | jq -r 'length')
+ajenas=$(printf '%s' "$cuerpo" | jq -r '[.[] | select(.titular != "cliente01")] | length')
+echo "      auditor01 recibe $total liquidaciones de cliente01"
+verificar "auditor01 recibe al menos una liquidacion" "true" "$([ "${total:-0}" -gt 0 ] 2>/dev/null && echo true || echo false)"
+verificar "todas las liquidaciones recibidas son de cliente01" "0" "$ajenas"
 echo
 
 echo "--- Casos negativos de login (mismo mensaje de error) ---"
