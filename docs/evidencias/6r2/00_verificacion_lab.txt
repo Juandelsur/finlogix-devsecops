@@ -5,7 +5,7 @@ $ aws wafv2 create-web-acl (REGIONAL, default Allow)
         "Name": "prueba-lab-waf",
         "Id": "f1953a3a-0c2d-447c-8abf-de12763d5519",
         "Description": "",
-        "LockToken": "6c7f741e-4ee1-4223-9a3e-b7edd9b6315e",
+        "LockToken": "[omitido]",
         "ARN": "arn:aws:wafv2:us-east-1:693764518517:regional/webacl/prueba-lab-waf/f1953a3a-0c2d-447c-8abf-de12763d5519"
     }
 }

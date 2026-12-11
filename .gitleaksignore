@@ -1,0 +1,2 @@
+# Falso positivo: LockToken de un Web ACL de prueba de AWS WAF (token de concurrencia, no una credencial), ya eliminado; consta en la evidencia de la verificacion del Lab (iteracion 6R-2).
+60c02bd6bcaba0ca82b3b1ef93ecab9036e1ccfb:docs/evidencias/6r2/00_verificacion_lab.txt:generic-api-key:8
