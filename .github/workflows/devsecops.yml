@@ -325,7 +325,16 @@ jobs:
           echo "clave=${CLAVE}" >> "$GITHUB_OUTPUT"
 
       - name: Desplegar stack finlogix
+        env:
+          # La plantilla no define un valor por defecto y, al crear el stack, no
+          # existe un valor previo que conservar.
+          CERTIFICADO_ARN: ${{ vars.CERTIFICADO_ARN }}
         run: |
+          if [ -z "${CERTIFICADO_ARN}" ]; then
+            echo "::error::Falta la variable CERTIFICADO_ARN en el environment 'produccion'."
+            exit 1
+          fi
+
           aws cloudformation deploy \
             --stack-name finlogix \
             --template-file infra/template.yaml \
@@ -333,6 +342,7 @@ jobs:
             --capabilities CAPABILITY_IAM \
             --no-fail-on-empty-changeset \
             --parameter-overrides \
+              CertificadoArn="${CERTIFICADO_ARN}" \
               ImagenBackend=${{ env.BACKEND_IMAGE }}:${{ github.sha }} \
               ImagenFrontend=${{ env.FRONTEND_IMAGE }}:${{ github.sha }} \
               CodigoRotacionS3Key=${{ steps.lambda_rotacion.outputs.clave }}

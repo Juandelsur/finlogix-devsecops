@@ -18,8 +18,9 @@ fi
 
 # Incluye todos los buckets del stack, entre ellos aws-waf-logs-finlogix-<cuenta>
 # (logs de AWS WAF), que se vacia igual que los demas antes de eliminar el stack.
+# Excluimos los ya eliminados para poder reintentar tras un DELETE_FAILED.
 BUCKETS=$(aws cloudformation describe-stack-resources --stack-name "$STACK_NAME" --region "$REGION" \
-  --query "StackResources[?ResourceType=='AWS::S3::Bucket'].PhysicalResourceId" --output text)
+  --query "StackResources[?ResourceType=='AWS::S3::Bucket' && ResourceStatus!='DELETE_COMPLETE'].PhysicalResourceId" --output text)
 
 if [ -z "$BUCKETS" ]; then
   echo "El stack no tiene buckets S3 (o no existe); continuo con la eliminacion del stack."

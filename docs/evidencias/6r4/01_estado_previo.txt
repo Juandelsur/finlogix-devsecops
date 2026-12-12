@@ -1,0 +1,78 @@
+# 6R-4: estado previo a la destruccion
+# Fecha UTC: 2026-12-12T03:00:00Z
+
+$ aws cloudformation describe-stacks --query "Stacks[?starts_with(StackName,'finlogix')].[StackName,StackStatus,CreationTime,LastUpdatedTime]" --output table
+-------------------------------------------------------------------------------------------------------------------
+|                                                 DescribeStacks                                                  |
++--------------------+------------------+------------------------------------+------------------------------------+
+|  finlogix-base     |  UPDATE_COMPLETE |  2026-12-12T00:21:54.389000+00:00  |  2026-12-12T01:34:10.137000+00:00  |
+|  finlogix-auditoria|  UPDATE_COMPLETE |  2026-12-06T17:21:15.496000+00:00  |  2026-12-12T01:34:48.404000+00:00  |
+|  finlogix          |  UPDATE_COMPLETE |  2026-12-06T16:41:22.085000+00:00  |  2026-12-12T02:07:05.531000+00:00  |
++--------------------+------------------+------------------------------------+------------------------------------+
+
+$ aws cloudformation describe-stack-resources --stack-name finlogix-base --query 'StackResources[].[LogicalResourceId,PhysicalResourceId,ResourceStatus,Timestamp]' --output text
+BucketCodigo	finlogix-codigo-693764518517	CREATE_COMPLETE	2026-12-12T00:22:17.582000+00:00
+BucketCodigoPolicy	finlogix-codigo-693764518517	UPDATE_COMPLETE	2026-12-12T01:34:14.571000+00:00
+
+$ aws cloudformation describe-stack-resources --stack-name finlogix-auditoria --query 'StackResources[].[LogicalResourceId,PhysicalResourceId,ResourceStatus,Timestamp]' --output text
+AuditoriaKmsKey	9b776f56-2843-4d01-8db1-8e7c6930033f	CREATE_COMPLETE	2026-12-06T17:21:40.242000+00:00
+BucketAuditoria	finlogix-auditoria-693764518517	CREATE_COMPLETE	2026-12-06T17:21:55.305000+00:00
+BucketAuditoriaPolicy	finlogix-auditoria-693764518517	UPDATE_COMPLETE	2026-12-12T01:34:52.545000+00:00
+Trail	finlogix-trail	CREATE_COMPLETE	2026-12-06T17:22:00.389000+00:00
+
+$ aws cloudtrail describe-trails --query 'trailList[].[Name,S3BucketName,HasCustomEventSelectors,LogFileValidationEnabled]' --output text
+finlogix-trail	finlogix-auditoria-693764518517	True	True
+
+$ aws cloudtrail get-trail-status --name $(aws cloudtrail describe-trails --query 'trailList[0].TrailARN' --output text) --query '{IsLogging:IsLogging,LatestDeliveryTime:LatestDeliveryTime}'
+{
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-11T23:56:27.556000-03:00"
+}
+
+$ aws s3api list-objects-v2 --bucket finlogix-codigo-693764518517 --query 'length(Contents)'
+5
+
+$ aws acm describe-certificate --certificate-arn arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d --query 'Certificate.{Arn:CertificateArn,Status:Status,Type:Type,NotAfter:NotAfter,InUseBy:InUseBy}'
+{
+    "Arn": "arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d",
+    "Status": "ISSUED",
+    "Type": "IMPORTED",
+    "NotAfter": "2027-12-06T18:15:27-03:00",
+    "InUseBy": [
+        "arn:aws:elasticloadbalancing:us-east-1:693764518517:loadbalancer/app/finlogix-alb/d136d89ddf5fd9ec"
+    ]
+}
+
+$ aws cloudformation describe-stacks --stack-name finlogix --query 'Stacks[0].StackId' --output text
+arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/de6a21e0-f193-11f1-b576-0affca6c2909
+
+$ aws cloudformation describe-stacks --stack-name finlogix --query 'Stacks[0].Parameters[].[ParameterKey,ParameterValue]' --output table
+---------------------------------------------------------------------------------------------------------------------
+|                                                  DescribeStacks                                                   |
++--------------------------+----------------------------------------------------------------------------------------+
+|  CertificadoArn          |  arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d   |
+|  ImagenFrontend          |  ghcr.io/juandelsur/finlogix-frontend:37108ccd59dc8a07e5c3a1554cef127d4848c1c2         |
+|  LabRoleUniqueId         |  AROA2DB4WOJ23KV2CEO76                                                                 |
+|  CodigoRotacionS3Key     |  lambda/rotacion-cognito/37108ccd59dc8a07e5c3a1554cef127d4848c1c2.zip                  |
+|  ProteccionBorradoCognito|  INACTIVE                                                                              |
+|  TipoInstancia           |  t3.micro                                                                              |
+|  ImagenBackend           |  ghcr.io/juandelsur/finlogix-backend:37108ccd59dc8a07e5c3a1554cef127d4848c1c2          |
+|  AmiId                   |  /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64                 |
++--------------------------+----------------------------------------------------------------------------------------+
+
+$ aws cloudformation describe-stacks --stack-name finlogix --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output table
+------------------------------------------------------------------------------------------------------------------------------------
+|                                                          DescribeStacks                                                          |
++----------------------+-----------------------------------------------------------------------------------------------------------+
+|  AlbDnsName          |  finlogix-alb-1876451750.us-east-1.elb.amazonaws.com                                                      |
+|  CognitoUserPoolId   |  us-east-1_kTa1OU1E4                                                                                      |
+|  AutoScalingGroupName|  finlogix-asg-app                                                                                         |
+|  CognitoAppClientId  |  1fgu7q4qslnoqs44th3p8uvash                                                                               |
+|  WebAclArn           |  arn:aws:wafv2:us-east-1:693764518517:regional/webacl/finlogix-waf/f0178154-0b3a-4c27-b004-e7e008284c15   |
++----------------------+-----------------------------------------------------------------------------------------------------------+
+
+$ aws cloudformation get-template-summary --template-body file://infra/template.yaml --query 'Parameters[?DefaultValue==null].ParameterKey'  # parametros sin valor por defecto
+CertificadoArn	CodigoRotacionS3Key
+
+$ gh variable list --env produccion
+CERTIFICADO_ARN	arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d	2026-12-12T02:59:48Z
