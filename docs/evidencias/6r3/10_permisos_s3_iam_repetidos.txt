@@ -1,0 +1,15 @@
+## Repeticion de las pruebas de S3 e IAM (CommandId 7426f848-22a3-423d-8f61-6cda17297e9b) contra un bucket existente y no vacio
+## Nota: la linea 'PERMITIDO s3:DeleteBucket' de 09 es invalida (S3 devuelve NoSuchBucket antes de evaluar permisos en un bucket inexistente) y 'iam:CreateUser' en 09 era en realidad iam:GetUser.
+Success	=== Control: credenciales del instance profile
+AUTORIZADO s3:DeleteBucket sobre bucket existente y no vacio (S3 respondio BucketNotEmpty: habria llegado a borrar si estuviera vacio)
+OTRO       iam:GetUser :: 
+
+=== Sesion restringida (politica del template: solo GetSecretValue sobre el secreto)
+DENEGADO   s3:DeleteBucket sobre bucket existente y no vacio
+DENEGADO   s3:ListBucket del mismo bucket
+DENEGADO   s3:DeleteObject del objeto de prueba
+DENEGADO   iam:GetUser
+DENEGADO   iam:ListRoles
+DENEGADO   iam:CreateUser
+DENEGADO   iam:AttachRolePolicy
+	

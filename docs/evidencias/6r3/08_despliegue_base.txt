@@ -1,0 +1,31 @@
+$ aws cloudformation deploy --stack-name finlogix-base --template-file infra/base.yaml
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - finlogix-base
+
+{
+    "Estado": "CREATE_COMPLETE",
+    "Salidas": [
+        {
+            "OutputKey": "BucketCodigoNombre",
+            "OutputValue": "finlogix-codigo-693764518517",
+            "Description": "Bucket con el paquete de la Lambda de rotacion del secreto de Cognito",
+            "ExportName": "finlogix-base-BucketCodigo"
+        }
+    ]
+}
+
+{
+    "Status": "Enabled"
+}
+{
+    "SSEAlgorithm": "AES256"
+}
+{
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+}
+{"Sid":"ExigirTLS","Effect":"Deny","Cond":{"Bool":{"aws:SecureTransport":"false"}}}

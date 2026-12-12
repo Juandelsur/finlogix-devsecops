@@ -1,0 +1,33 @@
+## Prueba de permisos por SSM Run Command en i-0a37ec5f1d9899cea (CommandId 765fdbdb-e6ad-43cf-9080-ee55a8623d0d)
+{
+    "Estado": "Success",
+    "Codigo": 0
+}
+instancia=i-0a37ec5f1d9899cea secreto=finlogix/cognito/app-client-secret
+politica de sesion vigente en el script de la instancia:
+POLICY="{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"secretsmanager:GetSecretValue","Resource":"$SECRET_ARN"}]}"
+
+=== A. Credenciales del instance profile (las que usa el UserData nuevo para etiquetar)
+arn:aws:sts::693764518517:assumed-role/LabRole/i-0a37ec5f1d9899cea
+describe-secret (consulta exacta del UserData), etiqueta actual = ''
+PERMITIDO  ec2:CreateTags sobre la propia instancia (clave de prueba)
+etiqueta visible tras crear: permisos
+PERMITIDO  ec2:DeleteTags (limpieza)
+etiqueta tras eliminar: None
+-- controles (para comparar con la sesion restringida):
+PERMITIDO  CONTROL instance profile: s3:DeleteBucket (bucket inexistente)
+PERMITIDO  CONTROL instance profile: iam:ListRoles
+
+=== B. Sesion restringida (assume-role de LabRole con la politica de sesion del template)
+arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-<instancia>
+get-secret-value (permitido): {"VersionId":"5b2e3211-0e82-d9b3-5905-b280fd8df7d6","longitud_secreto":52}
+DENEGADO   secretsmanager:DescribeSecret sobre el mismo secreto
+DENEGADO   secretsmanager:GetSecretValue de otro secreto
+DENEGADO   ec2:CreateTags sobre la propia instancia (dry-run)
+PERMITIDO  s3:DeleteBucket (bucket inexistente)
+DENEGADO   iam:ListRoles
+DENEGADO   iam:GetRole LabRole
+DENEGADO   iam:CreateUser (dry: usuario inexistente se crearia)
+
+--- stderr:
+
