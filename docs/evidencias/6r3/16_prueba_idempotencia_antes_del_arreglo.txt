@@ -1,0 +1,3 @@
+FAIL: test_no_repite_set_desired_capacity_si_la_capacidad_ya_esta_aplicada (test_rotacion.Propagacion.test_no_repite_set_desired_capacity_si_la_capacidad_ya_esta_aplicada)
+Ran 26 tests in 0.043s
+FAILED (failures=1)

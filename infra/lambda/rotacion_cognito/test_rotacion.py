@@ -87,11 +87,12 @@ class Base(unittest.TestCase):
             "ClientSecrets": [{"ClientSecretId": i} for i in ids]
         }
 
-    def asg_con(self, instancias, minimo=2, maximo=3, destinos=("tg1",)):
+    def asg_con(self, instancias, minimo=2, maximo=3, destinos=("tg1",), deseada=None):
         self.asg.describe_auto_scaling_groups.return_value = {
             "AutoScalingGroups": [
                 {
                     "Instances": instancias,
+                    "DesiredCapacity": minimo if deseada is None else deseada,
                     "MinSize": minimo,
                     "MaxSize": maximo,
                     "TargetGroupARNs": list(destinos),
@@ -213,6 +214,52 @@ class PasoProbar(Base):
         parametros = self.cognito.initiate_auth.call_args.kwargs["AuthParameters"]
         self.assertEqual(parametros["USERNAME"], rotacion.USUARIO_PRUEBA)
         self.assertTrue(parametros["SECRET_HASH"])
+
+
+class FallaDeTestSecret(Base):
+    def preparar(self):
+        self.etiquetas[rotacion.ETIQUETA_ACTUAL] = "id-vigente"
+        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = V_NUEVA + ":id-nuevo"
+        self.cognito_con("id-vigente", "id-nuevo")
+        self.sm.get_secret_value.return_value = {"SecretString": "malo"}
+        self.secreto_valido_responde(False)
+
+    def test_descarta_el_secreto_agregado_y_la_etapa_pendiente_y_relanza_el_error(self):
+        self.preparar()
+        with self.assertRaises(ValueError):
+            rotacion.handler(self.evento("testSecret"), self.contexto)
+        self.cognito.delete_user_pool_client_secret.assert_called_once_with(
+            UserPoolId="us-east-1_PRUEBA", ClientId="cliente123", ClientSecretId="id-nuevo"
+        )
+        self.sm.update_secret_version_stage.assert_called_once_with(
+            SecretId=ARN, VersionStage="AWSPENDING", RemoveFromVersionId=V_NUEVA
+        )
+        self.assertNotIn(rotacion.ETIQUETA_PENDIENTE, self.etiquetas)
+        self.assertEqual(self.etiquetas[rotacion.ETIQUETA_ACTUAL], "id-vigente")
+
+    def test_nunca_elimina_el_secreto_vigente(self):
+        self.preparar()
+        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = V_NUEVA + ":id-vigente"
+        with self.assertRaises(ValueError):
+            rotacion.handler(self.evento("testSecret"), self.contexto)
+        self.cognito.delete_user_pool_client_secret.assert_not_called()
+
+    def test_no_toca_un_secreto_pendiente_de_otra_version(self):
+        self.preparar()
+        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = "otra-version:id-ajeno"
+        with self.assertRaises(ValueError):
+            rotacion.handler(self.evento("testSecret"), self.contexto)
+        self.cognito.delete_user_pool_client_secret.assert_not_called()
+        self.assertEqual(self.etiquetas[rotacion.ETIQUETA_PENDIENTE], "otra-version:id-ajeno")
+
+    def test_otros_pasos_que_fallan_no_descartan_nada(self):
+        self.preparar()
+        self.cognito.add_user_pool_client_secret.side_effect = error("InternalErrorException")
+        self.sm.get_secret_value.return_value = {"SecretString": "v"}
+        self.etiquetas.pop(rotacion.ETIQUETA_PENDIENTE)
+        with self.assertRaises(ClientError):
+            rotacion.handler(self.evento("setSecret"), self.contexto)
+        self.sm.update_secret_version_stage.assert_not_called()
 
 
 class PasoFinalizar(Base):
@@ -365,6 +412,17 @@ class Propagacion(Base):
         self.propagar()
         self.asg.set_desired_capacity.assert_not_called()
         self.cognito.delete_user_pool_client_secret.assert_not_called()
+
+    def test_no_repite_set_desired_capacity_si_la_capacidad_ya_esta_aplicada(self):
+        # La instancia de reemplazo ya fue solicitada (deseada=3) pero el ASG
+        # todavia no la lista: no volvemos a pedir la misma capacidad.
+        self.asg_con([instancia("i-1"), instancia("i-2")], deseada=3)
+        self.ec2_con({"i-1": descripcion_ec2("vieja"), "i-2": descripcion_ec2("vieja")})
+        self.contexto.get_remaining_time_in_millis.return_value = 1000
+        with mock.patch.object(rotacion, "registrar") as registro:
+            self.propagar(cambiando=True)
+        self.asg.set_desired_capacity.assert_not_called()
+        self.assertIn("capacidad_sin_cambio", [c.args[0] for c in registro.call_args_list])
 
     def test_una_cadena_duplicada_no_actua(self):
         self.etiquetas[rotacion.ETIQUETA_CANDADO] = f"otra:{int(rotacion.time.time())}"

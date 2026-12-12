@@ -374,6 +374,9 @@ Resources:
     Properties:
       LogGroupName: /aws/lambda/finlogix-rotacion-cognito
       RetentionInDays: 365
+      Tags:
+        - Key: Proyecto
+          Value: FinLogix
     Metadata:
       checkov:
         skip:
@@ -391,6 +394,9 @@ Resources:
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
       Timeout: 900
       MemorySize: 256
+      Tags:
+        - Key: Proyecto
+          Value: FinLogix
       Code:
         S3Bucket: !ImportValue finlogix-base-BucketCodigo
         S3Key: !Ref CodigoRotacionS3Key

@@ -1,0 +1,20 @@
+## Prueba 6 (6a): falla simulada de testSecret
+  [01:01:01] ANTES: AWSCURRENT=12ba18ca secretos_Cognito=1 instancias=['353a83', 'bc76dd'] deseada=2 AWSPENDING_colgando=[] etiqueta_pendiente=None
+  [01:01:01] preparada version AWSPENDING af9f9072 con un valor V' (no se registra)
+  [01:01:01] agregado a Cognito un secreto W distinto de V' (id ...1797037261461) y fijada la etiqueta pendiente, como si setSecret hubiera dejado un estado inconsistente
+  [01:01:02] PREPARADO: AWSCURRENT=12ba18ca secretos_Cognito=2 instancias=['353a83', 'bc76dd'] deseada=2 AWSPENDING_colgando=['af9f9072'] etiqueta_pendiente=af9f9072-e9c1-4192-93e0-d1bd51f4ffbe:1fgu7q4qslnoqs44th3p8uvash--1797037261461
+  [01:01:20] invocacion de testSecret -> FunctionError=Unhandled | Cognito rechaza el secreto nuevo (version af9f9072-e9c1-4192-93e0-d1bd51f4ffbe)
+  [01:01:24] DESPUES: AWSCURRENT=12ba18ca secretos_Cognito=2 instancias=['353a83', 'bc76dd'] deseada=2 AWSPENDING_colgando=['af9f9072'] etiqueta_pendiente=af9f9072-e9c1-4192-93e0-d1bd51f4ffbe:1fgu7q4qslnoqs44th3p8uvash--1797037261461
+   OK    testSecret fallo
+   OK    AWSCURRENT no cambio
+   OK    las instancias y la capacidad del ASG no se tocaron
+   FALLA no quedan secretos huerfanos en Cognito (1 antes, 2 despues)
+   FALLA no hay versiones AWSPENDING colgando
+   FALLA la etiqueta pendiente fue retirada
+RESULTADO: 3 criterio(s) incumplido(s)
+  [01:01:24] limpieza manual del estado de la prueba:
+   secreto huerfano eliminado de Cognito ...1797037261461
+   etapa AWSPENDING retirada de la version af9f9072
+   (no se pudo retirar AWSPENDING de af9f9072: InvalidParameterException)
+  [01:01:26] TRAS LIMPIEZA: AWSCURRENT=12ba18ca secretos_Cognito=1 instancias=['353a83', 'bc76dd'] deseada=2 AWSPENDING_colgando=[] etiqueta_pendiente=None
+SONDEO DURANTE LA PRUEBA: 99 peticiones (2026-12-12T01:00:38Z a 2026-12-12T01:01:47Z), con codigo inesperado: 0

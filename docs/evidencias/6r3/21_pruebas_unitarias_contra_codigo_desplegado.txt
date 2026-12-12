@@ -1,0 +1,4 @@
+FAIL: test_descarta_el_secreto_agregado_y_la_etapa_pendiente_y_relanza_el_error
+FAIL: test_no_repite_set_desired_capacity_si_la_capacidad_ya_esta_aplicada
+Ran 30 tests in 0.042s
+FAILED (failures=2)

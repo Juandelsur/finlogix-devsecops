@@ -1,0 +1,2269 @@
+[
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ2QAKXZLTRD:<sesion redactada>",
+   "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<sesion redactada>",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+     "arn": "arn:aws:iam::693764518517:role/voclabs",
+     "accountId": "693764518517",
+     "userName": "voclabs"
+    },
+    "attributes": {
+     "creationDate": "2026-12-11T23:44:14Z",
+     "mfaAuthenticated": "false"
+    }
+   }
+  },
+  "eventTime": "2026-12-12T00:43:37Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/E,Z,b,AN,n cfg/retry-mode#standard md/installer#source sid/6f526add0dd5 md/prompt#off md/command#secretsmanager.get-secret-value",
+  "requestParameters": {
+   "secretId": "finlogix/cognito/app-client-secret"
+  },
+  "responseElements": null,
+  "requestID": "19578c4b-e886-4b03-ab6c-9c0b2ea279e9",
+  "eventID": "272fbe15-729b-4c7c-a349-28e6cc96146a",
+  "readOnly": true,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "X25519MLKEM768"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_LU4Vj8TXDXGBXbMN.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ2QAKXZLTRD:<sesion redactada>",
+   "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<sesion redactada>",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+     "arn": "arn:aws:iam::693764518517:role/voclabs",
+     "accountId": "693764518517",
+     "userName": "voclabs"
+    },
+    "attributes": {
+     "creationDate": "2026-12-11T23:44:14Z",
+     "mfaAuthenticated": "false"
+    }
+   }
+  },
+  "eventTime": "2026-12-12T00:43:39Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/AN,E,b,n,Z cfg/retry-mode#standard md/installer#source sid/6f526add0dd5 md/prompt#off md/command#secretsmanager.get-secret-value",
+  "requestParameters": {
+   "secretId": "finlogix/cognito/app-client-secret"
+  },
+  "responseElements": null,
+  "requestID": "cc879b04-a357-4aa5-9256-78bd6854da2a",
+  "eventID": "f15e5239-16f3-43be-bf1b-460783475388",
+  "readOnly": true,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "X25519MLKEM768"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_LU4Vj8TXDXGBXbMN.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:17Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "errorCode": "ResourceNotFoundException",
+  "errorMessage": "Secrets Manager can't find the specified secret value for VersionId: 12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "versionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+   "versionStage": "AWSPENDING"
+  },
+  "responseElements": null,
+  "requestID": "125fc003-d921-46fd-a6e2-a797ffe5206b",
+  "eventID": "2d16943e-d5a0-4b53-beb3-c57dd4a4b0c9",
+  "readOnly": true,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ2QAKXZLTRD:<sesion redactada>",
+   "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<sesion redactada>",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+     "arn": "arn:aws:iam::693764518517:role/voclabs",
+     "accountId": "693764518517",
+     "userName": "voclabs"
+    },
+    "attributes": {
+     "creationDate": "2026-12-11T23:44:14Z",
+     "mfaAuthenticated": "false"
+    }
+   }
+  },
+  "eventTime": "2026-12-12T00:44:17Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "RotateSecret",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,E,n,AN,Z cfg/retry-mode#standard md/installer#source sid/6f526add0dd5 md/prompt#off md/command#secretsmanager.rotate-secret",
+  "requestParameters": {
+   "secretId": "finlogix/cognito/app-client-secret",
+   "clientRequestToken": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+   "rotateImmediately": true
+  },
+  "responseElements": {
+   "versionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+   "name": "finlogix/cognito/app-client-secret",
+   "arn": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+  },
+  "requestID": "65a23674-2e3b-409f-8bab-5629c03e2af5",
+  "eventID": "44d9055a-5aa7-42bf-91be-e728920f5221",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "X25519MLKEM768"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:18Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:cognito-secret-id-pendiente",
+     "value": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1:1fgu7q4qslnoqs44th3p8uvash--1797036258666"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "30053330-3634-4676-857e-e7dd6da6f6a8",
+  "eventID": "24fb2936-2fb2-4116-b982-6b02d0fadfdc",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:18Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "PutSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "clientRequestToken": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+   "versionStages": [
+    "AWSPENDING"
+   ]
+  },
+  "responseElements": {
+   "arn": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+  },
+  "requestID": "4f7ce857-872e-488a-b9b6-9f2ba73b3764",
+  "eventID": "2913a081-d3ec-4da8-96a8-c87fc2d49457",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_Y1Mh7tyGR2S6Cvnh.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:18Z",
+  "eventSource": "cognito-idp.amazonaws.com",
+  "eventName": "AddUserPoolClientSecret",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "userPoolId": "us-east-1_kTa1OU1E4",
+   "clientId": "1fgu7q4qslnoqs44th3p8uvash",
+   "clientSecret": "HIDDEN_DUE_TO_SECURITY_REASONS"
+  },
+  "responseElements": {
+   "clientSecretDescriptor": {
+    "clientSecretId": "1fgu7q4qslnoqs44th3p8uvash--1797036258666",
+    "clientSecretCreateDate": "Dec 12, 2026, 12:44:18 AM"
+   }
+  },
+  "requestID": "276030fb-a1ac-418c-9773-93a492bd3166",
+  "eventID": "4f7aaedb-bee6-4198-ac19-c99ff082723f",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "cognito-idp.us-east-1.amazonaws.com"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:18Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "versionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+   "versionStage": "AWSPENDING"
+  },
+  "responseElements": null,
+  "requestID": "eb6500ee-0a81-4fd1-801b-e750ab15c22a",
+  "eventID": "666e1adf-4fd6-415c-bdd9-0db6f6dd014d",
+  "readOnly": true,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:18Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "versionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+   "versionStage": "AWSPENDING"
+  },
+  "responseElements": null,
+  "requestID": "968e39ef-ece5-47b9-a8d4-10c26174af05",
+  "eventID": "dfae7eba-ad4e-4b5b-843e-0caab708bb89",
+  "readOnly": true,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:19Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:cognito-secret-id-actual",
+     "value": "1fgu7q4qslnoqs44th3p8uvash--1797036258666"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "8a9665d9-516b-48e5-ba80-a3d46006dfb0",
+  "eventID": "0137dfdd-39ee-4529-83e4-03af62cd6642",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:19Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "UpdateSecretVersionStage",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "versionStage": "AWSCURRENT",
+   "removeFromVersionId": "4fec4143-f482-d704-8ff1-adec80b7c16f",
+   "moveToVersionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"
+  },
+  "responseElements": {
+   "name": "finlogix/cognito/app-client-secret",
+   "arn": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+  },
+  "requestID": "4c35e2cd-bd61-4d67-bbe1-20e8f731a91d",
+  "eventID": "1985ec6c-70f5-4254-ae34-59dc325daca5",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:19Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "UntagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tagKeys": [
+    "finlogix:cognito-secret-id-pendiente"
+   ]
+  },
+  "responseElements": null,
+  "requestID": "1e113da2-c1c7-48a6-93f1-8855e3f5a0f8",
+  "eventID": "2a63b1d9-f390-4113-8f90-547db9f00244",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:20Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036260"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "796173cc-07f9-4538-aff4-a4277a0e4143",
+  "eventID": "bbfc403e-6d2a-473b-8999-c6fdd7fd6bd0",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_M66dRuXhYGYac6tT.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:21Z",
+  "eventSource": "autoscaling.amazonaws.com",
+  "eventName": "SetDesiredCapacity",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "autoScalingGroupName": "finlogix-asg-app",
+   "desiredCapacity": 3,
+   "honorCooldown": false
+  },
+  "responseElements": null,
+  "requestID": "05347f6d-3cea-4e4c-bb1e-39dc85ffe084",
+  "eventID": "8232e2ab-fc9d-43a1-a038-08241992e8f4",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "autoscaling.us-east-1.amazonaws.com"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:44:41Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036281"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "4de679bb-5248-4575-95d0-936637aa4195",
+  "eventID": "24e3881d-1720-4316-84d0-8b861d86fe21",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_Y1Mh7tyGR2S6Cvnh.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:45:02Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036302"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "e3a4c6f0-9adf-465c-9fed-55036a17a7ff",
+  "eventID": "fadbfee7-58aa-4804-85d2-003b5d210939",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:45:24Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036324"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "44262f40-3008-4da8-9fcd-d950b7ffbf84",
+  "eventID": "f99fdfc6-9a7f-4e8b-8e28-ffdc5ddecb3c",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_M66dRuXhYGYac6tT.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:45:46Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036346"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "946245f9-59de-4037-aefc-5846fcc066ce",
+  "eventID": "200becf0-788e-4c2f-8846-ede0ee058452",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-carga-i-022f4c31006353a83",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-022f4c31006353a83",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:45:57Z",
+     "mfaAuthenticated": "false"
+    }
+   }
+  },
+  "eventTime": "2026-12-12T00:45:58Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "aws-cli/2.38.0 md/awscrt#0.37.0 ua/2.1 os/linux#6.18.65-133.195.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython m/E,b,g,Z cfg/retry-mode#standard md/installer#source sid/f5258a2d5d89 md/distrib#amzn.2023 md/prompt#off md/command#secretsmanager.get-secret-value",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+  },
+  "responseElements": null,
+  "requestID": "5ee9da9c-a5f4-4a5f-a2b2-c4283e9417ae",
+  "eventID": "67c1529a-5063-48c5-93b1-463d1f0d7529",
+  "readOnly": true,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:46:07Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036367"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "06b99f79-16ce-42fc-b38a-dc7273f91af2",
+  "eventID": "04fa6cfd-2ef0-4e47-be7f-426099348c8b",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_M66dRuXhYGYac6tT.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:46:28Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036388"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "826e545b-293c-4550-ba22-6868b88d20bf",
+  "eventID": "294d214b-aade-40f4-b545-b62743518500",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:46:30Z",
+  "eventSource": "autoscaling.amazonaws.com",
+  "eventName": "TerminateInstanceInAutoScalingGroup",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "instanceId": "i-0e8b79dad1a6fef04",
+   "shouldDecrementDesiredCapacity": true
+  },
+  "responseElements": {
+   "activity": {
+    "activityId": "2386899e-dce1-2b26-3c02-4953beac52cf",
+    "autoScalingGroupName": "finlogix-asg-app",
+    "description": "Terminating EC2 instance: i-0e8b79dad1a6fef04",
+    "cause": "At 2026-12-12T00:46:30Z instance i-0e8b79dad1a6fef04 was taken out of service in response to a user request, shrinking the capacity from 3 to 2.",
+    "startTime": "2026-12-12T00:46:30Z",
+    "statusCode": "InProgress",
+    "progress": 0,
+    "details": "{\"Availability Zone ID\":\"use1-az4\",\"Subnet ID\":\"subnet-016bd9acce9bf7e6c\",\"Availability Zone\":\"us-east-1b\"}"
+   }
+  },
+  "requestID": "1721067a-de1a-4b43-9e7e-3df4a70b82bf",
+  "eventID": "a1f5fa09-a4e6-4756-ba2d-329df1c09d94",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "autoscaling.us-east-1.amazonaws.com"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:46:50Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036410"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "f657d769-f4fa-4f0f-bb88-70e0c1d9fc2c",
+  "eventID": "90e6cd26-13e6-4a05-a882-2ab453507b90",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:47:12Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036432"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "ec8b2688-7f9a-489d-8c6a-9f478d02efd1",
+  "eventID": "be38d20c-c215-4513-8ec6-47ab924b82bc",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:47:33Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036453"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "9b3d458d-ed01-4e9f-bbda-5bce1e9994f4",
+  "eventID": "9d132c79-8008-4aaa-9de1-081b6582144b",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:47:35Z",
+  "eventSource": "autoscaling.amazonaws.com",
+  "eventName": "SetDesiredCapacity",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "autoScalingGroupName": "finlogix-asg-app",
+   "desiredCapacity": 3,
+   "honorCooldown": false
+  },
+  "responseElements": null,
+  "requestID": "92453973-0f0b-431d-aaa9-a48e0b984f57",
+  "eventID": "cdf94fdb-773d-4ebb-881c-4d952ccaa6dc",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "autoscaling.us-east-1.amazonaws.com"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:47:55Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036475"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "d7e6ae6f-1e07-4147-9c20-1d5de1b2b012",
+  "eventID": "b4a0ae3c-4e62-4b64-943a-0f2ad7d39d17",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:48:17Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036497"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "d6244d6e-2876-40ef-8ef0-c50fd06b6562",
+  "eventID": "8c4c471b-8865-465d-b8a0-743fccae753a",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:48:39Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036519"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "7578beab-7388-4d66-b7d0-830e0470a523",
+  "eventID": "d754a3c5-baf2-4c73-af47-8eb369fa8808",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:00Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036540"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "8fb74a5b-1a1c-4b1c-8a71-cf35a105b24a",
+  "eventID": "396189bd-4989-4bb2-96d2-5b5e4f82e406",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-carga-i-0edda996c59bc76dd",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0edda996c59bc76dd",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:49:13Z",
+     "mfaAuthenticated": "false"
+    }
+   }
+  },
+  "eventTime": "2026-12-12T00:49:14Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "aws-cli/2.38.0 md/awscrt#0.37.0 ua/2.1 os/linux#6.18.65-133.195.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython m/E,g,b,Z cfg/retry-mode#standard md/installer#source sid/bd2cc5c77e4f md/distrib#amzn.2023 md/prompt#off md/command#secretsmanager.get-secret-value",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+  },
+  "responseElements": null,
+  "requestID": "6131b7f6-648a-42cc-b174-311c2e92521d",
+  "eventID": "5321a119-ccdc-49ba-a890-43dba3253dbf",
+  "readOnly": true,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_s2MJzbMjz6srwGcm.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:21Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036561"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "376bad1e-986d-4c9f-97e7-bf7becddd47e",
+  "eventID": "ccc60989-336e-4cd9-8da2-acfa9121784c",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:23Z",
+  "eventSource": "autoscaling.amazonaws.com",
+  "eventName": "TerminateInstanceInAutoScalingGroup",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "instanceId": "i-0939cbdf4a8d3e317",
+   "shouldDecrementDesiredCapacity": true
+  },
+  "responseElements": {
+   "activity": {
+    "activityId": "6026899e-e773-14f8-c58e-108e0f4f536e",
+    "autoScalingGroupName": "finlogix-asg-app",
+    "description": "Terminating EC2 instance: i-0939cbdf4a8d3e317",
+    "cause": "At 2026-12-12T00:49:23Z instance i-0939cbdf4a8d3e317 was taken out of service in response to a user request, shrinking the capacity from 3 to 2.",
+    "startTime": "2026-12-12T00:49:23Z",
+    "statusCode": "InProgress",
+    "progress": 0,
+    "details": "{\"Availability Zone ID\":\"use1-az2\",\"Subnet ID\":\"subnet-0917bcf43f6bf4bda\",\"Availability Zone\":\"us-east-1a\"}"
+   }
+  },
+  "requestID": "536c638f-cf5f-4457-99d8-a421e824c7ee",
+  "eventID": "83541c9d-bfad-4e23-ac83-2873adee3990",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "autoscaling.us-east-1.amazonaws.com"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:43Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "TagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tags": [
+    {
+     "key": "finlogix:propagacion-candado",
+     "value": "552200d0456b41f18799de1c6d1917a7:1797036583"
+    }
+   ]
+  },
+  "responseElements": null,
+  "requestID": "d8cc725e-248a-4d6e-8040-beeecb215342",
+  "eventID": "464626f2-2dd4-4314-aeb9-6c3418ce01d4",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:45Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "GetSecretValue",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "versionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"
+  },
+  "responseElements": null,
+  "requestID": "7ad06b81-7c78-472a-9f33-6f967fc648ad",
+  "eventID": "f7fd2663-ca81-4bc8-a5d0-497387ba3d60",
+  "readOnly": true,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_s2MJzbMjz6srwGcm.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:46Z",
+  "eventSource": "secretsmanager.amazonaws.com",
+  "eventName": "UntagResource",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+   "tagKeys": [
+    "finlogix:propagacion-candado"
+   ]
+  },
+  "responseElements": null,
+  "requestID": "3b577241-5640-4245-bf41-91710ba956a5",
+  "eventID": "c04474f4-fed0-46e4-bece-e3e6f739a716",
+  "readOnly": false,
+  "resources": [
+   {
+    "accountId": "693764518517",
+    "type": "AWS::SecretsManager::Secret",
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+   }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+   "keyExchange": "x25519"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_s2MJzbMjz6srwGcm.json.gz"
+ },
+ {
+  "eventVersion": "1.11",
+  "userIdentity": {
+   "type": "AssumedRole",
+   "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+   "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+   "accountId": "693764518517",
+   "accessKeyId": "<redactada>",
+   "sessionContext": {
+    "sessionIssuer": {
+     "type": "Role",
+     "principalId": "AROA2DB4WOJ23KV2CEO76",
+     "arn": "arn:aws:iam::693764518517:role/LabRole",
+     "accountId": "693764518517",
+     "userName": "LabRole"
+    },
+    "attributes": {
+     "creationDate": "2026-12-12T00:37:37Z",
+     "mfaAuthenticated": "false"
+    }
+   },
+   "inScopeOf": {
+    "issuerType": "AWS::Lambda::Function",
+    "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+    "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+   }
+  },
+  "eventTime": "2026-12-12T00:49:46Z",
+  "eventSource": "cognito-idp.amazonaws.com",
+  "eventName": "DeleteUserPoolClientSecret",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "<redactada>",
+  "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+  "requestParameters": {
+   "userPoolId": "us-east-1_kTa1OU1E4",
+   "clientId": "1fgu7q4qslnoqs44th3p8uvash",
+   "clientSecretId": "1fgu7q4qslnoqs44th3p8uvash--1797035859809"
+  },
+  "responseElements": null,
+  "requestID": "d8bece55-fb05-458e-8ca7-1c959cabbf6a",
+  "eventID": "d8613e97-049e-4bd0-8cba-c86b7d3bf417",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "693764518517",
+  "eventCategory": "Management",
+  "tlsDetails": {
+   "tlsVersion": "TLSv1.3",
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "cognito-idp.us-east-1.amazonaws.com"
+  },
+  "_objetoS3": "finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz"
+ }
+]

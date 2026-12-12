@@ -89,7 +89,14 @@ def handler(event, context):
     if paso not in pasos:
         raise ValueError(f"Paso de rotacion desconocido: {paso}")
     registrar("paso", paso=paso, version=token)
-    pasos[paso](sm, arn, token, context)
+    try:
+        pasos[paso](sm, arn, token, context)
+    except Exception:
+        # Si el secreto nuevo no supera la verificacion, no dejamos rastros:
+        # AWSCURRENT y las instancias no se modifican.
+        if paso == "testSecret":
+            descartar_pendiente(sm, arn, token)
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -276,6 +283,28 @@ def probar_secreto_pendiente(sm, arn, token, _contexto):
     raise ValueError(f"Cognito rechaza el secreto nuevo (version {token})")
 
 
+def descartar_pendiente(sm, arn, token):
+    """Deshace lo que setSecret dejo para una version que no paso testSecret."""
+    etiquetas = etiquetas_secreto(sm, arn)
+    version, _, secreto_id = etiquetas.get(ETIQUETA_PENDIENTE, "::").partition(":")
+    if version == token and secreto_id and secreto_id != etiquetas.get(ETIQUETA_ACTUAL):
+        cfg = config()
+        try:
+            cliente("cognito-idp").delete_user_pool_client_secret(
+                UserPoolId=cfg["pool"], ClientId=cfg["cliente"], ClientSecretId=secreto_id
+            )
+            registrar("secreto_pendiente_eliminado", id=secreto_id)
+        except ClientError as error:
+            registrar("secreto_pendiente_no_eliminado", id=secreto_id, codigo=codigo_error(error))
+    if version == token:
+        sm.untag_resource(SecretId=arn, TagKeys=[ETIQUETA_PENDIENTE])
+    try:
+        sm.update_secret_version_stage(SecretId=arn, VersionStage="AWSPENDING", RemoveFromVersionId=token)
+    except ClientError as error:
+        registrar("pendiente_no_retirado", version=token, codigo=codigo_error(error))
+    registrar("rotacion_revertida", version=token)
+
+
 def finalizar_secreto(sm, arn, token, contexto):
     actual = version_actual(sm, arn)
     if actual != token:
@@ -460,6 +489,13 @@ def avanzar(evento, version):
         return "completo"
 
     if len(vivas) <= base:
+        if grupo["DesiredCapacity"] > base:
+            registrar(
+                "capacidad_sin_cambio",
+                deseada=grupo["DesiredCapacity"],
+                motivo="el reemplazo ya fue solicitado y aun no figura en el grupo",
+            )
+            return "esperar:reemplazo en lanzamiento"
         if cambiando:
             motivo = estado_ocupado(vivas)
             if motivo:
