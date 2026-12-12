@@ -646,16 +646,19 @@ Resources:
       TargetType: instance
       HealthCheckProtocol: HTTP
       HealthCheckPath: /
-      # Intervalo de 10s y umbral de 2 detectan un nodo caido en ~20s;
+      # Intervalo de 5s y umbral de 2 para descartar un nodo caido en ~10s;
       # deregistration_delay bajo evita retener conexiones durante el
-      # failover hacia el nodo sano de la otra AZ.
-      HealthCheckIntervalSeconds: 10
-      HealthCheckTimeoutSeconds: 5
+      # failover, y con least_outstanding_requests enviamos menos solicitudes
+      # al nodo que las acumula sin responder.
+      HealthCheckIntervalSeconds: 5
+      HealthCheckTimeoutSeconds: 4
       HealthyThresholdCount: 2
       UnhealthyThresholdCount: 2
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "15"
+        - Key: load_balancing.algorithm.type
+          Value: least_outstanding_requests
       Tags:
         - Key: Name
           Value: finlogix-tg-frontend
@@ -670,13 +673,15 @@ Resources:
       TargetType: instance
       HealthCheckProtocol: HTTP
       HealthCheckPath: /health
-      HealthCheckIntervalSeconds: 10
-      HealthCheckTimeoutSeconds: 5
+      HealthCheckIntervalSeconds: 5
+      HealthCheckTimeoutSeconds: 4
       HealthyThresholdCount: 2
       UnhealthyThresholdCount: 2
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "15"
+        - Key: load_balancing.algorithm.type
+          Value: least_outstanding_requests
       Tags:
         - Key: Name
           Value: finlogix-tg-backend
