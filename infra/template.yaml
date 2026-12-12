@@ -352,6 +352,9 @@ Resources:
     Properties:
       Name: finlogix/cognito/app-client-secret
       Description: Client secret del app client de Cognito (LogixPay-API).
+      # Sin propiedad Tags a proposito: la funcion de rotacion escribe en este
+      # secreto las etiquetas finlogix:* (secreto vigente en Cognito, candado
+      # de propagacion) y una actualizacion del stack no debe pisarlas.
       # Valor de arranque: no es el secreto de Cognito. La primera rotacion
       # (RotacionProgramacion) lo reemplaza por un secreto propio y retira el
       # original del app client. Al no fijar SecretString, una actualizacion
