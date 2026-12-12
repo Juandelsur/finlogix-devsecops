@@ -11,3 +11,20 @@ cd44d39f998f70b1515d180bda1ca4dbf1d105fd:docs/evidencias/6r3/17_cloudtrail_event
 # Falso positivo: ClientSecretId (identificador, nunca el valor) del secreto del app client de Cognito en los eventos de CloudTrail (iteracion 6R-3c); CloudTrail oculta el valor como HIDDEN_DUE_TO_SECURITY_REASONS.
 cd44d39f998f70b1515d180bda1ca4dbf1d105fd:docs/evidencias/6r3/17_cloudtrail_eventos.json:generic-api-key:382
 cd44d39f998f70b1515d180bda1ca4dbf1d105fd:docs/evidencias/6r3/17_cloudtrail_eventos.json:generic-api-key:2252
+# Falso positivo: identificadores (ClientSecretId, nunca el valor) de un User Pool de prueba ya eliminado en la verificacion de dos secretos de Cognito (iteracion 6R-3a).
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/05_deriva_y_asg_sin_instance_refresh.txt:generic-api-key:2
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/03_prueba_dos_secretos.txt:generic-api-key:9
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/03_prueba_dos_secretos.txt:generic-api-key:18
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/03_prueba_dos_secretos.txt:generic-api-key:28
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/03_prueba_dos_secretos.txt:generic-api-key:32
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/03_prueba_dos_secretos.txt:generic-api-key:68
+# Falso positivo: tokens de version de una rotacion de prueba y un ClientSecretId de un secreto y un User Pool de prueba ya eliminados (iteracion 6R-3a); no son valores de secretos.
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/04_prueba_lambda_labrole.txt:generic-api-key:21
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/04_prueba_lambda_labrole.txt:generic-api-key:52
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/04_prueba_lambda_labrole.txt:generic-api-key:53
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/04_prueba_lambda_labrole.txt:generic-api-key:54
+6046462582825dfd6997ca065bcbd3c96c1594f3:docs/evidencias/6r3/04_prueba_lambda_labrole.txt:generic-api-key:55
+# Falso positivo: identificador (ClientSecretId, nunca el valor) del secreto vigente del app client en la foto de estado posterior al despliegue (iteracion 6R-3c).
+3737da6c9adec118354bae32e11bb7513a5eae62:docs/evidencias/6r3/19_deriva_despues.txt:generic-api-key:7
+# Falso positivo: cadena literal de prueba 'prueba-ocultamiento' usada como valor de Authorization en la comprobacion del ocultamiento de headers del WAF (iteracion 6R-2); no es un token real.
+41d0a4bc18c69a2bfd6718838ba24f98b0f80458:docs/evidencias/6r2/10_ocultamiento_headers.txt:curl-auth-header:5

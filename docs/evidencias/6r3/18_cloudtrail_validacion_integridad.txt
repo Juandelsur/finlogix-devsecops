@@ -1,8 +1,10 @@
-$ aws cloudtrail validate-logs --trail-arn <finlogix-trail> --start-time 2026-12-12T00:00:00Z --end-time 2026-12-12T01:00:00Z
-Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-12T00:00:00Z and 2026-12-12T01:00:00Z
+$ aws cloudtrail validate-logs --trail-arn <finlogix-trail> --start-time 2026-12-12T00:00:00Z --end-time <ahora>   (ejecutado a las 01:26:38Z)
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-12T00:00:00Z and 2026-12-12T01:26:38Z
 
-Results requested for 2026-12-12T00:00:00Z to 2026-12-12T01:00:00Z
+Results requested for 2026-12-12T00:00:00Z to 2026-12-12T01:26:38Z
 Results found for 2026-12-12T00:00:00Z to 2026-12-12T00:21:59Z:
 
 1/1 digest files valid
 32/32 log files valid
+
+Estado: los archivos de la ventana de la rotacion (00:43-00:50 UTC) NO estan cubiertos por ningun digest publicado; la validacion criptografica de esos archivos queda pendiente.
