@@ -1,0 +1,52 @@
+# Extracto de la consola de la instancia detenida (segundos desde el arranque)
+# Obtenido: 2026-12-12T16:25:20Z
+
+$ aws ec2 get-console-output --instance-id i-0e107b6de5b3a4d49 --latest  (filtrado desde la caida de los contenedores)
+[  324.141869] docker0: port 2(vethe28958e) entered disabled state
+[  324.142717] vethfb318bb: renamed from eth0
+[  324.194305] docker0: port 2(vethe28958e) entered disabled state
+[  324.212882] vethe28958e (unregistering): left allmulticast mode
+[  324.214943] vethe28958e (unregistering): left promiscuous mode
+[  324.215754] docker0: port 2(vethe28958e) entered disabled state
+[  324.301846] docker0: port 1(vetheaecc46) entered disabled state
+[  324.305600] vethf1b70f2: renamed from eth0
+[  324.397896] docker0: port 1(vetheaecc46) entered disabled state
+[  324.399075] vetheaecc46 (unregistering): left allmulticast mode
+[  324.405876] vetheaecc46 (unregistering): left promiscuous mode
+[  324.406566] docker0: port 1(vetheaecc46) entered disabled state
+[  330.996293] kauditd_printk_skb: 129 callbacks suppressed
+[  330.996297] audit: type=1305 audit(1797092468.080:391): op=set audit_pid=0 old=1579 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1
+[  331.000088] audit: type=1334 audit(1797092468.090:392): prog-id=80 op=UNLOAD
+[  331.000974] audit: type=1131 audit(1797092468.090:393): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=auditd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.003792] audit: type=1131 audit(1797092468.090:394): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.022056] audit: type=1131 audit(1797092468.110:395): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck@dev-disk-by\x2duuid-4FEE\x2d614E comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.025290] audit: type=1131 audit(1797092468.110:396): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-remount-fs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.028286] audit: type=1131 audit(1797092468.110:397): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck-root comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.031371] audit: type=1131 audit(1797092468.110:398): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.034443] audit: type=1130 audit(1797092468.110:399): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-poweroff comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.037395] audit: type=1131 audit(1797092468.110:400): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-poweroff comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  331.346114] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  331.361619] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  331.365079] systemd-journald[1126]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  331.370401] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  331.373200] systemd-shutdown[1]: Unmounting file systems.
+[  331.374472] (sd-remount)[28767]: Remounting '/' read-only with options 'seclabel,inode64,logbufs=8,logbsize=32k,sunit=1024,swidth=1024,noquota'.
+[  331.414557] systemd-shutdown[1]: All filesystems unmounted.
+[  331.415203] systemd-shutdown[1]: Deactivating swaps.
+[  331.415939] systemd-shutdown[1]: All swaps deactivated.
+[  331.416592] systemd-shutdown[1]: Detaching loop devices.
+[  331.417803] systemd-shutdown[1]: All loop devices detached.
+[  331.418435] systemd-shutdown[1]: Stopping MD devices.
+[  331.419159] systemd-shutdown[1]: All MD devices stopped.
+[  331.419857] systemd-shutdown[1]: Detaching DM devices.
+[  331.420617] systemd-shutdown[1]: All DM devices detached.
+[  331.421276] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  331.426334] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  331.427576] systemd-shutdown[1]: Powering off.
+[  331.580655] ACPI: PM: Preparing to enter system sleep state S5
+[  331.581388] reboot: Power down
+
+$ aws ec2 describe-instances (estado, motivo, hora de arranque)
+i-031c496780a86c5a6	running		2026-12-12T16:15:31+00:00
+i-0e107b6de5b3a4d49	terminated	User initiated (2026-12-12 16:21:00 GMT)	2026-12-12T16:15:31+00:00
+i-04e9c051bcb4638ca	running		2026-12-12T16:21:25+00:00

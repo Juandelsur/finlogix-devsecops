@@ -1,0 +1,205 @@
+# Prueba 2: estado previo
+# Fecha UTC: 2026-12-12T16:19:44Z
+
+$ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names finlogix-asg-app
+{
+    "AutoScalingGroups": [
+        {
+            "AutoScalingGroupName": "finlogix-asg-app",
+            "AutoScalingGroupARN": "arn:aws:autoscaling:us-east-1:693764518517:autoScalingGroup:bafba014-e58a-4ca8-9c01-ef98e1d60c0e:autoScalingGroupName/finlogix-asg-app",
+            "LaunchTemplate": {
+                "LaunchTemplateId": "lt-09b30459d6f648315",
+                "LaunchTemplateName": "finlogix-app-lt",
+                "Version": "1"
+            },
+            "MinSize": 2,
+            "MaxSize": 3,
+            "DesiredCapacity": 2,
+            "DefaultCooldown": 300,
+            "AvailabilityZones": [
+                "us-east-1a",
+                "us-east-1b"
+            ],
+            "AvailabilityZoneIds": [
+                "use1-az2",
+                "use1-az4"
+            ],
+            "LoadBalancerNames": [],
+            "TargetGroupARNs": [
+                "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-backend/8da587322ed67686",
+                "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-frontend/e29ccc342c93585f"
+            ],
+            "HealthCheckType": "ELB",
+            "HealthCheckGracePeriod": 600,
+            "Instances": [
+                {
+                    "InstanceId": "i-031c496780a86c5a6",
+                    "InstanceType": "t3.micro",
+                    "AvailabilityZone": "us-east-1b",
+                    "AvailabilityZoneId": "use1-az4",
+                    "LifecycleState": "InService",
+                    "HealthStatus": "Healthy",
+                    "LaunchTemplate": {
+                        "LaunchTemplateId": "lt-09b30459d6f648315",
+                        "LaunchTemplateName": "finlogix-app-lt",
+                        "Version": "1"
+                    },
+                    "ProtectedFromScaleIn": false
+                },
+                {
+                    "InstanceId": "i-0e107b6de5b3a4d49",
+                    "InstanceType": "t3.micro",
+                    "AvailabilityZone": "us-east-1a",
+                    "AvailabilityZoneId": "use1-az2",
+                    "LifecycleState": "InService",
+                    "HealthStatus": "Healthy",
+                    "LaunchTemplate": {
+                        "LaunchTemplateId": "lt-09b30459d6f648315",
+                        "LaunchTemplateName": "finlogix-app-lt",
+                        "Version": "1"
+                    },
+                    "ProtectedFromScaleIn": false
+                }
+            ],
+            "CreatedTime": "2026-12-12T13:07:43.029000+00:00",
+            "SuspendedProcesses": [],
+            "VPCZoneIdentifier": "subnet-0f1daaca91eef4ab8,subnet-0faf1890f8a077a1a",
+            "EnabledMetrics": [],
+            "Tags": [
+                {
+                    "ResourceId": "finlogix-asg-app",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "Name",
+                    "Value": "finlogix-app",
+                    "PropagateAtLaunch": true
+                },
+                {
+                    "ResourceId": "finlogix-asg-app",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "Proyecto",
+                    "Value": "FinLogix",
+                    "PropagateAtLaunch": true
+                },
+                {
+                    "ResourceId": "finlogix-asg-app",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "AutoScalingGroupApp",
+                    "PropagateAtLaunch": true
+                },
+                {
+                    "ResourceId": "finlogix-asg-app",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/e3303fa0-f62c-11f1-b2fc-0affe81d4aef",
+                    "PropagateAtLaunch": true
+                },
+                {
+                    "ResourceId": "finlogix-asg-app",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "finlogix",
+                    "PropagateAtLaunch": true
+                }
+            ],
+            "TerminationPolicies": [
+                "Default"
+            ],
+            "NewInstancesProtectedFromScaleIn": false,
+            "ServiceLinkedRoleARN": "arn:aws:iam::693764518517:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+            "TrafficSources": [
+                {
+                    "Identifier": "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-backend/8da587322ed67686",
+                    "Type": "elbv2"
+                },
+                {
+                    "Identifier": "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-frontend/e29ccc342c93585f",
+                    "Type": "elbv2"
+                }
+            ],
+            "AvailabilityZoneDistribution": {
+                "CapacityDistributionStrategy": "balanced-best-effort"
+            },
+            "CapacityReservationSpecification": {
+                "CapacityReservationPreference": "default"
+            },
+            "InstanceLifecyclePolicy": {
+                "RetentionTriggers": {
+                    "TerminateHookAbandon": "terminate"
+                }
+            }
+        }
+    ]
+}
+
+$ aws elbv2 describe-target-health --target-group-arn arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-backend/8da587322ed67686
+{
+    "TargetHealthDescriptions": [
+        {
+            "Target": {
+                "Id": "i-0e107b6de5b3a4d49",
+                "Port": 8081
+            },
+            "HealthCheckPort": "8081",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "i-031c496780a86c5a6",
+                "Port": 8081
+            },
+            "HealthCheckPort": "8081",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        }
+    ]
+}
+
+$ aws elbv2 describe-target-health --target-group-arn arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-frontend/e29ccc342c93585f
+{
+    "TargetHealthDescriptions": [
+        {
+            "Target": {
+                "Id": "i-0e107b6de5b3a4d49",
+                "Port": 8080
+            },
+            "HealthCheckPort": "8080",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "i-031c496780a86c5a6",
+                "Port": 8080
+            },
+            "HealthCheckPort": "8080",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        }
+    ]
+}
