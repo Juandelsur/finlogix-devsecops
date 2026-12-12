@@ -134,15 +134,22 @@ def datos_instancias(ids):
     if not ids:
         return {}
     datos = {}
-    respuesta = cliente("ec2").describe_instances(InstanceIds=ids)
-    for reserva in respuesta["Reservations"]:
-        for instancia in reserva["Instances"]:
-            etiquetas = {t["Key"]: t["Value"] for t in instancia.get("Tags", [])}
-            datos[instancia["InstanceId"]] = {
-                "version": etiquetas.get(ETIQUETA_INSTANCIA),
-                "lanzada": instancia["LaunchTime"],
-                "az": instancia["Placement"]["AvailabilityZone"],
-            }
+    for identificador in ids:
+        try:
+            respuesta = cliente("ec2").describe_instances(InstanceIds=[identificador])
+        except ClientError as error:
+            # Una instancia recien lanzada puede tardar en ser visible.
+            if codigo_error(error) != "InvalidInstanceID.NotFound":
+                raise
+            continue
+        for reserva in respuesta["Reservations"]:
+            for instancia in reserva["Instances"]:
+                etiquetas = {t["Key"]: t["Value"] for t in instancia.get("Tags", [])}
+                datos[instancia["InstanceId"]] = {
+                    "version": etiquetas.get(ETIQUETA_INSTANCIA),
+                    "lanzada": instancia["LaunchTime"],
+                    "az": instancia["Placement"]["AvailabilityZone"],
+                }
     return datos
 
 
@@ -227,7 +234,7 @@ def crear_secreto(sm, arn, token, _contexto):
 def fijar_secreto(sm, arn, token, _contexto):
     etiquetas = etiquetas_secreto(sm, arn)
     ids = ids_cognito()
-    pendiente = etiquetas.get(ETIQUETA_PENDIENTE, "|").split("|")
+    pendiente = etiquetas.get(ETIQUETA_PENDIENTE, ":").split(":")
     if pendiente[0] == token and pendiente[1] in ids:
         return
 
@@ -251,7 +258,7 @@ def fijar_secreto(sm, arn, token, _contexto):
         UserPoolId=cfg["pool"], ClientId=cfg["cliente"], ClientSecret=valor
     )["ClientSecretDescriptor"]["ClientSecretId"]
     sm.tag_resource(
-        SecretId=arn, Tags=[{"Key": ETIQUETA_PENDIENTE, "Value": f"{token}|{nuevo}"}]
+        SecretId=arn, Tags=[{"Key": ETIQUETA_PENDIENTE, "Value": f"{token}:{nuevo}"}]
     )
     registrar("secreto_agregado", id=nuevo)
 
@@ -279,7 +286,7 @@ def finalizar_secreto(sm, arn, token, contexto):
             RemoveFromVersionId=actual,
         )
 
-    pendiente = etiquetas_secreto(sm, arn).get(ETIQUETA_PENDIENTE, "|").split("|")
+    pendiente = etiquetas_secreto(sm, arn).get(ETIQUETA_PENDIENTE, ":").split(":")
     if pendiente[0] == token:
         sm.tag_resource(SecretId=arn, Tags=[{"Key": ETIQUETA_ACTUAL, "Value": pendiente[1]}])
         sm.untag_resource(SecretId=arn, TagKeys=[ETIQUETA_PENDIENTE])
@@ -313,12 +320,12 @@ def reinvocar(contexto, evento):
 def tomar_candado(sm, arn, cadena):
     valor = etiquetas_secreto(sm, arn).get(ETIQUETA_CANDADO)
     if valor:
-        dueno, marca = valor.split("|")
+        dueno, marca = valor.split(":")
         if dueno != cadena and time.time() - float(marca) < CANDADO_S:
             return False
     sm.tag_resource(
         SecretId=arn,
-        Tags=[{"Key": ETIQUETA_CANDADO, "Value": f"{cadena}|{int(time.time())}"}],
+        Tags=[{"Key": ETIQUETA_CANDADO, "Value": f"{cadena}:{int(time.time())}"}],
     )
     return True
 
@@ -358,17 +365,23 @@ def propagar(evento, contexto):
         time.sleep(SONDEO_S)
 
 
-def estado_ocupado(vivas):
-    """Motivo por el que no tocamos el ASG, o None si esta estable."""
-    cfg = config()
+def estado_stack():
+    """Motivo si el stack esta mutando, o None."""
     try:
-        estado = cliente("cloudformation").describe_stacks(StackName=cfg["stack"])["Stacks"][0][
+        estado = cliente("cloudformation").describe_stacks(StackName=config()["stack"])["Stacks"][0][
             "StackStatus"
         ]
     except ClientError:
-        estado = ""
-    if estado.endswith("_IN_PROGRESS"):
-        return f"stack en {estado}"
+        return None
+    return f"stack en {estado}" if estado.endswith("_IN_PROGRESS") else None
+
+
+def estado_ocupado(vivas):
+    """Motivo por el que no tocamos el ASG, o None si esta estable."""
+    cfg = config()
+    motivo = estado_stack()
+    if motivo:
+        return motivo
     actividades = cliente("autoscaling").describe_scaling_activities(
         AutoScalingGroupName=cfg["asg"], MaxRecords=20
     )["Activities"]
@@ -403,8 +416,10 @@ def avanzar(evento, version):
     ahora = datetime.now(UTC)
     viejas, arrancando, nuevas = [], [], []
     for instancia in vivas:
-        info = datos[instancia["InstanceId"]]
-        if info["version"] == version:
+        info = datos.get(instancia["InstanceId"])
+        if info is None:
+            arrancando.append(instancia)
+        elif info["version"] == version:
             nuevas.append(instancia)
         elif info["version"] is None and (ahora - info["lanzada"]).total_seconds() < ARRANQUE_S:
             arrancando.append(instancia)
@@ -424,6 +439,14 @@ def avanzar(evento, version):
     if arrancando:
         return esperar_o_abortar("instancias arrancando")
 
+    if viejas:
+        # Ninguna modificacion del ASG (subir capacidad o terminar una
+        # instancia) mientras CloudFormation actualiza el stack o, antes del
+        # primer cambio, mientras el ASG tenga actividades en curso.
+        motivo = estado_ocupado(vivas) if not cambiando else estado_stack()
+        if motivo:
+            return esperar_o_abortar(motivo)
+
     if not viejas:
         if len(vivas) > base and cambiando:
             sobrante = min(vivas, key=lambda i: datos[i["InstanceId"]]["lanzada"])
@@ -437,9 +460,10 @@ def avanzar(evento, version):
         return "completo"
 
     if len(vivas) <= base:
-        motivo = estado_ocupado(vivas)
-        if motivo:
-            return esperar_o_abortar(motivo)
+        if cambiando:
+            motivo = estado_ocupado(vivas)
+            if motivo:
+                return esperar_o_abortar(motivo)
         if grupo["MaxSize"] < base + 1:
             return "abortar:MaxSize insuficiente para lanzar antes de terminar"
         asg.set_desired_capacity(

@@ -1,0 +1,11 @@
+## Primer intento de despliegue: la rotacion falla en setSecret (TagResource rechaza '|' en el valor de la etiqueta)
+[ERROR] InvalidRequestException: An error occurred (InvalidRequestException) when calling the TagResource operation: Request rejected by the downstream tagging service. Please check that you're only using allowed characters.
+Traceback (most recent call last):
+  File "/var/task/rotacion.py", line 92, in handler
+## Estado tras el rollback y limpieza del secreto huerfano de Cognito
+secreto huerfano eliminado (1fgu7q4qslnoqs44th3p8uvash--1797035389366)
+1fgu7q4qslnoqs44th3p8uvash--1796579847192	2026-12-06T14:57:27.192000-03:00
+AWSCURRENT ded51be5 longitud 52 sha256 054ea80c651c valido en Cognito: True
+AWSPREVIOUS 41cc1faa longitud 32 sha256 90c91915526d valido en Cognito: False
+ALB /health: 200
+pipeline: failure

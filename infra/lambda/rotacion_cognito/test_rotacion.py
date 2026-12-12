@@ -61,9 +61,7 @@ class Base(unittest.TestCase):
             "VersionIdsToStages": self.etapas,
             "Tags": [{"Key": k, "Value": v} for k, v in self.etiquetas.items()],
         }
-        self.sm.tag_resource.side_effect = lambda **kw: self.etiquetas.update(
-            {t["Key"]: t["Value"] for t in kw["Tags"]}
-        )
+        self.sm.tag_resource.side_effect = self.registrar_etiquetas
         self.sm.untag_resource.side_effect = lambda **kw: [
             self.etiquetas.pop(k, None) for k in kw["TagKeys"]
         ]
@@ -71,6 +69,15 @@ class Base(unittest.TestCase):
         self.asg.describe_scaling_activities.return_value = {"Activities": []}
         self.contexto = mock.Mock(invoked_function_arn="arn:lambda", function_name="f")
         self.contexto.get_remaining_time_in_millis.return_value = 800000
+
+    def registrar_etiquetas(self, **kw):
+        # AWS solo admite letras, numeros, espacios y + - = . _ : / @ en
+        # claves y valores de etiquetas; un caracter ajeno hace fallar la
+        # rotacion en produccion (ocurrio con "|").
+        for etiqueta in kw["Tags"]:
+            for texto in (etiqueta["Key"], etiqueta["Value"]):
+                self.assertRegex(texto, r"^[\w\s+\-=.:/@]*$")
+        self.etiquetas.update({t["Key"]: t["Value"] for t in kw["Tags"]})
 
     def obtener(self, nombre):
         return self.servicios.setdefault(nombre, mock.MagicMock(name=nombre))
@@ -159,7 +166,7 @@ class PasoFijar(Base):
         self.assertEqual(
             self.cognito.add_user_pool_client_secret.call_args.kwargs["ClientSecret"], "valor-nuevo"
         )
-        self.assertEqual(self.etiquetas[rotacion.ETIQUETA_PENDIENTE], V_NUEVA + "|id-nuevo")
+        self.assertEqual(self.etiquetas[rotacion.ETIQUETA_PENDIENTE], V_NUEVA + ":id-nuevo")
         self.cognito.delete_user_pool_client_secret.assert_not_called()
 
     def test_con_dos_secretos_elimina_el_que_no_es_el_vigente(self):
@@ -181,7 +188,7 @@ class PasoFijar(Base):
         self.cognito.delete_user_pool_client_secret.assert_not_called()
 
     def test_es_idempotente_si_el_secreto_ya_fue_agregado(self):
-        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = V_NUEVA + "|id-nuevo"
+        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = V_NUEVA + ":id-nuevo"
         self.cognito_con("id-vigente", "id-nuevo")
         rotacion.handler(self.evento("setSecret"), self.contexto)
         self.cognito.add_user_pool_client_secret.assert_not_called()
@@ -210,7 +217,7 @@ class PasoProbar(Base):
 
 class PasoFinalizar(Base):
     def test_mueve_awscurrent_etiqueta_y_lanza_la_propagacion(self):
-        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = V_NUEVA + "|id-nuevo"
+        self.etiquetas[rotacion.ETIQUETA_PENDIENTE] = V_NUEVA + ":id-nuevo"
         rotacion.handler(self.evento("finishSecret"), self.contexto)
         self.sm.update_secret_version_stage.assert_called_once_with(
             SecretId=ARN, VersionStage="AWSCURRENT", MoveToVersionId=V_NUEVA, RemoveFromVersionId=V_ACTUAL
@@ -335,8 +342,32 @@ class Propagacion(Base):
         self.propagar(cambiando=True)
         self.asg.terminate_instance_in_auto_scaling_group.assert_not_called()
 
+    def test_no_retira_una_vieja_mientras_el_stack_se_actualiza_aunque_haya_un_reemplazo_listo(self):
+        self.cfn.describe_stacks.return_value = {"Stacks": [{"StackStatus": "UPDATE_IN_PROGRESS"}]}
+        self.asg_con([instancia("i-1"), instancia("i-2"), instancia("i-3")])
+        self.ec2_con({
+            "i-1": descripcion_ec2("vieja"), "i-2": descripcion_ec2("vieja"),
+            "i-3": descripcion_ec2(V_NUEVA, hace_s=60),
+        })
+        self.elb.describe_target_health.return_value = {
+            "TargetHealthDescriptions": [{"Target": {"Id": "i-3"}, "TargetHealth": {"State": "healthy"}}]
+        }
+        self.contexto.get_remaining_time_in_millis.return_value = 1000
+        self.propagar()
+        self.asg.terminate_instance_in_auto_scaling_group.assert_not_called()
+        self.asg.set_desired_capacity.assert_not_called()
+        self.cognito.delete_user_pool_client_secret.assert_not_called()
+
+    def test_instancia_aun_no_visible_en_ec2_se_trata_como_arrancando(self):
+        self.asg_con([instancia("i-1"), instancia("i-2")])
+        self.ec2.describe_instances.side_effect = error("InvalidInstanceID.NotFound")
+        self.contexto.get_remaining_time_in_millis.return_value = 1000
+        self.propagar()
+        self.asg.set_desired_capacity.assert_not_called()
+        self.cognito.delete_user_pool_client_secret.assert_not_called()
+
     def test_una_cadena_duplicada_no_actua(self):
-        self.etiquetas[rotacion.ETIQUETA_CANDADO] = f"otra|{int(rotacion.time.time())}"
+        self.etiquetas[rotacion.ETIQUETA_CANDADO] = f"otra:{int(rotacion.time.time())}"
         self.asg_con([instancia("i-1"), instancia("i-2")])
         self.propagar()
         self.asg.set_desired_capacity.assert_not_called()
