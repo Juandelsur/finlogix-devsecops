@@ -1,0 +1,79 @@
+# 6R-4: prueba de scripts/destruir.sh con un comando aws simulado (no toca AWS). Fecha UTC: 2026-12-12T13:37:44Z
+# El aws simulado hace fallar la espera de borrado las veces indicadas y devuelve el estado indicado.
+
+$ cat fakebin/aws
+#!/bin/bash
+# aws simulado: la espera falla FALLAS veces y el stack queda en ESTADO_FALLA.
+echo "$1 $2 $3" >> "$REGISTRO"
+case "$2 $3" in
+  "cloudformation"*) ;;
+esac
+case "$1 $2" in
+  "cloudformation describe-stack-resources") echo "bucket-logs" ;;
+  "cloudformation describe-stacks") echo "$ESTADO_FALLA" ;;
+  "cloudformation wait")
+    n=$(grep -c '^cloudformation wait' "$REGISTRO")
+    [ "$n" -gt "$FALLAS" ] || exit 255 ;;
+  "s3api list-object-versions") echo '{"Versions":[{"Key":"alb/tardio.log.gz","VersionId":"v1"}]}' ;;
+esac
+exit 0
+
+$ printf 'destruir
+' | PATH=fakebin:$PATH FALLAS=0 ESTADO_FALLA=DELETE_FAILED /bin/bash scripts/destruir.sh   # sin fallas
+Esto eliminara el stack 'finlogix' (y vaciara sus buckets S3) en us-east-1.
+Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 1 de 3)...
+Esperando a que termine...
+Stack finlogix eliminado. finlogix-base y finlogix-auditoria siguen arriba.
+codigo_salida=0
+
+$ printf 'destruir
+' | PATH=fakebin:$PATH FALLAS=1 ESTADO_FALLA=DELETE_FAILED /bin/bash scripts/destruir.sh   # falla una vez (caso 6R-4)
+Esto eliminara el stack 'finlogix' (y vaciara sus buckets S3) en us-east-1.
+Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 1 de 3)...
+Esperando a que termine...
+El stack quedo en DELETE_FAILED.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 2 de 3)...
+Esperando a que termine...
+Stack finlogix eliminado. finlogix-base y finlogix-auditoria siguen arriba.
+codigo_salida=0
+
+$ printf 'destruir
+' | PATH=fakebin:$PATH FALLAS=9 ESTADO_FALLA=DELETE_FAILED /bin/bash scripts/destruir.sh   # falla siempre
+Esto eliminara el stack 'finlogix' (y vaciara sus buckets S3) en us-east-1.
+Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 1 de 3)...
+Esperando a que termine...
+El stack quedo en DELETE_FAILED.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 2 de 3)...
+Esperando a que termine...
+El stack quedo en DELETE_FAILED.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 3 de 3)...
+Esperando a que termine...
+El stack quedo en DELETE_FAILED.
+No fue posible eliminar el stack finlogix tras 3 intentos; revisa sus eventos.
+codigo_salida=1
+
+$ printf 'destruir
+' | PATH=fakebin:$PATH FALLAS=9 ESTADO_FALLA=DELETE_IN_PROGRESS /bin/bash scripts/destruir.sh   # otro estado
+Esto eliminara el stack 'finlogix' (y vaciara sus buckets S3) en us-east-1.
+Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan.
+Vaciando bucket-logs (todas las versiones y delete markers)...
+  bucket-logs vaciado (1 objeto(s)/marcador(es)).
+Eliminando el stack finlogix (intento 1 de 3)...
+Esperando a que termine...
+El stack quedo en DELETE_IN_PROGRESS; no reintentamos.
+codigo_salida=1

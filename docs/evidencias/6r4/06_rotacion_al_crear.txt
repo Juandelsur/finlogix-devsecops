@@ -1,0 +1,55 @@
+# 6R-4: rotacion inmediata al crear el stack. Fecha UTC: 2026-12-12T13:11:24Z
+
+$ aws secretsmanager describe-secret --secret-id finlogix/cognito/app-client-secret --query '{Creado:CreatedDate,UltimaRotacion:LastRotatedDate,Rotacion:RotationEnabled,Versiones:VersionIdsToStages,EtiquetasFinlogix:Tags[?starts_with(Key,`finlogix:`)]}'
+{
+    "Creado": "2026-12-12T10:07:02.710000-03:00",
+    "UltimaRotacion": "2026-12-12T10:07:29.215000-03:00",
+    "Rotacion": true,
+    "Versiones": {
+        "5cd42009-d357-c940-da58-7bb7fd3c96e1": [
+            "AWSPREVIOUS"
+        ],
+        "7ce02334-87c8-3eba-e948-144579502070": [
+            "AWSCURRENT",
+            "AWSPENDING"
+        ]
+    },
+    "EtiquetasFinlogix": [
+        {
+            "Key": "finlogix:cognito-secret-id-actual",
+            "Value": "3ojcck6jtfl7culhul4u7rsa6d--1797080847918"
+        }
+    ]
+}
+
+$ aws cognito-idp describe-user-pool-client --user-pool-id us-east-1_zQXNBVs5w --client-id 3ojcck6jtfl7culhul4u7rsa6d --query 'UserPoolClient.CreationDate'
+"2026-12-12T10:07:06.656000-03:00"
+
+$ aws cognito-idp list-user-pool-client-secrets --user-pool-id us-east-1_zQXNBVs5w --client-id 3ojcck6jtfl7culhul4u7rsa6d --query 'ClientSecrets[].[ClientSecretId,ClientSecretCreateDate]' --output text
+3ojcck6jtfl7culhul4u7rsa6d--1797080847918	2026-12-12T10:07:27.918000-03:00
+
+$ aws ec2 describe-instances --filters Name=tag:aws:autoscaling:groupName,Values=finlogix-asg-app Name=instance-state-name,Values=running --query "Reservations[].Instances[].[InstanceId,Placement.AvailabilityZone,LaunchTime,Tags[?Key=='finlogix:secret-version']|[0].Value]" --output text
+i-0739d7ec51c333ccd	us-east-1a	2026-12-12T13:07:47+00:00	7ce02334-87c8-3eba-e948-144579502070
+i-07880b23f0c502b2b	us-east-1b	2026-12-12T13:07:47+00:00	7ce02334-87c8-3eba-e948-144579502070
+
+$ aws logs filter-log-events --log-group-name /aws/lambda/finlogix-rotacion-cognito --query 'events[].message' --output json | jq -r '.[]|select(startswith("{"))|rtrimstr("\n")'
+{"evento": "paso", "paso": "createSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "paso", "paso": "setSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "secreto_agregado", "id": "3ojcck6jtfl7culhul4u7rsa6d--1797080847918"}
+{"evento": "paso", "paso": "testSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "secreto_nuevo_verificado", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "paso", "paso": "finishSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "rotacion_finalizada", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "propagacion_omitido", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+{"evento": "secreto_anterior_eliminado", "id": "3ojcck6jtfl7culhul4u7rsa6d--1797080826656"}
+
+$ aws logs filter-log-events --log-group-name /aws/lambda/finlogix-rotacion-cognito --query 'events[].[timestamp,message]' --output json | jq -r '.[]|select(.[1]|startswith("{"))|[(.[0]/1000|floor|todate),(.[1]|rtrimstr("\n"))]|@tsv'
+2026-12-12T13:07:26Z	{"evento": "paso", "paso": "createSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:27Z	{"evento": "paso", "paso": "setSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:27Z	{"evento": "secreto_agregado", "id": "3ojcck6jtfl7culhul4u7rsa6d--1797080847918"}
+2026-12-12T13:07:28Z	{"evento": "paso", "paso": "testSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:28Z	{"evento": "secreto_nuevo_verificado", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:28Z	{"evento": "paso", "paso": "finishSecret", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:29Z	{"evento": "rotacion_finalizada", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:29Z	{"evento": "propagacion_omitido", "version": "7ce02334-87c8-3eba-e948-144579502070"}
+2026-12-12T13:07:30Z	{"evento": "secreto_anterior_eliminado", "id": "3ojcck6jtfl7culhul4u7rsa6d--1797080826656"}

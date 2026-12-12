@@ -1,0 +1,15 @@
+# 6R-4: alta de usuarios en el User Pool nuevo. Fecha UTC: 2026-12-12T13:12:08Z
+# Las contrasenas temporales se omiten; se entregaron en un archivo local fuera del repositorio.
+
+$ scripts/.venv/bin/python scripts/usuarios_alta.py
+User Pool: us-east-1_zQXNBVs5w
+Las contraseñas temporales se muestran una sola vez; no se guardan en ningun archivo ni log.
+
+transportista01 (grupo transportistas): creado. Contraseña temporal (unica vez): <omitida>
+cliente01 (grupo clientes): creado. Contraseña temporal (unica vez): <omitida>
+auditor01 (grupo auditores): creado. Contraseña temporal (unica vez): <omitida>
+
+$ aws cognito-idp list-users --user-pool-id us-east-1_zQXNBVs5w --query 'Users[].[Username,UserStatus,Enabled]' --output text
+transportista01	FORCE_CHANGE_PASSWORD	True
+auditor01	FORCE_CHANGE_PASSWORD	True
+cliente01	FORCE_CHANGE_PASSWORD	True

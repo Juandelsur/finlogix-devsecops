@@ -1,0 +1,91 @@
+# 6R-4: verificacion posterior a la recreacion
+# Fecha UTC: 2026-12-12T13:11:37Z
+
+$ aws cloudformation describe-stacks --query "Stacks[?starts_with(StackName,'finlogix')].[StackName,StackStatus,CreationTime,LastUpdatedTime]" --output table
+-------------------------------------------------------------------------------------------------------------------
+|                                                 DescribeStacks                                                  |
++--------------------+------------------+------------------------------------+------------------------------------+
+|  finlogix          |  CREATE_COMPLETE |  2026-12-12T13:06:47.773000+00:00  |  2026-12-12T13:06:58.351000+00:00  |
+|  finlogix-base     |  UPDATE_COMPLETE |  2026-12-12T00:21:54.389000+00:00  |  2026-12-12T01:34:10.137000+00:00  |
+|  finlogix-auditoria|  UPDATE_COMPLETE |  2026-12-06T17:21:15.496000+00:00  |  2026-12-12T01:34:48.404000+00:00  |
++--------------------+------------------+------------------------------------+------------------------------------+
+
+$ aws cloudformation describe-stack-resources --stack-name finlogix-base --query 'StackResources[].[LogicalResourceId,PhysicalResourceId,ResourceStatus,Timestamp]' --output text
+BucketCodigo	finlogix-codigo-693764518517	CREATE_COMPLETE	2026-12-12T00:22:17.582000+00:00
+BucketCodigoPolicy	finlogix-codigo-693764518517	UPDATE_COMPLETE	2026-12-12T01:34:14.571000+00:00
+
+$ aws cloudformation describe-stack-resources --stack-name finlogix-auditoria --query 'StackResources[].[LogicalResourceId,PhysicalResourceId,ResourceStatus,Timestamp]' --output text
+AuditoriaKmsKey	9b776f56-2843-4d01-8db1-8e7c6930033f	CREATE_COMPLETE	2026-12-06T17:21:40.242000+00:00
+BucketAuditoria	finlogix-auditoria-693764518517	CREATE_COMPLETE	2026-12-06T17:21:55.305000+00:00
+BucketAuditoriaPolicy	finlogix-auditoria-693764518517	UPDATE_COMPLETE	2026-12-12T01:34:52.545000+00:00
+Trail	finlogix-trail	CREATE_COMPLETE	2026-12-06T17:22:00.389000+00:00
+
+$ aws cloudtrail describe-trails --query 'trailList[].[Name,S3BucketName,HasCustomEventSelectors,LogFileValidationEnabled]' --output text
+finlogix-trail	finlogix-auditoria-693764518517	True	True
+
+$ aws cloudtrail get-trail-status --name $(aws cloudtrail describe-trails --query 'trailList[0].TrailARN' --output text) --query '{IsLogging:IsLogging,LatestDeliveryTime:LatestDeliveryTime}'
+{
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-12T10:11:25.142000-03:00"
+}
+
+$ aws s3api list-objects-v2 --bucket finlogix-codigo-693764518517 --query 'length(Contents)'
+6
+
+$ aws acm describe-certificate --certificate-arn arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d --query 'Certificate.{Arn:CertificateArn,Status:Status,Type:Type,NotAfter:NotAfter,InUseBy:InUseBy}'
+{
+    "Arn": "arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d",
+    "Status": "ISSUED",
+    "Type": "IMPORTED",
+    "NotAfter": "2027-12-06T18:15:27-03:00",
+    "InUseBy": [
+        "arn:aws:elasticloadbalancing:us-east-1:693764518517:loadbalancer/app/finlogix-alb/ae4514b3c2716980"
+    ]
+}
+
+$ aws cloudformation describe-stacks --stack-name finlogix --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output table
+------------------------------------------------------------------------------------------------------------------------------------
+|                                                          DescribeStacks                                                          |
++----------------------+-----------------------------------------------------------------------------------------------------------+
+|  AlbDnsName          |  finlogix-alb-532088394.us-east-1.elb.amazonaws.com                                                       |
+|  CognitoUserPoolId   |  us-east-1_zQXNBVs5w                                                                                      |
+|  AutoScalingGroupName|  finlogix-asg-app                                                                                         |
+|  CognitoAppClientId  |  3ojcck6jtfl7culhul4u7rsa6d                                                                               |
+|  WebAclArn           |  arn:aws:wafv2:us-east-1:693764518517:regional/webacl/finlogix-waf/024567d8-836c-4383-8fea-9244a94e1850   |
++----------------------+-----------------------------------------------------------------------------------------------------------+
+
+$ aws elbv2 describe-target-health --target-group-arn $(aws elbv2 describe-target-groups --names finlogix-tg-frontend --query 'TargetGroups[0].TargetGroupArn' --output text) --query 'TargetHealthDescriptions[].[Target.Id,TargetHealth.State]' --output text
+i-07880b23f0c502b2b	healthy
+i-0739d7ec51c333ccd	healthy
+
+$ aws elbv2 describe-target-health --target-group-arn $(aws elbv2 describe-target-groups --names finlogix-tg-backend --query 'TargetGroups[0].TargetGroupArn' --output text) --query 'TargetHealthDescriptions[].[Target.Id,TargetHealth.State]' --output text
+i-07880b23f0c502b2b	healthy
+i-0739d7ec51c333ccd	healthy
+
+$ aws wafv2 get-web-acl-for-resource --resource-arn $(aws elbv2 describe-load-balancers --names finlogix-alb --query 'LoadBalancers[0].LoadBalancerArn' --output text) --query 'WebACL.Name' --output text
+finlogix-waf
+
+$ aws s3 ls s3://finlogix-artefactos-693764518517/deployments/ --recursive
+2026-12-12 10:10:02        690 deployments/514599ef9c9156a4fc066c77b203c2827dce6e03/resumen.json
+2026-12-12 10:10:01      44292 deployments/514599ef9c9156a4fc066c77b203c2827dce6e03/template.yaml
+2026-12-12 10:10:03       2042 deployments/514599ef9c9156a4fc066c77b203c2827dce6e03/trivy/trivy-backend-report.txt
+2026-12-12 10:10:03       1542 deployments/514599ef9c9156a4fc066c77b203c2827dce6e03/trivy/trivy-frontend-report.txt
+
+$ aws s3 cp s3://finlogix-artefactos-693764518517/deployments/514599ef9c9156a4fc066c77b203c2827dce6e03/resumen.json -
+{
+  "commit": "514599ef9c9156a4fc066c77b203c2827dce6e03",
+  "run_id": "48925990940",
+  "run_url": "https://github.com/Juandelsur/finlogix-devsecops/actions/runs/48925990940",
+  "actor": "Juandelsur",
+  "fecha_utc": "2026-12-12T13:10:00Z",
+  "imagenes": {
+    "backend": {
+      "referencia": "ghcr.io/juandelsur/finlogix-backend:514599ef9c9156a4fc066c77b203c2827dce6e03",
+      "digest": "sha256:42f7521f6bc03c800189dfc49e681d35337b8970e51b46177a739ea7e5db5b26"
+    },
+    "frontend": {
+      "referencia": "ghcr.io/juandelsur/finlogix-frontend:514599ef9c9156a4fc066c77b203c2827dce6e03",
+      "digest": "sha256:81bab7fef046ae9e3db8c4995bb05fe4b10c7f5fa9f6f4f49cccd9451f6340f5"
+    }
+  }
+}

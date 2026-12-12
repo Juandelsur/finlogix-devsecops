@@ -21,7 +21,7 @@ docs/evidencias/     Evidencias de la entrega
 | `finlogix-auditoria` | `infra/auditoria.yaml` | Permanente | Bucket y trail de CloudTrail. Se mantiene separado de lo que audita. |
 | `finlogix` | `infra/template.yaml` | Se destruye y recrea | La aplicación: red, ALB, WAF, instancias, Cognito, secretos, buckets de la aplicación y la Lambda de rotación. |
 
-El pipeline despliega `finlogix-base` y luego `finlogix`; `finlogix-auditoria` se despliega aparte. `finlogix` importa el nombre del bucket de código desde `finlogix-base`, por lo que ese stack no puede eliminarse mientras `finlogix` exista. `scripts/destruir.sh` elimina únicamente `finlogix`.
+El pipeline despliega `finlogix-base` y luego `finlogix`; `finlogix-auditoria` se despliega aparte. `finlogix` importa el nombre del bucket de código desde `finlogix-base`, por lo que ese stack no puede eliminarse mientras `finlogix` exista. `scripts/destruir.sh` elimina únicamente `finlogix`. Como los servicios pueden entregar logs después de vaciar un bucket, si la eliminación queda en `DELETE_FAILED` el script vacía de nuevo y reintenta, hasta tres veces.
 
 ## Rotación del client secret de Cognito
 

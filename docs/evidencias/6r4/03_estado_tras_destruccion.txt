@@ -1,0 +1,59 @@
+# 6R-4: verificacion posterior a la destruccion
+# Fecha UTC: 2026-12-12T03:35:43Z
+
+$ aws cloudformation describe-stacks --query "Stacks[?starts_with(StackName,'finlogix')].[StackName,StackStatus,CreationTime,LastUpdatedTime]" --output table
+-------------------------------------------------------------------------------------------------------------------
+|                                                 DescribeStacks                                                  |
++--------------------+------------------+------------------------------------+------------------------------------+
+|  finlogix-base     |  UPDATE_COMPLETE |  2026-12-12T00:21:54.389000+00:00  |  2026-12-12T01:34:10.137000+00:00  |
+|  finlogix-auditoria|  UPDATE_COMPLETE |  2026-12-06T17:21:15.496000+00:00  |  2026-12-12T01:34:48.404000+00:00  |
++--------------------+------------------+------------------------------------+------------------------------------+
+
+$ aws cloudformation describe-stack-resources --stack-name finlogix-base --query 'StackResources[].[LogicalResourceId,PhysicalResourceId,ResourceStatus,Timestamp]' --output text
+BucketCodigo	finlogix-codigo-693764518517	CREATE_COMPLETE	2026-12-12T00:22:17.582000+00:00
+BucketCodigoPolicy	finlogix-codigo-693764518517	UPDATE_COMPLETE	2026-12-12T01:34:14.571000+00:00
+
+$ aws cloudformation describe-stack-resources --stack-name finlogix-auditoria --query 'StackResources[].[LogicalResourceId,PhysicalResourceId,ResourceStatus,Timestamp]' --output text
+AuditoriaKmsKey	9b776f56-2843-4d01-8db1-8e7c6930033f	CREATE_COMPLETE	2026-12-06T17:21:40.242000+00:00
+BucketAuditoria	finlogix-auditoria-693764518517	CREATE_COMPLETE	2026-12-06T17:21:55.305000+00:00
+BucketAuditoriaPolicy	finlogix-auditoria-693764518517	UPDATE_COMPLETE	2026-12-12T01:34:52.545000+00:00
+Trail	finlogix-trail	CREATE_COMPLETE	2026-12-06T17:22:00.389000+00:00
+
+$ aws cloudtrail describe-trails --query 'trailList[].[Name,S3BucketName,HasCustomEventSelectors,LogFileValidationEnabled]' --output text
+finlogix-trail	finlogix-auditoria-693764518517	True	True
+
+$ aws cloudtrail get-trail-status --name $(aws cloudtrail describe-trails --query 'trailList[0].TrailARN' --output text) --query '{IsLogging:IsLogging,LatestDeliveryTime:LatestDeliveryTime}'
+{
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-12T00:35:17.552000-03:00"
+}
+
+$ aws s3api list-objects-v2 --bucket finlogix-codigo-693764518517 --query 'length(Contents)'
+5
+
+$ aws acm describe-certificate --certificate-arn arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d --query 'Certificate.{Arn:CertificateArn,Status:Status,Type:Type,NotAfter:NotAfter,InUseBy:InUseBy}'
+{
+    "Arn": "arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d",
+    "Status": "ISSUED",
+    "Type": "IMPORTED",
+    "NotAfter": "2027-12-06T18:15:27-03:00",
+    "InUseBy": []
+}
+
+$ aws cloudformation describe-stacks --stack-name finlogix
+
+aws: [ERROR]: An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id finlogix does not exist
+
+$ aws s3api list-buckets --query "Buckets[?contains(Name,'finlogix')].Name" --output text
+finlogix-auditoria-693764518517	finlogix-codigo-693764518517
+
+$ aws secretsmanager describe-secret --secret-id finlogix/cognito/app-client-secret
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the DescribeSecret operation: Secrets Manager can't find the specified secret.
+
+$ aws logs describe-log-groups --log-group-name-prefix /aws/lambda/finlogix --query 'length(logGroups)'
+0
+
+$ aws cognito-idp list-user-pools --max-results 20 --query "UserPools[?Name=='finlogix-usuarios'].Id" --output text
+
+$ aws elbv2 describe-load-balancers --query "LoadBalancers[?LoadBalancerName=='finlogix-alb'].DNSName" --output text

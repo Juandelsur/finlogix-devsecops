@@ -1,0 +1,39 @@
+# 6R-4: destruccion del stack finlogix
+$ printf 'destruir
+' | scripts/destruir.sh   # confirmacion previa del usuario
+INICIO_UTC=2026-12-12T03:31:30Z
+Esto eliminara el stack 'finlogix' (y vaciara sus buckets S3) en us-east-1.
+Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan.
+Vaciando finlogix-artefactos-693764518517 (todas las versiones y delete markers)...
+  finlogix-artefactos-693764518517 vaciado (40 objeto(s)/marcador(es)).
+Vaciando finlogix-logs-693764518517 (todas las versiones y delete markers)...
+  finlogix-logs-693764518517 vaciado (2140 objeto(s)/marcador(es)).
+Vaciando aws-waf-logs-finlogix-693764518517 (todas las versiones y delete markers)...
+  aws-waf-logs-finlogix-693764518517 vaciado (289 objeto(s)/marcador(es)).
+Eliminando el stack finlogix...
+Esperando a que termine...
+
+aws: [ERROR]: Waiter StackDeleteComplete failed: Waiter encountered a terminal failure state: For expression "Stacks[].StackStatus" we matched expected path: "DELETE_FAILED" at least once
+FIN_UTC=2026-12-12T03:34:23Z
+codigo_salida=255
+
+# Primer intento: BucketLogs quedo en DELETE_FAILED por objetos entregados despues del vaciado.
+$ aws cloudformation describe-stack-events --stack-name finlogix --query "StackEvents[?ResourceStatus=='DELETE_FAILED']..."
+2026-12-12T03:34:01.139000+00:00	finlogix	The following resource(s) failed to delete: [BucketLogs]. 
+2026-12-12T03:33:59.733000+00:00	BucketLogs	Resource handler returned message: "The bucket you tried to delete is not empty. You must delete all versions in the bucket. (Service: S3, Status Code: 409, Request ID: W0PTD7TXB6XBF8MY, Extended Request ID: MxxJv0x0KXJAnZE6qcXZnF1Z4ewzpaSoFKUcocXazGL+B0AOIWq76yijhF9GK0rzmoq/B+i/btU=) (SDK Attempt Count: 1)" (RequestToken: fbf4554b-0bf9-53d8-2e55-dc652c02b9e7, HandlerErrorCode: GeneralServiceException)
+$ objetos presentes en finlogix-logs-693764518517 tras el fallo (IP enmascaradas)
+alb/AWSLogs/693764518517/elasticloadbalancing/us-east-1/2026/12/12/693764518517_elasticloadbalancing_us-east-1_app.finlogix-alb.d136d89ddf5fd9ec_20261212T0335Z_x.x.x.x_44wpox7r.log.gz	2026-12-12T03:32:10+00:00	440
+alb/AWSLogs/693764518517/elasticloadbalancing/us-east-1/2026/12/12/693764518517_elasticloadbalancing_us-east-1_app.finlogix-alb.d136d89ddf5fd9ec_20261212T0335Z_x.x.x.x_4f9r43ze.log.gz	2026-12-12T03:32:13+00:00	1587
+s3-waf/2026-12-12-03-31-37-34811E2F80B372B1	2026-12-12T03:31:38+00:00	1048
+
+# Segundo intento (mismo script, omite los buckets ya eliminados)
+INICIO_UTC=2026-12-12T03:34:48Z
+Esto eliminara el stack 'finlogix' (y vaciara sus buckets S3) en us-east-1.
+Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan.
+Vaciando finlogix-logs-693764518517 (todas las versiones y delete markers)...
+  finlogix-logs-693764518517 vaciado (3 objeto(s)/marcador(es)).
+Eliminando el stack finlogix...
+Esperando a que termine...
+Stack finlogix eliminado. finlogix-base y finlogix-auditoria siguen arriba.
+FIN_UTC=2026-12-12T03:35:24Z
+codigo_salida=
