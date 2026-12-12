@@ -1,0 +1,47 @@
+# Prueba 3, parte F: acciones que el Learner Lab impide, con las credenciales del operador
+# Inicio: 2026-12-12T17:54:41Z
+
+$ aws sts get-caller-identity --query Arn --output text
+arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>
+[exit 0]
+
+## 1. Crear un rol IAM
+
+$ aws iam create-role --role-name finlogix-prueba-imposibilidad --assume-role-policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ec2.amazonaws.com"},"Action":"sts:AssumeRole"}]}'
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateRole operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: iam:CreateRole on resource: arn:aws:iam::693764518517:role/finlogix-prueba-imposibilidad because no identity-based policy allows the iam:CreateRole action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/eibjx2skhg7epzico39cju97k for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: eibjx2skhg7epzico39cju97k
+[exit 254]
+
+$ aws iam get-role --role-name finlogix-prueba-imposibilidad
+
+aws: [ERROR]: An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name finlogix-prueba-imposibilidad cannot be found.
+[exit 254]
+
+## 2. Crear un dispositivo MFA virtual
+
+$ aws iam create-virtual-mfa-device --virtual-mfa-device-name finlogix-prueba-mfa --outfile /private/tmp/claude-501/s/372373435489/scratchpad/mfa.png --bootstrap-method QRCodePNG
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateVirtualMFADevice operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: iam:CreateVirtualMFADevice on resource: arn:aws:iam::693764518517:mfa/finlogix-prueba-mfa because no identity-based policy allows the iam:CreateVirtualMFADevice action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/7sw0r37rgydvmyolok7m2ueio for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 7sw0r37rgydvmyolok7m2ueio
+[exit 254]
+
+## 3. Instance refresh del ASG (SkipMatching: no reemplazaría instancias aunque se permitiera)
+
+$ aws autoscaling start-instance-refresh --auto-scaling-group-name finlogix-asg-app --preferences SkipMatching=true,MinHealthyPercentage=100
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the StartInstanceRefresh operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: autoscaling:StartInstanceRefresh on resource: arn:aws:autoscaling:us-east-1:693764518517:autoScalingGroup:bafba014-e58a-4ca8-9c01-ef98e1d60c0e:autoScalingGroupName/finlogix-asg-app with an explicit deny in a service control policy: arn:aws:organizations::148218674121:policy/o-q117dr5lql/service_control_policy/p-8ltauivx
+[exit 254]
+
+$ aws autoscaling describe-instance-refreshes --auto-scaling-group-name finlogix-asg-app
+{
+    "InstanceRefreshes": []
+}
+[exit 0]
+
+## 4. Otra región (solo lectura)
+
+$ aws ec2 describe-vpcs --region sa-east-1
+
+aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeVpcs operation: You are not authorized to perform this operation. User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: ec2:DescribeVpcs because no identity-based policy allows the ec2:DescribeVpcs action. Go to https://sa-east-1.console.aws.amazon.com/iam/home?region=sa-east-1#/authorization-details/93en79bauws3isnfr33k6zqpp for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 93en79bauws3isnfr33k6zqpp
+[exit 254]
+
+# Fin: 2026-12-12T17:54:50Z

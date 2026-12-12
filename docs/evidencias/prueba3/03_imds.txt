@@ -1,0 +1,100 @@
+# Prueba 3, parte C: IMDS desde el host y desde un contenedor (SC-7, AC-6)
+# Inicio: 2026-12-12T17:52:11Z
+
+## SSM Run Command en i-0f96346784f039acb (CommandId 915db167-306e-4d0b-958f-25755c31ada6, 2026-12-12T17:52:23Z)
+
+$ aws ssm get-command-invocation --command-id 915db167-306e-4d0b-958f-25755c31ada6 --instance-id i-0f96346784f039acb --query '{Status:Status,ResponseCode:ResponseCode}'
+{
+    "Status": "Success",
+    "ResponseCode": 0
+}
+[exit 0]
+
+-- Desde el host (el token no se imprime)
+
+$ TOKEN=$(curl -sS -m 5 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60'); echo "longitud del token: ${#TOKEN}"
+longitud del token: 56
+[exit 0]
+
+$ curl -sS -m 5 -w '\nHTTP %{http_code}\n' -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id
+i-0f96346784f039acb
+HTTP 200
+[exit 0]
+
+$ curl -sS -m 5 -o /dev/null -w 'HTTP %{http_code}\n' http://169.254.169.254/latest/meta-data/instance-id
+HTTP 401
+[exit 0]
+
+-- Modo de red de los contenedores de la aplicacion
+
+$ docker inspect -f '{{.Name}} NetworkMode={{.HostConfig.NetworkMode}}' frontend backend
+/frontend NetworkMode=default
+/backend NetworkMode=default
+[exit 0]
+
+-- Desde un contenedor temporal en la red bridge: debe fallar (timeout)
+
+$ docker pull -q curlimages/curl
+docker.io/curlimages/curl:latest
+[exit 0]
+
+$ docker run --rm --network bridge curlimages/curl -sS -m 5 -o /dev/null -w 'HTTP %{http_code}\n' -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60'
+HTTP 000
+curl: (28) Operation timed out after 5001 milliseconds with 0 bytes received
+[exit 28]
+
+-- Control: el mismo contenedor y la misma peticion en la red del host
+
+$ docker run --rm --network host curlimages/curl -sS -m 5 -o /dev/null -w 'HTTP %{http_code}\n' -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60'
+HTTP 200
+[exit 0]
+
+-- Limpieza de la imagen de prueba
+
+$ docker rmi curlimages/curl
+Untagged: curlimages/curl:latest
+Untagged: curlimages/curl@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+Deleted: sha256:088d92e7f62d81703e8c4dd255e3e9a448e6ff7d6a88aeba53276bd435a2e9c4
+Deleted: sha256:84431c2c8c43829b2995681a1f267ed72162de1e09afec9d3edbea617c432202
+[exit 0]
+
+$ docker ps --format '{{.Names}} {{.Status}}'
+backend Up 53 minutes (healthy)
+frontend Up 53 minutes (healthy)
+[exit 0]
+	
+
+## Configuración: plantilla de lanzamiento en uso
+
+$ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names finlogix-asg-app --query 'AutoScalingGroups[0].{LaunchTemplate:LaunchTemplate,Instancias:Instances[].{Id:InstanceId,Version:LaunchTemplate.Version}}'
+{
+    "LaunchTemplate": {
+        "LaunchTemplateId": "lt-09b30459d6f648315",
+        "LaunchTemplateName": "finlogix-app-lt",
+        "Version": "2"
+    },
+    "Instancias": [
+        {
+            "Id": "i-020fbb442e8fcf94d",
+            "Version": "2"
+        },
+        {
+            "Id": "i-0f96346784f039acb",
+            "Version": "2"
+        }
+    ]
+}
+[exit 0]
+
+$ aws ec2 describe-launch-template-versions --launch-template-id lt-09b30459d6f648315 --versions 2 --query 'LaunchTemplateVersions[].{Version:VersionNumber,MetadataOptions:LaunchTemplateData.MetadataOptions}'
+[
+    {
+        "Version": 2,
+        "MetadataOptions": {
+            "HttpTokens": "required",
+            "HttpPutResponseHopLimit": 1,
+            "HttpEndpoint": "enabled"
+        }
+    }
+]
+[exit 0]

@@ -1,0 +1,177 @@
+# Prueba 3, parte B: mínimo privilegio de los nodos (AC-6)
+# Inicio: 2026-12-12T17:51:50Z. Método: SSM Run Command (igual que en docs/evidencias/6r3 y 6r3d).
+# Recursos de prueba inexistentes (usuario, rol, clave, otro secreto) y documento de política inválido, para no modificar nada si una acción estuviera autorizada.
+# delete-object --version-id es la operación que exige s3:DeleteObjectVersion (la CLI no tiene 'delete-object-version').
+
+## Registro en SSM
+
+$ aws ssm describe-instance-information --query 'InstanceInformationList[].{InstanceId:InstanceId,PingStatus:PingStatus,AgentVersion:AgentVersion,PlatformName:PlatformName}'
+[
+    {
+        "InstanceId": "i-0f96346784f039acb",
+        "PingStatus": "Online",
+        "AgentVersion": "3.3.5828.0",
+        "PlatformName": "Amazon Linux"
+    },
+    {
+        "InstanceId": "i-020fbb442e8fcf94d",
+        "PingStatus": "Online",
+        "AgentVersion": "3.3.5828.0",
+        "PlatformName": "Amazon Linux"
+    }
+]
+[exit 0]
+
+## SSM Run Command en i-0f96346784f039acb (CommandId a0d0a667-af70-48fd-be09-c62cc86b1e5a, 2026-12-12T17:52:09Z)
+
+$ aws ssm get-command-invocation --command-id a0d0a667-af70-48fd-be09-c62cc86b1e5a --instance-id i-0f96346784f039acb --query '{Status:Status,ResponseCode:ResponseCode}'
+{
+    "Status": "Success",
+    "ResponseCode": 0
+}
+[exit 0]
+
+==================================================================
+Identidad 1: credenciales del instance profile (IMDS, desde el host)
+==================================================================
+
+$ aws sts get-caller-identity --query Arn --output text
+arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb
+[exit 0]
+
+-- Debe funcionar
+
+$ aws secretsmanager get-secret-value --secret-id finlogix/cognito/app-client-secret --query '{ARN:ARN,VersionId:VersionId,VersionStages:VersionStages}'
+{
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-7i2WWB",
+    "VersionId": "7ce02334-87c8-3eba-e948-144579502070",
+    "VersionStages": [
+        "AWSCURRENT",
+        "AWSPENDING"
+    ]
+}
+[exit 0]
+
+-- Debe fallar con AccessDenied
+
+$ aws s3api delete-bucket --bucket finlogix-artefactos-693764518517
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteBucket operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: s3:DeleteBucket on resource: "arn:aws:s3:::finlogix-artefactos-693764518517" with an explicit deny in a resource-based policy
+[exit 254]
+
+$ aws s3api delete-object --bucket finlogix-artefactos-693764518517 --key pruebas/inexistente --version-id 00000000000000000000000000000000
+
+aws: [ERROR]: An error occurred (InvalidArgument) when calling the DeleteObject operation: Invalid version id specified
+[exit 254]
+
+$ aws s3api put-bucket-policy --bucket finlogix-artefactos-693764518517 --policy '{"documento":"invalido"}'
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutBucketPolicy operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::finlogix-artefactos-693764518517" with an explicit deny in a resource-based policy
+[exit 254]
+
+$ aws iam create-user --user-name finlogix-prueba-nodo --query User.Arn --output text
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateUser operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: iam:CreateUser on resource: arn:aws:iam::693764518517:user/finlogix-prueba-nodo because no identity-based policy allows the iam:CreateUser action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/ckklnzqya1y9dudag27nzsoi6 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: ckklnzqya1y9dudag27nzsoi6
+[exit 254]
+
+$ aws iam attach-role-policy --role-name finlogix-rol-inexistente --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the AttachRolePolicy operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: iam:AttachRolePolicy on resource: role finlogix-rol-inexistente because no identity-based policy allows the iam:AttachRolePolicy action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/ciaqv0u0o4bgjnrbjjjqa6308 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: ciaqv0u0o4bgjnrbjjjqa6308
+[exit 254]
+
+$ aws iam put-role-policy --role-name finlogix-rol-inexistente --policy-name prueba --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Action":"*","Resource":"*"}]}'
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutRolePolicy operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: iam:PutRolePolicy on resource: role finlogix-rol-inexistente because no identity-based policy allows the iam:PutRolePolicy action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/8uzeoi8my38dzqz30lbaq70hi for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 8uzeoi8my38dzqz30lbaq70hi
+[exit 254]
+
+$ aws secretsmanager list-secrets --query 'SecretList[].Name'
+[
+    "finlogix/cognito/app-client-secret"
+]
+[exit 0]
+
+$ aws secretsmanager get-secret-value --secret-id finlogix/otro-secreto --query ARN
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the GetSecretValue operation: Secrets Manager can't find the specified secret.
+[exit 254]
+
+==================================================================
+Identidad 2: sesion restringida (/usr/local/bin/finlogix-sesion-restringida)
+==================================================================
+
+$ aws sts get-caller-identity --query Arn --output text
+arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb
+[exit 0]
+
+-- Debe funcionar
+
+$ aws secretsmanager get-secret-value --secret-id finlogix/cognito/app-client-secret --query '{ARN:ARN,VersionId:VersionId,VersionStages:VersionStages}'
+{
+    "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-7i2WWB",
+    "VersionId": "7ce02334-87c8-3eba-e948-144579502070",
+    "VersionStages": [
+        "AWSCURRENT",
+        "AWSPENDING"
+    ]
+}
+[exit 0]
+
+-- Debe fallar con AccessDenied
+
+$ aws s3api delete-bucket --bucket finlogix-artefactos-693764518517
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteBucket operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: s3:DeleteBucket on resource: "arn:aws:s3:::finlogix-artefactos-693764518517" with an explicit deny in a resource-based policy
+[exit 254]
+
+$ aws s3api delete-object --bucket finlogix-artefactos-693764518517 --key pruebas/inexistente --version-id 00000000000000000000000000000000
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: s3:ListBucketVersions on resource: "arn:aws:s3:::finlogix-artefactos-693764518517" because no session policy allows the s3:ListBucketVersions action
+[exit 254]
+
+$ aws s3api put-bucket-policy --bucket finlogix-artefactos-693764518517 --policy '{"documento":"invalido"}'
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutBucketPolicy operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::finlogix-artefactos-693764518517" with an explicit deny in a resource-based policy
+[exit 254]
+
+$ aws iam create-user --user-name finlogix-prueba-nodo --query User.Arn --output text
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateUser operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: iam:CreateUser on resource: arn:aws:iam::693764518517:user/finlogix-prueba-nodo because no identity-based policy allows the iam:CreateUser action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/0lpuvpu1728kilevkbcheea3 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 0lpuvpu1728kilevkbcheea3
+[exit 254]
+
+$ aws iam attach-role-policy --role-name finlogix-rol-inexistente --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the AttachRolePolicy operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: iam:AttachRolePolicy on resource: role finlogix-rol-inexistente because no identity-based policy allows the iam:AttachRolePolicy action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/4gl0ifutt9ngccdkyvo473rdw for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 4gl0ifutt9ngccdkyvo473rdw
+[exit 254]
+
+$ aws iam put-role-policy --role-name finlogix-rol-inexistente --policy-name prueba --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Action":"*","Resource":"*"}]}'
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutRolePolicy operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: iam:PutRolePolicy on resource: role finlogix-rol-inexistente because no identity-based policy allows the iam:PutRolePolicy action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/bck9wmqsbr4wq5s18h6qkxlkv for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: bck9wmqsbr4wq5s18h6qkxlkv
+[exit 254]
+
+$ aws secretsmanager list-secrets --query 'SecretList[].Name'
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListSecrets operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: secretsmanager:ListSecrets because no session policy allows the secretsmanager:ListSecrets action
+[exit 254]
+
+$ aws secretsmanager get-secret-value --secret-id finlogix/otro-secreto --query ARN
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetSecretValue operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: secretsmanager:GetSecretValue on resource: finlogix/otro-secreto because no session policy allows the secretsmanager:GetSecretValue action
+[exit 254]
+	
+
+## Repetición de DeleteObjectVersion (CommandId effca18d-362f-4735-8058-bb8220baf927, 2026-12-12T17:52:46Z)
+# El version-id anterior (32 ceros) tiene formato inválido: con el instance profile S3 respondió InvalidArgument, que no demuestra ni permiso ni denegación.
+-- Identidad 1: instance profile
+
+$ aws s3api delete-object --bucket finlogix-artefactos-693764518517 --key pruebas/inexistente --version-id null
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: s3:DeleteObjectVersion on resource: "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/inexistente" with an explicit deny in a resource-based policy
+[exit 254]
+
+-- Identidad 2: sesion restringida
+
+$ aws s3api delete-object --bucket finlogix-artefactos-693764518517 --key pruebas/inexistente --version-id null
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: s3:DeleteObjectVersion on resource: "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/inexistente" with an explicit deny in a resource-based policy
+[exit 254]
+

@@ -1,0 +1,271 @@
+# Prueba 3, parte A: acceso directo a los nodos saltándose el ALB (SC-7)
+# Inicio: 2026-12-12T17:36:02Z. Origen: Mac del operador, fuera de la VPC. Las IPv4 públicas están ocultas.
+# <IP-INSTANCIA-A> = i-0f96346784f039acb (us-east-1a); <IP-INSTANCIA-B> = i-020fbb442e8fcf94d (us-east-1b)
+
+## Configuración: Security Groups
+
+$ aws ec2 describe-security-groups --group-ids sg-06ceb7180a980bcec
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-06ceb7180a980bcec",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8080,
+                    "ToPort": 8080,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Hacia el frontend",
+                            "UserId": "693764518517",
+                            "GroupId": "sg-0383ac1355e5b1f8f"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8081,
+                    "ToPort": 8081,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Hacia el backend",
+                            "UserId": "693764518517",
+                            "GroupId": "sg-0383ac1355e5b1f8f"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/e3303fa0-f62c-11f1-b2fc-0affe81d4aef"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "finlogix"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "SgAlb"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "finlogix-sg-alb"
+                }
+            ],
+            "VpcId": "vpc-035f77e89ea7f64b3",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:693764518517:security-group/sg-06ceb7180a980bcec",
+            "OwnerId": "693764518517",
+            "GroupName": "finlogix-SgAlb-4tIimW3TOeVK",
+            "Description": "SG del ALB publico de LogixPortal/LogixPay-API",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTP publico, solo para redirigir a HTTPS",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTPS publico",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}
+[exit 0]
+
+$ aws ec2 describe-security-groups --group-ids sg-0383ac1355e5b1f8f
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-0383ac1355e5b1f8f",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTPS saliente (pull de imagenes GHCR, llamadas a AWS)",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "SgApp"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "finlogix"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/e3303fa0-f62c-11f1-b2fc-0affe81d4aef"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "finlogix-sg-app"
+                }
+            ],
+            "VpcId": "vpc-035f77e89ea7f64b3",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:693764518517:security-group/sg-0383ac1355e5b1f8f",
+            "OwnerId": "693764518517",
+            "GroupName": "finlogix-SgApp-9DWXDodD07GX",
+            "Description": "SG de las instancias de aplicacion (frontend+backend)",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8080,
+                    "ToPort": 8080,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Frontend, solo desde el ALB",
+                            "UserId": "693764518517",
+                            "GroupId": "sg-06ceb7180a980bcec"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8081,
+                    "ToPort": 8081,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Backend, solo desde el ALB",
+                            "UserId": "693764518517",
+                            "GroupId": "sg-06ceb7180a980bcec"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}
+[exit 0]
+
+## Debe fallar: conexión directa a cada nodo (esperado: timeout)
+
+$ nc -vz -w 5 <IP-INSTANCIA-A> 8080
+nc: connectx to <IP-INSTANCIA-A> port 8080 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-A> 8081
+nc: connectx to <IP-INSTANCIA-A> port 8081 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-A> 22
+nc: connectx to <IP-INSTANCIA-A> port 22 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-A> 80
+nc: connectx to <IP-INSTANCIA-A> port 80 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-A> 443
+nc: connectx to <IP-INSTANCIA-A> port 443 (tcp) failed: Operation timed out
+[exit 1]
+
+$ curl -sS -m 5 http://<IP-INSTANCIA-A>:8080/
+curl: (28) Connection timed out after 5004 milliseconds
+[exit 28]
+
+$ curl -sS -m 5 http://<IP-INSTANCIA-A>:8081/health
+curl: (28) Connection timed out after 5006 milliseconds
+[exit 28]
+
+$ nc -vz -w 5 <IP-INSTANCIA-B> 8080
+nc: connectx to <IP-INSTANCIA-B> port 8080 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-B> 8081
+nc: connectx to <IP-INSTANCIA-B> port 8081 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-B> 22
+nc: connectx to <IP-INSTANCIA-B> port 22 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-B> 80
+nc: connectx to <IP-INSTANCIA-B> port 80 (tcp) failed: Operation timed out
+[exit 1]
+
+$ nc -vz -w 5 <IP-INSTANCIA-B> 443
+nc: connectx to <IP-INSTANCIA-B> port 443 (tcp) failed: Operation timed out
+[exit 1]
+
+$ curl -sS -m 5 http://<IP-INSTANCIA-B>:8080/
+curl: (28) Connection timed out after 5005 milliseconds
+[exit 28]
+
+$ curl -sS -m 5 http://<IP-INSTANCIA-B>:8081/health
+curl: (28) Connection timed out after 5004 milliseconds
+[exit 28]
+
+## Debe funcionar: el mismo /health por el DNS del ALB (-k: certificado autofirmado)
+
+$ curl -skS -m 10 -i https://finlogix-alb-532088394.us-east-1.elb.amazonaws.com/health
+HTTP/2 200 
+date: Sat, 12 Dec 2026 17:52:04 GMT
+content-type: application/json
+content-length: 16
+x-request-id: 86011c872eac399b6bcd9d560cb4a567
+
+{"status":"ok"}
+[exit 0]
+
+## Controles del cliente: la red de origen sí permite salida por 22, 80 y 443
+
+$ nc -vz -w 5 github.com 22
+Connection to github.com port 22 [tcp/ssh] succeeded!
+[exit 0]
+
+$ nc -vz -w 5 finlogix-alb-532088394.us-east-1.elb.amazonaws.com 80
+Connection to finlogix-alb-532088394.us-east-1.elb.amazonaws.com port 80 [tcp/http] succeeded!
+[exit 0]
+
+$ nc -vz -w 5 finlogix-alb-532088394.us-east-1.elb.amazonaws.com 443
+Connection to finlogix-alb-532088394.us-east-1.elb.amazonaws.com port 443 [tcp/https] succeeded!
+[exit 0]
+
+# Fin: 2026-12-12T17:52:05Z
+
+# Notas
+# - En macOS, "nc -w" no acota el tiempo de conexión: cada intento terminó con el timeout del sistema (decenas de segundos), no a los 5 s.
+# - No hay control de salida desde el Mac para 8080 y 8081; para esos puertos el timeout se interpreta junto con las reglas del SG.

@@ -1,0 +1,226 @@
+# Prueba 3, parte E: restauración desde S3 versionado (CP-9, CP-10)
+# Inicio: 2026-12-12T17:54:31Z. Credenciales del operador. Solo usamos el prefijo pruebas/restauracion/
+
+$ aws s3api get-bucket-versioning --bucket finlogix-artefactos-693764518517
+{
+    "Status": "Enabled"
+}
+[exit 0]
+
+## Antes
+
+$ aws s3api list-object-versions --bucket finlogix-artefactos-693764518517 --prefix pruebas/restauracion/
+{
+    "RequestCharged": null,
+    "Prefix": "pruebas/restauracion/"
+}
+[exit 0]
+
+## 1. Subida del original
+
+$ cat /private/tmp/claude-501/s/372373435489/scratchpad/original.txt
+FinLogix Austral - registro de prueba de restauracion - version original 2026-12-12T17:54:33Z
+[exit 0]
+
+$ shasum -a 256 /private/tmp/claude-501/s/372373435489/scratchpad/original.txt
+4ae13e55044e55a71bd4f8c0e8fe368bb700e5f557f96926158dfbda6b50691f  /private/tmp/claude-501/s/372373435489/scratchpad/original.txt
+[exit 0]
+
+$ aws s3api put-object --bucket finlogix-artefactos-693764518517 --key pruebas/restauracion/registro.txt --body /private/tmp/claude-501/s/372373435489/scratchpad/original.txt --query VersionId --output text
+fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3
+
+## 2. Sobrescritura y borrado
+
+$ aws s3api put-object --bucket finlogix-artefactos-693764518517 --key pruebas/restauracion/registro.txt --body /private/tmp/claude-501/s/372373435489/scratchpad/otro.txt
+{
+    "ETag": "\"c0bc5e2fd9cac7ce107df3138b8f3728\"",
+    "ChecksumCRC64NVME": "lZ1VkaC9aCk=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "9tXBsFxs80jBM18GlhljLWyYXOZSBnxE"
+}
+[exit 0]
+
+$ shasum -a 256 /private/tmp/claude-501/s/372373435489/scratchpad/otro.txt
+31057d2ee1a4b2790e7cbdba7d2920426deb66bb22305fb5636da20d6cbd641e  /private/tmp/claude-501/s/372373435489/scratchpad/otro.txt
+[exit 0]
+
+# Borrado: 2026-12-12T17:54:35Z
+
+$ aws s3api delete-object --bucket finlogix-artefactos-693764518517 --key pruebas/restauracion/registro.txt
+{
+    "DeleteMarker": true,
+    "VersionId": "wIcmOi4yEh_CDq7pn0ZayxwBAmGKOAmL"
+}
+[exit 0]
+
+## Debe fallar: leer el objeto borrado
+
+$ aws s3api get-object --bucket finlogix-artefactos-693764518517 --key pruebas/restauracion/registro.txt /private/tmp/claude-501/s/372373435489/scratchpad/borrado.txt
+
+aws: [ERROR]: An error occurred (NoSuchKey) when calling the GetObject operation: The specified key does not exist.
+[exit 254]
+
+$ aws s3api list-object-versions --bucket finlogix-artefactos-693764518517 --prefix pruebas/restauracion/
+{
+    "Versions": [
+        {
+            "ETag": "\"c0bc5e2fd9cac7ce107df3138b8f3728\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 43,
+            "StorageClass": "STANDARD",
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "9tXBsFxs80jBM18GlhljLWyYXOZSBnxE",
+            "IsLatest": false,
+            "LastModified": "2026-12-12T17:54:36+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        },
+        {
+            "ETag": "\"ef19cc6e5b83a50b6844e049501e679b\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 94,
+            "StorageClass": "STANDARD",
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3",
+            "IsLatest": false,
+            "LastModified": "2026-12-12T17:54:35+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        }
+    ],
+    "DeleteMarkers": [
+        {
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            },
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "wIcmOi4yEh_CDq7pn0ZayxwBAmGKOAmL",
+            "IsLatest": true,
+            "LastModified": "2026-12-12T17:54:37+00:00"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "pruebas/restauracion/"
+}
+[exit 0]
+
+## Debe funcionar: restauración copiando la versión original
+
+$ aws s3api copy-object --bucket finlogix-artefactos-693764518517 --key pruebas/restauracion/registro.txt --copy-source 'finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt?versionId=fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3'
+{
+    "CopySourceVersionId": "fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3",
+    "VersionId": "iEY9PWUKypeVbX.WwfW_tdB_RcIjNBYC",
+    "ServerSideEncryption": "AES256",
+    "CopyObjectResult": {
+        "ETag": "\"ef19cc6e5b83a50b6844e049501e679b\"",
+        "LastModified": "2026-12-12T17:54:40+00:00",
+        "ChecksumType": "FULL_OBJECT",
+        "ChecksumCRC64NVME": "fczVKQGgevk="
+    }
+}
+[exit 0]
+
+$ aws s3api get-object --bucket finlogix-artefactos-693764518517 --key pruebas/restauracion/registro.txt /private/tmp/claude-501/s/372373435489/scratchpad/restaurado.txt
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-12-12T17:54:40+00:00",
+    "ContentLength": 94,
+    "ETag": "\"ef19cc6e5b83a50b6844e049501e679b\"",
+    "ChecksumCRC64NVME": "fczVKQGgevk=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "iEY9PWUKypeVbX.WwfW_tdB_RcIjNBYC",
+    "ContentType": "binary/octet-stream",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}
+[exit 0]
+
+$ shasum -a 256 /private/tmp/claude-501/s/372373435489/scratchpad/original.txt /private/tmp/claude-501/s/372373435489/scratchpad/restaurado.txt
+4ae13e55044e55a71bd4f8c0e8fe368bb700e5f557f96926158dfbda6b50691f  /private/tmp/claude-501/s/372373435489/scratchpad/original.txt
+4ae13e55044e55a71bd4f8c0e8fe368bb700e5f557f96926158dfbda6b50691f  /private/tmp/claude-501/s/372373435489/scratchpad/restaurado.txt
+[exit 0]
+
+$ cmp /private/tmp/claude-501/s/372373435489/scratchpad/original.txt /private/tmp/claude-501/s/372373435489/scratchpad/restaurado.txt && echo IDENTICOS
+IDENTICOS
+[exit 0]
+
+# Verificado: 2026-12-12T17:54:40Z. Tiempo desde el borrado hasta la restauración verificada: 5.1 s (secuencia automatizada; incluye la lectura fallida y el listado intermedio).
+
+## Después
+
+$ aws s3api list-object-versions --bucket finlogix-artefactos-693764518517 --prefix pruebas/restauracion/
+{
+    "Versions": [
+        {
+            "ETag": "\"ef19cc6e5b83a50b6844e049501e679b\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 94,
+            "StorageClass": "STANDARD",
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "iEY9PWUKypeVbX.WwfW_tdB_RcIjNBYC",
+            "IsLatest": true,
+            "LastModified": "2026-12-12T17:54:40+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        },
+        {
+            "ETag": "\"c0bc5e2fd9cac7ce107df3138b8f3728\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 43,
+            "StorageClass": "STANDARD",
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "9tXBsFxs80jBM18GlhljLWyYXOZSBnxE",
+            "IsLatest": false,
+            "LastModified": "2026-12-12T17:54:36+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        },
+        {
+            "ETag": "\"ef19cc6e5b83a50b6844e049501e679b\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 94,
+            "StorageClass": "STANDARD",
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3",
+            "IsLatest": false,
+            "LastModified": "2026-12-12T17:54:35+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        }
+    ],
+    "DeleteMarkers": [
+        {
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            },
+            "Key": "pruebas/restauracion/registro.txt",
+            "VersionId": "wIcmOi4yEh_CDq7pn0ZayxwBAmGKOAmL",
+            "IsLatest": false,
+            "LastModified": "2026-12-12T17:54:37+00:00"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "pruebas/restauracion/"
+}
+[exit 0]

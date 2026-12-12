@@ -1,0 +1,14 @@
+# Prueba 3, parte G: identidad de los operadores (IA-2(1), CM-3)
+# Inicio: 2026-12-12T17:52:13Z
+
+$ gh api user --jq '{login, two_factor_authentication}'
+{"login":"Juandelsur","two_factor_authentication":null}
+[exit 0]
+
+$ gh api repos/Juandelsur/finlogix-devsecops/environments/produccion
+{"id":30067074209,"node_id":"EN_kwDOWEgbZM8AAAAHACMkoQ","name":"produccion","url":"https://api.github.com/repos/Juandelsur/finlogix-devsecops/environments/produccion","html_url":"https://github.com/Juandelsur/finlogix-devsecops/deployments/activity_log?environments_filter=produccion","created_at":"2026-12-09T00:04:55Z","updated_at":"2026-12-09T00:04:55Z","can_admins_bypass":true,"protection_rules":[{"id":75812266,"node_id":"GA_kwDOWEgbZM4EhM2q","type":"required_reviewers","prevent_self_review":false,"reviewers":[{"type":"User","reviewer":{"login":"Juandelsur","id":163740868,"node_id":"U_kgDOCcJ8xA","avatar_url":"https://avatars.githubusercontent.com/u/163740868?v=4","gravatar_id":"","url":"https://api.github.com/users/Juandelsur","html_url":"https://github.com/Juandelsur","followers_url":"https://api.github.com/users/Juandelsur/followers","following_url":"https://api.github.com/users/Juandelsur/following{/other_user}","gists_url":"https://api.github.com/users/Juandelsur/gists{/gist_id}","starred_url":"https://api.github.com/users/Juandelsur/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/Juandelsur/subscriptions","organizations_url":"https://api.github.com/users/Juandelsur/orgs","repos_url":"https://api.github.com/users/Juandelsur/repos","events_url":"https://api.github.com/users/Juandelsur/events{/privacy}","received_events_url":"https://api.github.com/users/Juandelsur/received_events","type":"User","user_view_type":"public","site_admin":false}}]},{"id":75812267,"node_id":"GA_kwDOWEgbZM4EhM2r","type":"branch_policy"}],"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}[exit 0]
+
+# Fin: 2026-12-12T17:52:14Z
+
+# Notas
+# - two_factor_authentication = null: la API no entregó el dato con los scopes del token usado (admin:public_key, gist, read:org, repo). No demuestra que el 2FA esté activo ni inactivo.

@@ -1,0 +1,415 @@
+# Prueba 3, parte D: cifrado en tránsito (SC-8(1))
+# Inicio: 2026-12-12T17:52:05Z
+
+$ openssl version
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+[exit 0]
+
+## Control del cliente: este openssl sí puede negociar TLS 1.1 (servidor local de prueba)
+
+$ openssl s_client -connect 127.0.0.1:44443 -tls1_1 -cipher 'DEFAULT@SECLEVEL=0' -brief </dev/null
+Can't use SSL_get_servername
+depth=0 CN=localhost
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.1
+Ciphersuite: ECDHE-RSA-AES256-SHA
+Peer certificate: CN=localhost
+Hash used: MD5-SHA1
+Signature type: rsa_pkcs1_md5_sha1
+Verification error: self-signed certificate
+Supported Elliptic Curve Point Formats: uncompressed
+Peer Temp Key: X25519, 253 bits
+DONE
+[exit 0]
+
+## Debe fallar: TLS 1.1 contra el ALB (SECLEVEL=0 para que el cliente llegue a ofrecerlo)
+
+$ openssl s_client -connect finlogix-alb-532088394.us-east-1.elb.amazonaws.com:443 -tls1_1 -cipher 'DEFAULT@SECLEVEL=0' -msg </dev/null
+Connecting to <IP-PUBLICA-OCULTA>
+CONNECTED(00000006)
+>>> TLS 1.0, RecordHeader [length 0005]
+    16 03 01 00 a3
+>>> TLS 1.1, Handshake [length 00a3], ClientHello
+    01 00 00 9f 03 02 9e d0 e2 30 d8 00 64 5c b0 1b
+    22 65 43 1c 5f ae 13 a9 dc 1b e3 29 42 79 f8 7b
+    a7 eb e2 d9 3c 9e 00 00 10 c0 0a c0 14 00 39 c0
+    09 c0 13 00 33 00 35 00 2f 01 00 00 66 ff 01 00
+    01 00 00 0b 00 02 01 00 00 0a 00 10 00 0e 00 1d
+    00 17 00 1e 00 18 00 19 01 00 01 01 00 23 00 00
+    00 16 00 00 00 17 00 00 00 00 00 37 00 35 00 00
+    32 66 69 6e 6c 6f 67 69 78 2d 61 6c 62 2d 35 33
+    32 30 38 38 33 39 34 2e 75 73 2d 65 61 73 74 2d
+    31 2e 65 6c 62 2e 61 6d 61 7a 6f 6e 61 77 73 2e
+    63 6f 6d
+<<< TLS 1.1, RecordHeader [length 0005]
+    15 03 02 00 02
+<<< TLS 1.1, Alert [length 0002], fatal protocol_version
+    02 46
+0053F50C02000000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:ssl/record/rec_layer_s3.c:921:SSL alert number 70
+---
+no peer certificate available
+---
+No client certificate CA names sent
+---
+SSL handshake has read 7 bytes and written 168 bytes
+Verification: OK
+---
+New, (NONE), Cipher is (NONE)
+Protocol: TLSv1.1
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.1
+    Cipher    : 0000
+    Session-ID: 
+    Session-ID-ctx: 
+    Master-Key: 
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1797097926
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+---
+ECH: NOT CONFIGURED: -103
+---
+[exit 1]
+
+## Debe funcionar: TLS 1.2 y TLS 1.3
+
+$ openssl s_client -connect finlogix-alb-532088394.us-east-1.elb.amazonaws.com:443 -tls1_2 </dev/null
+Connecting to <IP-PUBLICA-OCULTA>
+depth=0 CN=*.us-east-1.elb.amazonaws.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=*.us-east-1.elb.amazonaws.com
+verify return:1
+CONNECTED(00000006)
+---
+Certificate chain
+ 0 s:CN=*.us-east-1.elb.amazonaws.com
+   i:CN=*.us-east-1.elb.amazonaws.com
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  6 21:15:27 2026 GMT; NotAfter: Dec  6 21:15:27 2027 GMT
+ 1 s:CN=*.us-east-1.elb.amazonaws.com
+   i:CN=*.us-east-1.elb.amazonaws.com
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  6 21:15:27 2026 GMT; NotAfter: Dec  6 21:15:27 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDOjCCAiKgAwIBAgIUD8ypnHi9wGv/LMMWLJaJPKZAk9AwDQYJKoZIhvcNAQEL
+BQAwKDEmMCQGA1UEAwwdKi51cy1lYXN0LTEuZWxiLmFtYXpvbmF3cy5jb20wHhcN
+MjYxMjA2MjExNTI3WhcNMjcxMjA2MjExNTI3WjAoMSYwJAYDVQQDDB0qLnVzLWVh
+c3QtMS5lbGIuYW1hem9uYXdzLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBALI/+3tl+cL+LSSq7PpbRCuSY1NtZvW6OykNRs0FyNhk5e/zEB/raF0t
+w+anQJd3MjquyyA5FfQt8UzppXNtjfGaUXZ7Ig1X8D1OAh222mAQhpaP8gCr97er
+dM5Hfw6WJ/kwCnCj2NNtMuIyE28CNr+aFaQrcyghhREsjuqG7Gt8YXFzDXB1PYDY
+zxYFxYZUxRtURmvmtDREg+0Y4IupLEiWnqww/YA5EHaHA4KbPqiwnlWlbBRwR/OX
++v8r8ZH7NSBgifv9irW1976ygirKLA/6B3B29mEy/B48YfGnr2UW/JNEyWbnJGpa
+Tw/PMzkNK2jJ/rlViOCoEBH2GP99li0CAwEAAaNcMFowHQYDVR0OBBYEFIj9iieI
+b70dCjarUPdYfwXe2nlWMA8GA1UdEwEB/wQFMAMBAf8wKAYDVR0RBCEwH4IdKi51
+cy1lYXN0LTEuZWxiLmFtYXpvbmF3cy5jb20wDQYJKoZIhvcNAQELBQADggEBAImT
+z9l/Qf3PDIv7BVuoaLwhVXtsP9KqYWBFm/H55dePjrR20gl2CEyZ4UkTrYjw0iXW
+dy+2GW3KKufKCGBKmdLEqvopETL2pRiA/1vpoj03KDnyjQO59vQFWG1TrASB3tpn
+PlrbjdGSziaVhxC3WcJU1g/tCs+2hXsErcMIs/o5do8UUeGrzZZNkwlA57kkmgiq
+v/z9nyqxiO0OwwJ5kyJ1Pk+f/h04+Hsw06wdWASjCP/G5Jjswkc6czsHGMFJhEcI
+/6CnPKLq0KNsdAn6GTxymK9HKJdcRJcKc0x0a9lwD2GGcYPqd102wfoSElMUGFh6
+o0R9b9gio7yr3wUZDwM=
+-----END CERTIFICATE-----
+subject=CN=*.us-east-1.elb.amazonaws.com
+issuer=CN=*.us-east-1.elb.amazonaws.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 2300 bytes and written 345 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES128-GCM-SHA256
+    Session-ID: 2CD00B4976E65187CD7724E6061A1DA4847455203B6E78FE0E522DED4332A37F
+    Session-ID-ctx: 
+    Master-Key: <CLAVE-DE-SESION-OCULTA>
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 69490 (seconds)
+    TLS session ticket:
+    0000 - 01 cf 41 b1 93 e2 fc 91-f5 92 22 f5 cc 25 9f 1d   ..A......."..%..
+    0010 - 18 fe 07 51 61 3c 49 a6-f0 1b b6 8f 86 74 31 88   ...Qa<I......t1.
+    0020 - 68 25 5b e3 06 5f 3e 67-34 90 68 35 a0 e3 df 1d   h%[.._>g4.h5....
+    0030 - 35 97 f4 f6 d5 76 14 60-24 69 99 7d 6c 4c df 31   5....v.`$i.}lL.1
+    0040 - d4 5e bc 99 b1 81 5a b9-02 f4 2f fc 4a bb 2e 9f   .^....Z.../.J...
+    0050 - ba 36 96 89 53 d3 20 c0-6e 0b a5 65 22 ad 44 0b   .6..S. .n..e".D.
+    0060 - ee e4 e1 88 f4 9f fa 78-0e 62 c5 bf f3 07 13 d6   .......x.b......
+    0070 - 1c 93 66 cc b0 c0 ab 38-96 e6 ed ca 61 db 26 13   ..f....8....a.&.
+    0080 - 04 e3 ff c4 f2 99 bc 8e-65 04                     ........e.
+
+    Start Time: 1797097927
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: yes
+---
+ECH: NOT CONFIGURED: -103
+---
+DONE
+[exit 0]
+
+$ openssl s_client -connect finlogix-alb-532088394.us-east-1.elb.amazonaws.com:443 -tls1_3 </dev/null
+Connecting to <IP-PUBLICA-OCULTA>
+depth=0 CN=*.us-east-1.elb.amazonaws.com
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=*.us-east-1.elb.amazonaws.com
+verify return:1
+CONNECTED(00000006)
+---
+Certificate chain
+ 0 s:CN=*.us-east-1.elb.amazonaws.com
+   i:CN=*.us-east-1.elb.amazonaws.com
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  6 21:15:27 2026 GMT; NotAfter: Dec  6 21:15:27 2027 GMT
+ 1 s:CN=*.us-east-1.elb.amazonaws.com
+   i:CN=*.us-east-1.elb.amazonaws.com
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  6 21:15:27 2026 GMT; NotAfter: Dec  6 21:15:27 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDOjCCAiKgAwIBAgIUD8ypnHi9wGv/LMMWLJaJPKZAk9AwDQYJKoZIhvcNAQEL
+BQAwKDEmMCQGA1UEAwwdKi51cy1lYXN0LTEuZWxiLmFtYXpvbmF3cy5jb20wHhcN
+MjYxMjA2MjExNTI3WhcNMjcxMjA2MjExNTI3WjAoMSYwJAYDVQQDDB0qLnVzLWVh
+c3QtMS5lbGIuYW1hem9uYXdzLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBALI/+3tl+cL+LSSq7PpbRCuSY1NtZvW6OykNRs0FyNhk5e/zEB/raF0t
+w+anQJd3MjquyyA5FfQt8UzppXNtjfGaUXZ7Ig1X8D1OAh222mAQhpaP8gCr97er
+dM5Hfw6WJ/kwCnCj2NNtMuIyE28CNr+aFaQrcyghhREsjuqG7Gt8YXFzDXB1PYDY
+zxYFxYZUxRtURmvmtDREg+0Y4IupLEiWnqww/YA5EHaHA4KbPqiwnlWlbBRwR/OX
++v8r8ZH7NSBgifv9irW1976ygirKLA/6B3B29mEy/B48YfGnr2UW/JNEyWbnJGpa
+Tw/PMzkNK2jJ/rlViOCoEBH2GP99li0CAwEAAaNcMFowHQYDVR0OBBYEFIj9iieI
+b70dCjarUPdYfwXe2nlWMA8GA1UdEwEB/wQFMAMBAf8wKAYDVR0RBCEwH4IdKi51
+cy1lYXN0LTEuZWxiLmFtYXpvbmF3cy5jb20wDQYJKoZIhvcNAQELBQADggEBAImT
+z9l/Qf3PDIv7BVuoaLwhVXtsP9KqYWBFm/H55dePjrR20gl2CEyZ4UkTrYjw0iXW
+dy+2GW3KKufKCGBKmdLEqvopETL2pRiA/1vpoj03KDnyjQO59vQFWG1TrASB3tpn
+PlrbjdGSziaVhxC3WcJU1g/tCs+2hXsErcMIs/o5do8UUeGrzZZNkwlA57kkmgiq
+v/z9nyqxiO0OwwJ5kyJ1Pk+f/h04+Hsw06wdWASjCP/G5Jjswkc6czsHGMFJhEcI
+/6CnPKLq0KNsdAn6GTxymK9HKJdcRJcKc0x0a9lwD2GGcYPqd102wfoSElMUGFh6
+o0R9b9gio7yr3wUZDwM=
+-----END CERTIFICATE-----
+subject=CN=*.us-east-1.elb.amazonaws.com
+issuer=CN=*.us-east-1.elb.amazonaws.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 2209 bytes and written 1598 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+ECH: NOT CONFIGURED: -103
+---
+DONE
+[exit 0]
+
+## Política TLS del listener
+
+$ aws elbv2 describe-listeners --load-balancer-arn arn:aws:elasticloadbalancing:us-east-1:693764518517:loadbalancer/app/finlogix-alb/ae4514b3c2716980
+{
+    "Listeners": [
+        {
+            "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:listener/app/finlogix-alb/ae4514b3c2716980/45d4efffb04c2a3d",
+            "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:loadbalancer/app/finlogix-alb/ae4514b3c2716980",
+            "Port": 443,
+            "Protocol": "HTTPS",
+            "Certificates": [
+                {
+                    "CertificateArn": "arn:aws:acm:us-east-1:693764518517:certificate/7f0daf40-9d0b-4ed4-9343-827c6a99c44d"
+                }
+            ],
+            "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+            "DefaultActions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-frontend/e29ccc342c93585f",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-frontend/e29ccc342c93585f",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ],
+            "MutualAuthentication": {
+                "Mode": "off"
+            }
+        },
+        {
+            "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:listener/app/finlogix-alb/ae4514b3c2716980/ecee4314b7092944",
+            "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:loadbalancer/app/finlogix-alb/ae4514b3c2716980",
+            "Port": 80,
+            "Protocol": "HTTP",
+            "DefaultActions": [
+                {
+                    "Type": "redirect",
+                    "RedirectConfig": {
+                        "Protocol": "HTTPS",
+                        "Port": "443",
+                        "Host": "#{host}",
+                        "Path": "/#{path}",
+                        "Query": "#{query}",
+                        "StatusCode": "HTTP_301"
+                    }
+                }
+            ]
+        }
+    ]
+}
+[exit 0]
+
+$ aws elbv2 describe-ssl-policies --names ELBSecurityPolicy-TLS13-1-2-2021-06
+{
+    "SslPolicies": [
+        {
+            "SslProtocols": [
+                "TLSv1.2",
+                "TLSv1.3"
+            ],
+            "Ciphers": [
+                {
+                    "Name": "TLS_AES_128_GCM_SHA256",
+                    "Priority": 1
+                },
+                {
+                    "Name": "TLS_AES_256_GCM_SHA384",
+                    "Priority": 2
+                },
+                {
+                    "Name": "TLS_CHACHA20_POLY1305_SHA256",
+                    "Priority": 3
+                },
+                {
+                    "Name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+                    "Priority": 4
+                },
+                {
+                    "Name": "ECDHE-RSA-AES128-GCM-SHA256",
+                    "Priority": 5
+                },
+                {
+                    "Name": "ECDHE-ECDSA-AES128-SHA256",
+                    "Priority": 6
+                },
+                {
+                    "Name": "ECDHE-RSA-AES128-SHA256",
+                    "Priority": 7
+                },
+                {
+                    "Name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+                    "Priority": 8
+                },
+                {
+                    "Name": "ECDHE-RSA-AES256-GCM-SHA384",
+                    "Priority": 9
+                },
+                {
+                    "Name": "ECDHE-ECDSA-AES256-SHA384",
+                    "Priority": 10
+                },
+                {
+                    "Name": "ECDHE-RSA-AES256-SHA384",
+                    "Priority": 11
+                }
+            ],
+            "Name": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+            "SupportedLoadBalancerTypes": [
+                "application",
+                "network"
+            ]
+        }
+    ]
+}
+[exit 0]
+
+## Redirección HTTP a HTTPS y HSTS
+
+$ curl -sI http://finlogix-alb-532088394.us-east-1.elb.amazonaws.com/
+HTTP/1.1 301 Moved Permanently
+Server: awselb/2.0
+Date: Sat, 12 Dec 2026 17:52:11 GMT
+Content-Type: text/html
+Content-Length: 134
+Connection: keep-alive
+Location: https://finlogix-alb-532088394.us-east-1.elb.amazonaws.com:443/
+
+[exit 0]
+
+$ curl -skI https://finlogix-alb-532088394.us-east-1.elb.amazonaws.com/
+HTTP/2 200 
+date: Sat, 12 Dec 2026 17:52:12 GMT
+content-type: text/html
+content-length: 2013
+server: nginx
+last-modified: Sat, 12 Dec 2026 16:43:54 GMT
+etag: "6b1d79ca-7dd"
+content-security-policy: default-src 'self'; frame-ancestors 'none'
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+strict-transport-security: max-age=86400
+accept-ranges: bytes
+
+[exit 0]
+
+$ curl -sk -D - -o /dev/null https://finlogix-alb-532088394.us-east-1.elb.amazonaws.com/health
+HTTP/2 200 
+date: Sat, 12 Dec 2026 17:52:12 GMT
+content-type: application/json
+content-length: 16
+x-request-id: 2d3f7c9f3318fc6a58729b3a072401dc
+
+[exit 0]
+
+$ curl -sk -D - -o /dev/null https://finlogix-alb-532088394.us-east-1.elb.amazonaws.com/api/v1/liquidaciones
+HTTP/2 401 
+date: Sat, 12 Dec 2026 17:52:13 GMT
+content-type: application/json
+content-length: 48
+cache-control: no-store
+x-content-type-options: nosniff
+x-request-id: 4986205a35679a088c1b840002821675
+
+[exit 0]
+
+# Fin: 2026-12-12T17:52:13Z
+
+# Nota: además de las IPv4 públicas, ocultamos el valor de "Master-Key" de la sesión TLS 1.2 (material de clave de una sesión ya cerrada). El resto de la salida es literal.
