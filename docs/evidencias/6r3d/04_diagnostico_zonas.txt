@@ -1,0 +1,30 @@
+## Diagnostico de zonas: actividades del ASG desde el despliegue (01:16Z) con zona de cada instancia
+i-022f4c31006353a83 us-east-1b
+i-0edda996c59bc76dd us-east-1a
+i-029abcf4fe6740ccf us-east-1a
+i-03420a566daa1db75 us-east-1a
+i-0f4e78473054d710f us-east-1b
+
+00:47:43 us-east-1a LANZA: i-0edda996c59bc76dd
+00:49:23 us-east-1a TERMINA: i-0939cbdf4a8d3e317
+01:17:00 us-east-1a LANZA: i-029abcf4fe6740ccf
+01:18:50 us-east-1a TERMINA: i-0edda996c59bc76dd
+01:18:59 us-east-1a LANZA: i-03420a566daa1db75
+01:20:48 us-east-1b TERMINA: i-022f4c31006353a83
+01:20:59 us-east-1b LANZA: i-0f4e78473054d710f
+01:21:09 us-east-1a TERMINA: i-029abcf4fe6740ccf
+
+AZRebalance en el ASG:
+927:    UpdatePolicy:
+928-      AutoScalingRollingUpdate:
+929-        # Un nodo a la vez (MaxBatchSize 1) y las dos instancias habituales
+930-        # en servicio (MinInstancesInService 2): el ASG lanza primero la
+931-        # instancia de reemplazo, espera su señal, y solo entonces retira
+932-        # la antigua. MaxSize sube a 3 para permitir esa tercera instancia
+933-        # temporal durante el reemplazo.
+934-        MaxBatchSize: 1
+935-        MinInstancesInService: 2
+936-        # Cota superior conservadora para el arranque de un nodo: dnf
+937-        # install de Docker, reintentos de pull de ambas imagenes desde
+938-        # GHCR y el bucle de verificacion de /  y /health (hasta 300s)
+939-        # antes de que cfn-signal reporte SUCCESS o FAILURE. Igual al

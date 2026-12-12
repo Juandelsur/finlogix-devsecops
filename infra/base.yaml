@@ -5,6 +5,17 @@ Description: >
   (finlogix) y del de auditoria (finlogix-auditoria): el codigo que se
   audita no vive junto al registro que lo audita.
 
+Parameters:
+
+  LabRoleUniqueId:
+    Type: String
+    Description: >
+      RoleId fijo de LabRole en esta cuenta (no se crea ni se modifica el
+      rol; solo se referencia su identificador unico, estable durante toda
+      la vida del rol) para negar por aws:userid acciones destructivas sobre
+      el bucket a las sesiones originadas en las instancias.
+    Default: AROA2DB4WOJ23KV2CEO76
+
 Resources:
 
   BucketCodigo:
@@ -60,6 +71,24 @@ Resources:
             Condition:
               Bool:
                 aws:SecureTransport: "false"
+          - Sid: DenegarAccionesDestructivasDesdeInstancias
+            Effect: Deny
+            Principal: "*"
+            Action:
+              - s3:DeleteBucket
+              - s3:DeleteObjectVersion
+              - s3:PutBucketPolicy
+            Resource:
+              - !GetAtt BucketCodigo.Arn
+              - !Sub "${BucketCodigo.Arn}/*"
+            Condition:
+              StringLike:
+                aws:userid:
+                  # Sesiones originadas en las instancias: la propia del instance
+                  # profile (nombre de sesion = ID de instancia) y la restringida
+                  # que lee el secreto de Cognito.
+                  - !Sub "${LabRoleUniqueId}:i-*"
+                  - !Sub "${LabRoleUniqueId}:finlogix-carga-*"
 
 Outputs:
   BucketCodigoNombre:

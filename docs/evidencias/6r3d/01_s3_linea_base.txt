@@ -1,0 +1,23 @@
+## LINEA BASE (antes de los cambios de la iteracion 6R-3d): acciones destructivas desde el instance profile. SSM CommandId dc43df03-3e3f-4490-a7eb-190b1d5ae617
+Success	instancia=i-03420a566daa1db75 identidad=i-03420a566daa1db75  (credenciales del instance profile)
+--- finlogix-artefactos-693764518517
+DENEGADO   s3:DeleteBucket
+DENEGADO   s3:DeleteObjectVersion (clave inexistente)
+DENEGADO   s3:PutBucketPolicy (documento invalido)
+--- finlogix-logs-693764518517
+AUTORIZADO s3:DeleteBucket  (S3 respondio BucketNotEmpty: la llamada paso la autorizacion; no se borro nada)
+AUTORIZADO s3:DeleteObjectVersion (clave inexistente)  (sin efecto: la clave no existe)
+AUTORIZADO s3:PutBucketPolicy (documento invalido)  (S3 respondio MalformedPolicy: paso la autorizacion; la politica no cambio)
+--- aws-waf-logs-finlogix-693764518517
+AUTORIZADO s3:DeleteBucket  (S3 respondio BucketNotEmpty: la llamada paso la autorizacion; no se borro nada)
+AUTORIZADO s3:DeleteObjectVersion (clave inexistente)  (sin efecto: la clave no existe)
+AUTORIZADO s3:PutBucketPolicy (documento invalido)  (S3 respondio MalformedPolicy: paso la autorizacion; la politica no cambio)
+--- finlogix-codigo-693764518517
+AUTORIZADO s3:DeleteBucket  (S3 respondio BucketNotEmpty: la llamada paso la autorizacion; no se borro nada)
+AUTORIZADO s3:DeleteObjectVersion (clave inexistente)  (sin efecto: la clave no existe)
+AUTORIZADO s3:PutBucketPolicy (documento invalido)  (S3 respondio MalformedPolicy: paso la autorizacion; la politica no cambio)
+--- finlogix-auditoria-693764518517
+AUTORIZADO s3:DeleteBucket  (S3 respondio BucketNotEmpty: la llamada paso la autorizacion; no se borro nada)
+AUTORIZADO s3:DeleteObjectVersion (clave inexistente)  (sin efecto: la clave no existe)
+AUTORIZADO s3:PutBucketPolicy (documento invalido)  (S3 respondio MalformedPolicy: paso la autorizacion; la politica no cambio)
+	

@@ -1,0 +1,4 @@
+FAIL: test_la_vieja_se_conserva_mientras_se_corrige_el_desbalance (test_rotacion.Propagacion.test_la_vieja_se_conserva_mientras_se_corrige_el_desbalance)
+FAIL: test_no_deja_dos_instancias_en_la_misma_zona_al_retirar_la_vieja (test_rotacion.Propagacion.test_no_deja_dos_instancias_en_la_misma_zona_al_retirar_la_vieja)
+Ran 32 tests in 0.043s
+FAILED (failures=2)

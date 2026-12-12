@@ -19,6 +19,9 @@ jobs:
   cambios:
     name: Detectar cambios en codigo e infraestructura
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
     outputs:
       codigo: ${{ steps.filtrar.outputs.codigo }}
     steps:
@@ -27,32 +30,40 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Comparar contra el commit base
+      - name: Comparar contra el ultimo despliegue exitoso
         id: filtrar
         env:
-          EVENTO: ${{ github.event_name }}
-          BASE_PR: ${{ github.event.pull_request.base.sha }}
-          BASE_PUSH: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
+          # Base = commit del ultimo despliegue exitoso en el environment
+          # produccion. Un despliegue es exitoso si alguno de sus estados fue
+          # success (despues pasa a inactive cuando lo reemplaza otro).
           BASE=""
-          case "${EVENTO}" in
-            pull_request) BASE="${BASE_PR}" ;;
-            push) BASE="${BASE_PUSH}" ;;
-          esac
+          if IDS=$(gh api "repos/${REPO}/deployments?environment=produccion&per_page=30" --jq '.[] | "\(.id) \(.sha)"'); then
+            while read -r ID SHA; do
+              [ -z "${ID}" ] && continue
+              if gh api "repos/${REPO}/deployments/${ID}/statuses" --jq '.[].state' | grep -qx success; then
+                BASE="${SHA}"
+                break
+              fi
+            done <<< "${IDS}"
+          fi
 
-          # Sin commit base utilizable (ejecucion manual, primer push o base
-          # ausente del historial) ejecutamos el flujo completo.
-          if [ -z "${BASE}" ] || [ "${BASE//0/}" = "" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
-            echo "Sin commit base utilizable: se ejecuta el flujo completo."
+          # Sin despliegue previo, sin acceso al historial de deployments o con
+          # una base ausente del historial de git ejecutamos el flujo completo.
+          if [ -z "${BASE}" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            echo "Sin despliegue exitoso utilizable: se ejecuta el flujo completo."
             echo "codigo=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
+          echo "Ultimo despliegue exitoso: ${BASE}"
           git diff --name-only "${BASE}" "${GITHUB_SHA}" | tee cambios.txt
           if grep -qE '^(backend/|frontend/|infra/|\.github/workflows/)' cambios.txt; then
             echo "codigo=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Sin cambios en backend/, frontend/, infra/ ni .github/workflows/."
+            echo "Sin cambios en backend/, frontend/, infra/ ni .github/workflows/ desde el ultimo despliegue."
             echo "codigo=false" >> "$GITHUB_OUTPUT"
           fi
 

@@ -1,0 +1,21 @@
+### Change set de finlogix-base (infra/base.yaml), sin ejecutar
+Waiting for changeset to be created..
+Changeset created successfully. Run the following command to review changes:
+aws cloudformation describe-change-set --change-set-name arn:aws:cloudformation:us-east-1:693764518517:changeSet/awscli-cloudformation-package-deploy-1797039177/93b14127-9726-468d-97d2-78003b14a10b
+change set: awscli-cloudformation-package-deploy-1797039177
+Modify	BucketCodigoPolicy	AWS::S3::BucketPolicy	False
+
+### Change set de finlogix-auditoria (infra/auditoria.yaml), sin ejecutar
+Waiting for changeset to be created..
+Changeset created successfully. Run the following command to review changes:
+aws cloudformation describe-change-set --change-set-name arn:aws:cloudformation:us-east-1:693764518517:changeSet/awscli-cloudformation-package-deploy-1797039186/9a379b75-0ae9-4598-a72e-f81264f592ad
+change set: awscli-cloudformation-package-deploy-1797039186
+Modify	AuditoriaKmsKey	AWS::KMS::Key	False
+Modify	BucketAuditoriaPolicy	AWS::S3::BucketPolicy	False
+Modify	BucketAuditoria	AWS::S3::Bucket	False
+Modify	Trail	AWS::CloudTrail::Trail	False
+
+### Primer intento (sin --tags): el change set de finlogix-auditoria incluia ademas Tags en KMS, bucket, politica y trail porque el stack tiene Proyecto=FinLogix y mi comando no la pasaba. Descartado sin ejecutar.
+
+### Change set de finlogix-auditoria con --tags Proyecto=FinLogix (sin ejecutar)
+Modify	BucketAuditoriaPolicy	AWS::S3::BucketPolicy	False

@@ -1,0 +1,8 @@
+### Aplicacion por CLI (01:34:03Z)
+Waiting for stack create/update to complete
+Successfully created/updated stack - finlogix-base
+Waiting for stack create/update to complete
+Successfully created/updated stack - finlogix-auditoria
+finlogix-base: UPDATE_COMPLETE
+finlogix-auditoria: UPDATE_COMPLETE
+Trail registrando: True	None

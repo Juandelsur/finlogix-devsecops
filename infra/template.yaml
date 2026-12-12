@@ -524,6 +524,24 @@ Resources:
                 aws:SourceAccount: !Ref "AWS::AccountId"
               ArnLike:
                 aws:SourceArn: !Sub "arn:aws:s3:::aws-waf-logs-finlogix-${AWS::AccountId}"
+          - Sid: DenegarAccionesDestructivasDesdeInstancias
+            Effect: Deny
+            Principal: "*"
+            Action:
+              - s3:DeleteBucket
+              - s3:DeleteObjectVersion
+              - s3:PutBucketPolicy
+            Resource:
+              - !GetAtt BucketLogs.Arn
+              - !Sub "${BucketLogs.Arn}/*"
+            Condition:
+              StringLike:
+                aws:userid:
+                  # Sesiones originadas en las instancias: la propia del instance
+                  # profile (nombre de sesion = ID de instancia) y la restringida
+                  # que lee el secreto de Cognito.
+                  - !Sub "${LabRoleUniqueId}:i-*"
+                  - !Sub "${LabRoleUniqueId}:finlogix-carga-*"
 
   BucketArtefactos:
     Type: AWS::S3::Bucket
@@ -1124,6 +1142,24 @@ Resources:
                 aws:SourceAccount: !Ref "AWS::AccountId"
               ArnLike:
                 aws:SourceArn: !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:*"
+          - Sid: DenegarAccionesDestructivasDesdeInstancias
+            Effect: Deny
+            Principal: "*"
+            Action:
+              - s3:DeleteBucket
+              - s3:DeleteObjectVersion
+              - s3:PutBucketPolicy
+            Resource:
+              - !GetAtt BucketLogsWaf.Arn
+              - !Sub "${BucketLogsWaf.Arn}/*"
+            Condition:
+              StringLike:
+                aws:userid:
+                  # Sesiones originadas en las instancias: la propia del instance
+                  # profile (nombre de sesion = ID de instancia) y la restringida
+                  # que lee el secreto de Cognito.
+                  - !Sub "${LabRoleUniqueId}:i-*"
+                  - !Sub "${LabRoleUniqueId}:finlogix-carga-*"
           - Sid: EntregaDeLogsDeWaf-LecturaAcl
             Effect: Allow
             Principal:

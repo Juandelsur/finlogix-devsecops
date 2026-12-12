@@ -376,6 +376,36 @@ class Propagacion(Base):
             InstanceId="i-2", ShouldDecrementDesiredCapacity=True
         )
 
+    def _dos_nuevas_en_la_misma_zona(self):
+        self.asg_con([instancia("i-1"), instancia("i-2"), instancia("i-3")], deseada=3)
+        self.ec2_con({
+            "i-1": descripcion_ec2(V_NUEVA, hace_s=300, az="us-east-1a"),
+            "i-2": descripcion_ec2("vieja", az="us-east-1b"),
+            "i-3": descripcion_ec2(V_NUEVA, hace_s=60, az="us-east-1a"),
+        })
+        self.elb.describe_target_health.return_value = {
+            "TargetHealthDescriptions": [
+                {"Target": {"Id": i}, "TargetHealth": {"State": "healthy"}} for i in ("i-1", "i-3")
+            ]
+        }
+        self.contexto.get_remaining_time_in_millis.return_value = 1000
+        self.propagar(cambiando=True)
+
+    def test_no_deja_dos_instancias_en_la_misma_zona_al_retirar_la_vieja(self):
+        # Ambos reemplazos cayeron en 1a y la vieja esta en 1b: retirar la
+        # vieja dejaria el grupo sin instancia en 1b. Retiramos la nueva
+        # redundante, sin reducir la capacidad, para que el ASG relance en 1b.
+        self._dos_nuevas_en_la_misma_zona()
+        self.asg.terminate_instance_in_auto_scaling_group.assert_called_once_with(
+            InstanceId="i-3", ShouldDecrementDesiredCapacity=False
+        )
+
+    def test_la_vieja_se_conserva_mientras_se_corrige_el_desbalance(self):
+        self._dos_nuevas_en_la_misma_zona()
+        terminar = self.asg.terminate_instance_in_auto_scaling_group
+        llamadas = [c.kwargs["InstanceId"] for c in terminar.call_args_list]
+        self.assertNotIn("i-2", llamadas)
+
     def test_no_retira_si_el_reemplazo_aun_no_esta_saludable(self):
         self.asg_con([instancia("i-1"), instancia("i-2"), instancia("i-3")])
         self.ec2_con({

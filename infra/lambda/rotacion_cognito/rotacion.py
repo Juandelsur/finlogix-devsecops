@@ -517,10 +517,29 @@ def avanzar(evento, version):
     candidatas = [i for i in viejas if i["LifecycleState"] == "InService"]
     if not candidatas:
         return "esperar:sin instancia vieja en servicio"
-    # Preferimos retirar la vieja de la misma AZ que el reemplazo para no
+    # Retiramos la vieja de la misma AZ que el reemplazo mas reciente para no
     # desbalancear el grupo.
+    listas.sort(key=lambda i: datos[i["InstanceId"]]["lanzada"])
     az = datos[listas[-1]["InstanceId"]]["az"]
-    elegida = next((i for i in candidatas if datos[i["InstanceId"]]["az"] == az), candidatas[0])
+    elegida = next((i for i in candidatas if datos[i["InstanceId"]]["az"] == az), None)
+    if elegida is None:
+        # Sin vieja en esa AZ: si retirar otra deja dos instancias nuevas en
+        # la misma AZ y ninguna en otra, retiramos la nueva redundante sin
+        # reducir la capacidad y dejamos que el ASG relance en la AZ libre.
+        elegida = candidatas[0]
+        zonas = {datos[i["InstanceId"]]["az"] for i in vivas}
+        por_az = {z: [i for i in listas if datos[i["InstanceId"]]["az"] == z] for z in zonas}
+        repetida = next((z for z, v in por_az.items() if len(v) >= 2), None)
+        if repetida and datos[elegida["InstanceId"]]["az"] != repetida and not por_az.get(
+            datos[elegida["InstanceId"]]["az"]
+        ):
+            sobrante = por_az[repetida][-1]
+            asg.terminate_instance_in_auto_scaling_group(
+                InstanceId=sobrante["InstanceId"], ShouldDecrementDesiredCapacity=False
+            )
+            evento["cambiando"] = True
+            registrar("instancia_retirada", instancia=sobrante["InstanceId"], motivo="rebalanceo de zonas")
+            return "esperar:corrigiendo desbalance de zonas"
     asg.terminate_instance_in_auto_scaling_group(
         InstanceId=elegida["InstanceId"], ShouldDecrementDesiredCapacity=True
     )
