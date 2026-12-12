@@ -1,0 +1,6 @@
+# Reglas del linter para el codigo de las funciones Lambda.
+line-length = 110
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "W", "B", "UP"]

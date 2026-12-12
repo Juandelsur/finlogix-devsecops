@@ -48,6 +48,12 @@ Parameters:
       - ACTIVE
       - INACTIVE
 
+  CodigoRotacionS3Key:
+    Type: String
+    Description: >
+      Clave del paquete .zip de la Lambda de rotacion del secreto de Cognito
+      en el bucket de codigo del stack finlogix-base (lo sube el pipeline).
+
   LabRoleUniqueId:
     Type: String
     Description: >
@@ -346,12 +352,90 @@ Resources:
     Properties:
       Name: finlogix/cognito/app-client-secret
       Description: Client secret del app client de Cognito (LogixPay-API).
-      SecretString: !GetAtt CognitoAppClient.ClientSecret
+      # Valor de arranque: no es el secreto de Cognito. La primera rotacion
+      # (RotacionProgramacion) lo reemplaza por un secreto propio y retira el
+      # original del app client. Al no fijar SecretString, una actualizacion
+      # del stack nunca vuelve a escribir el valor rotado.
+      GenerateSecretString:
+        PasswordLength: 32
+        ExcludePunctuation: true
     Metadata:
       checkov:
         skip:
           - id: "CKV_AWS_149"
-            comment: "Se usa la llave administrada aws/secretsmanager; una CMK dedicada y la rotacion automatica quedan pendientes (riesgo residual documentado en CLAUDE.md)."
+            comment: "Se usa la llave administrada aws/secretsmanager; una CMK dedicada queda pendiente (riesgo residual documentado en CLAUDE.md)."
+
+  # ---------------------------------------------------------------------
+  # Rotacion del client secret de Cognito (iteracion 6R-3b)
+  # ---------------------------------------------------------------------
+
+  RotacionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/finlogix-rotacion-cognito
+      RetentionInDays: 365
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_158"
+            comment: "Los registros de la rotacion solo contienen identificadores (versiones, IDs de instancia y de secreto), nunca valores secretos; el cifrado administrado por CloudWatch Logs es suficiente y evitamos una CMK adicional en el Lab."
+
+  RotacionFuncion:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: finlogix-rotacion-cognito
+      Description: Rota el client secret del app client de Cognito y lo propaga a las instancias.
+      Runtime: python3.13
+      Handler: rotacion.handler
+      # No es posible crear roles IAM en el Lab: usamos LabRole.
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
+      Timeout: 900
+      MemorySize: 256
+      Code:
+        S3Bucket: !ImportValue finlogix-base-BucketCodigo
+        S3Key: !Ref CodigoRotacionS3Key
+      LoggingConfig:
+        LogGroup: !Ref RotacionLogGroup
+      Environment:
+        Variables:
+          USER_POOL_ID: !Ref CognitoUserPool
+          CLIENT_ID: !Ref CognitoAppClient
+          ASG_NAME: finlogix-asg-app
+          STACK_NAME: !Ref AWS::StackName
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_115"
+            comment: "Un limite de concurrencia reservada bloquearia los pasos de rotacion mientras la cadena de propagacion esta en ejecucion; la exclusion mutua la garantiza el candado por secreto de la propia funcion."
+          - id: "CKV_AWS_116"
+            comment: "Secrets Manager invoca los pasos de forma sincrona y reintenta; la propagacion se reinvoca a si misma y es idempotente, por lo que una cola de mensajes fallidos no aporta recuperacion."
+          - id: "CKV_AWS_117"
+            comment: "La funcion solo llama a APIs publicas de AWS y no accede a recursos de la VPC; ubicarla en la VPC exigiria un NAT Gateway, que esta arquitectura no tiene."
+          - id: "CKV_AWS_173"
+            comment: "Las variables de entorno contienen solo identificadores (User Pool, app client, ASG y stack), ningun secreto."
+          - id: "CKV_AWS_272"
+            comment: "La firma de codigo (AWS Signer) no esta disponible en el Lab; el paquete lo construye y revisa el pipeline y se aloja en un bucket versionado."
+
+  RotacionPermiso:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref RotacionFuncion
+      Action: lambda:InvokeFunction
+      Principal: secretsmanager.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  # La primera rotacion se ejecuta al crear el stack. CloudFormation NO espera
+  # a que termine (medido en docs/evidencias/6r3/07): por eso las instancias
+  # aguardan por si mismas a que exista un secreto vigente.
+  RotacionProgramacion:
+    Type: AWS::SecretsManager::RotationSchedule
+    DependsOn: RotacionPermiso
+    Properties:
+      SecretId: !Ref SecretoCognitoClient
+      RotationLambdaARN: !GetAtt RotacionFuncion.Arn
+      RotateImmediatelyOnUpdate: true
+      RotationRules:
+        AutomaticallyAfterDays: 30
 
   # ---------------------------------------------------------------------
   # Almacenamiento de la aplicacion
@@ -724,6 +808,25 @@ Resources:
                   EOF
                   chmod 755 /usr/local/bin/finlogix-sesion-restringida
 
+                  # El secreto lleva un valor de arranque hasta que la primera
+                  # rotacion publica el secreto vigente (etiqueta
+                  # finlogix:cognito-secret-id-actual). CloudFormation no espera
+                  # esa rotacion, asi que aguardamos aqui y nunca arrancamos el
+                  # backend con el valor de arranque.
+                  VIGENTE=""
+                  for i in $(seq 1 30); do
+                    VIGENTE=$(aws secretsmanager describe-secret --region "$REGION" --secret-id "$SECRET_ARN" --query "Tags[?Key=='finlogix:cognito-secret-id-actual'].Value" --output text)
+                    if [ -n "$VIGENTE" ] && [ "$VIGENTE" != "None" ]; then
+                      break
+                    fi
+                    sleep 10
+                  done
+
+                  if [ -z "$VIGENTE" ] || [ "$VIGENTE" = "None" ]; then
+                    aws cloudformation signal-resource --region "$REGION" --stack-name "$STACK_NAME" --logical-resource-id "$LOGICAL_ID" --unique-id "$INSTANCE_ID" --status FAILURE
+                    exit 1
+                  fi
+
                   # Sesion acotada para leer el client secret real de Cognito:
                   # las credenciales anchas del instance profile nunca se
                   # usan para esto, y nunca llegan a los contenedores (hop
@@ -732,7 +835,11 @@ Resources:
                   AK=$(echo "$CRED_JSON" | jq -r '.Credentials.AccessKeyId')
                   SK=$(echo "$CRED_JSON" | jq -r '.Credentials.SecretAccessKey')
                   ST=$(echo "$CRED_JSON" | jq -r '.Credentials.SessionToken')
-                  COGNITO_CLIENT_SECRET=$(AWS_ACCESS_KEY_ID="$AK" AWS_SECRET_ACCESS_KEY="$SK" AWS_SESSION_TOKEN="$ST" aws secretsmanager get-secret-value --region "$REGION" --secret-id "$SECRET_ARN" --query SecretString --output text)
+                  # Una sola llamada entrega el valor y la version a la que
+                  # pertenece, para marcar la instancia con la version real.
+                  SECRETO_JSON=$(AWS_ACCESS_KEY_ID="$AK" AWS_SECRET_ACCESS_KEY="$SK" AWS_SESSION_TOKEN="$ST" aws secretsmanager get-secret-value --region "$REGION" --secret-id "$SECRET_ARN" --output json)
+                  COGNITO_CLIENT_SECRET=$(echo "$SECRETO_JSON" | jq -r '.SecretString')
+                  SECRET_VERSION=$(echo "$SECRETO_JSON" | jq -r '.VersionId')
 
                   docker run -d \
                     --name backend \
@@ -751,6 +858,17 @@ Resources:
                     -e COGNITO_CLIENT_SECRET="$COGNITO_CLIENT_SECRET" \
                     "$IMAGEN_BACKEND"
 
+                  # La rotacion retira el secreto anterior de Cognito solo cuando todas
+                  # las instancias declaran la version nueva con esta etiqueta.
+                  ETIQUETADA=0
+                  for i in $(seq 1 6); do
+                    if aws ec2 create-tags --region "$REGION" --resources "$INSTANCE_ID" --tags "Key=finlogix:secret-version,Value=$SECRET_VERSION"; then
+                      ETIQUETADA=1
+                      break
+                    fi
+                    sleep 5
+                  done
+
                   READY=0
                   for i in $(seq 1 30); do
                     if curl -fs http://127.0.0.1:8080/ >/dev/null 2>&1 && curl -fs http://127.0.0.1:8081/health >/dev/null 2>&1; then
@@ -760,7 +878,7 @@ Resources:
                     sleep 10
                   done
 
-                  if [ "$READY" -eq 1 ]; then
+                  if [ "$READY" -eq 1 ] && [ "$ETIQUETADA" -eq 1 ]; then
                     STATUS=SUCCESS
                   else
                     STATUS=FAILURE
@@ -770,6 +888,7 @@ Resources:
 
   AutoScalingGroupApp:
     Type: AWS::AutoScaling::AutoScalingGroup
+    DependsOn: RotacionProgramacion
     CreationPolicy:
       # CREATE_COMPLETE del stack sigue exigiendo que ambos nodos (uno por
       # AZ) respondan: el ASG espera las dos senales, cada una emitida por

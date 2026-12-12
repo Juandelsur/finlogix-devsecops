@@ -5,7 +5,7 @@ Proyecto académico (TI3062, Unidad 4, INACAP). Rediseño seguro de la plataform
 ## Arquitectura objetivo
 - Frontend (LogixPortal): sitio estático servido por Nginx no-root en contenedor.
 - Backend (LogixPay-API): API REST en Go, imagen final distroless nonroot. Rutas: GET /health, POST /api/v1/auth/login, GET /api/v1/liquidaciones (protegida).
-- AWS CloudFormation, en dos stacks: `finlogix-auditoria` (permanente — bucket y trail de CloudTrail, sobrevive cuando se recrea el otro stack) y `finlogix` (la aplicación — VPC 10.20.0.0/16 en us-east-1a y us-east-1b, ALB público con /→frontend y /api/*,/health→backend, 2 instancias EC2 ejecutando ambos contenedores, Security Groups encadenados, Amazon Cognito, buckets S3 de artefactos y de logs). Las credenciales de Cognito se guardan en **Secrets Manager** (CloudFormation no admite crear parámetros SSM de tipo `SecureString`, solo `String`; por eso no se usó SSM Parameter Store para esto). Las instancias no tienen acceso SSH: se operan con **SSM Run Command**.
+- AWS CloudFormation, en tres stacks: `finlogix-base` (permanente — bucket versionado y cifrado con el código de las Lambda), `finlogix-auditoria` (permanente — bucket y trail de CloudTrail, sobrevive cuando se recrea el stack de la aplicación) y `finlogix` (la aplicación — VPC 10.20.0.0/16 en us-east-1a y us-east-1b, ALB público con /→frontend y /api/*,/health→backend, 2 instancias EC2 ejecutando ambos contenedores, Security Groups encadenados, Amazon Cognito, buckets S3 de artefactos y de logs). Las credenciales de Cognito se guardan en **Secrets Manager** (CloudFormation no admite crear parámetros SSM de tipo `SecureString`, solo `String`; por eso no se usó SSM Parameter Store para esto). Las instancias no tienen acceso SSH: se operan con **SSM Run Command**.
 - GitHub Actions: Gitleaks, Checkov y Trivy (severidad CRITICAL) como gates obligatorios antes del despliegue.
 
 ## Restricciones del entorno (AWS Academy Learner Lab)
@@ -28,7 +28,7 @@ Proyecto académico (TI3062, Unidad 4, INACAP). Rediseño seguro de la plataform
 3. Pipeline con los tres security gates
 4. Plantilla CloudFormation
 5. Despliegue desde el pipeline (5a: actualización gradual del ASG sin hueco de capacidad; 5b: job `desplegar` con aprobación manual del environment `produccion`, completo)
-6. Pruebas de validación y evidencias
+6. Pruebas de validación y evidencias (incluye 6R-3: rotación automática del client secret de Cognito con Lambda propia; 3b implementación y pruebas 1 a 3, 3c pruebas 4 a 6)
 
 ## Proyecto de referencia
 Existe un proyecto previo con patrones resueltos para este mismo entorno en /Users/juanmunoz/Herd/sca-it (Terraform + GitHub Actions + ALB + LabInstanceProfile + GHCR + renovación de credenciales del Lab). Se consulta solo como referencia de patrones cuando una iteración lo requiera; aquí la infraestructura se escribe en CloudFormation y no se copia código directamente.

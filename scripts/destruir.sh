@@ -1,14 +1,15 @@
 #!/bin/bash
 # Vacia (todas las versiones y delete markers) los buckets S3 del stack
-# finlogix y elimina ese stack. Nunca toca finlogix-auditoria: ese stack ni
-# siquiera se nombra en este script.
+# finlogix y elimina ese stack. Nunca toca los stacks permanentes
+# finlogix-base (bucket de codigo) ni finlogix-auditoria: no se nombran en
+# este script.
 set -euo pipefail
 
 STACK_NAME="finlogix"
 REGION="${AWS_REGION:-us-east-1}"
 
 echo "Esto eliminara el stack '$STACK_NAME' (y vaciara sus buckets S3) en $REGION."
-echo "El stack finlogix-auditoria no se toca."
+echo "Los stacks permanentes finlogix-base y finlogix-auditoria no se tocan."
 read -r -p "Escribe 'destruir' para confirmar: " CONFIRMACION
 if [ "$CONFIRMACION" != "destruir" ]; then
   echo "Cancelado."
@@ -47,4 +48,4 @@ echo "Eliminando el stack $STACK_NAME..."
 aws cloudformation delete-stack --stack-name "$STACK_NAME" --region "$REGION"
 echo "Esperando a que termine..."
 aws cloudformation wait stack-delete-complete --stack-name "$STACK_NAME" --region "$REGION"
-echo "Stack $STACK_NAME eliminado. finlogix-auditoria sigue arriba."
+echo "Stack $STACK_NAME eliminado. finlogix-base y finlogix-auditoria siguen arriba."

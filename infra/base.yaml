@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  FinLogix Austral SpA - Stack base permanente (iteracion 6R-3b). Bucket del
+  codigo de las funciones Lambda, separado del stack de la aplicacion
+  (finlogix) y del de auditoria (finlogix-auditoria): el codigo que se
+  audita no vive junto al registro que lo audita.
+
+Resources:
+
+  BucketCodigo:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub finlogix-codigo-${AWS::AccountId}
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      # Las versiones no vigentes del paquete se conservan 90 dias para poder
+      # volver a un artefacto anterior y luego se descartan.
+      LifecycleConfiguration:
+        Rules:
+          - Id: descartar-versiones-antiguas
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 90
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+      Tags:
+        - Key: Name
+          Value: finlogix-codigo
+    Metadata:
+      checkov:
+        skip:
+          - id: "CKV_AWS_18"
+            comment: "El registro de acceso de S3 necesita un bucket destino; el unico disponible (BucketLogs) pertenece al stack finlogix, que se destruye y recrea, y este stack es permanente y no debe depender de el. El acceso al bucket queda registrado en CloudTrail (finlogix-auditoria)."
+
+  BucketCodigoPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketCodigo
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ExigirTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt BucketCodigo.Arn
+              - !Sub "${BucketCodigo.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+Outputs:
+  BucketCodigoNombre:
+    Description: Bucket con el paquete de la Lambda de rotacion del secreto de Cognito
+    Value: !Ref BucketCodigo
+    Export:
+      Name: finlogix-base-BucketCodigo

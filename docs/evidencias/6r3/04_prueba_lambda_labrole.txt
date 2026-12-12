@@ -1,0 +1,62 @@
+## 1. Recursos de prueba
+prueba-6r3/secreto
+## 2. Crear Lambda con LabRole (python3.13)
+{
+    "Fn": "prueba-6r3-lambda",
+    "Rol": "arn:aws:iam::693764518517:role/LabRole",
+    "Runtime": "python3.13",
+    "Estado": "Pending"
+}
+
+## 3. Invocacion de diagnostico
+{
+    "Estado": 200,
+    "Error": null
+}
+{
+  "boto3": "1.42.97",
+  "botocore": "1.42.97",
+  "identidad": "arn:aws:sts::693764518517:assumed-role/LabRole/prueba-6r3-lambda",
+  "cognito_tiene_add_secret": true,
+  "cognito_list": "OK: [{'ClientSecretId': '3bpn5g6eni0ml3h7at436le9fs--1797033212921', 'ClientSecretCreateDate': datetime.datetime(2026, 12, 1",
+  "cognito_add": "OK: 3bpn5g6eni0ml3h7at436le9fs--1797033222737",
+  "cognito_delete": "OK: {'ResponseMetadata': {'RequestId': '07e510aa-e67f-4325-afa0-ff5e72da668f', 'HTTPStatusCode': 200, 'HTTPHeaders': {'date'",
+  "secretsmanager_describe": "OK: prueba-6r3/secreto",
+  "secretsmanager_put": "OK: 4cb6a759-60cc-40fe-998c-e9b6ec916972",
+  "autoscaling_describe": "OK: 1",
+  "autoscaling_start_instance_refresh(grupo inexistente)": "ClientError: An error occurred (AccessDenied) when calling the StartInstanceRefresh operation: User: arn:aws:sts::693764518517:assumed-role/LabRole/prueba-6r3-lambda is not "
+}
+
+## 4. Rotacion de Secrets Manager con Lambda propia
+{"Sid":"sm","Effect":"Allow","Principal":{"Service":"secretsmanager.amazonaws.co
+{
+    "Nombre": "prueba-6r3/secreto",
+    "Version": "6687b783-98d3-4159-aa36-651646df980a"
+}
+{
+    "Rotacion": true,
+    "Lambda": "arn:aws:lambda:us-east-1:693764518517:function:prueba-6r3-lambda",
+    "Ultima": "2026-12-11T20:53:47.038000-03:00",
+    "Etapas": {
+        "4cb6a759-60cc-40fe-998c-e9b6ec916972": [
+            "AWSPREVIOUS"
+        ],
+        "6687b783-98d3-4159-aa36-651646df980a": [
+            "AWSCURRENT",
+            "AWSPENDING"
+        ]
+    }
+}
+
+## 5. Registros de la Lambda (pasos de rotacion)
+ROTACION paso=createSecret token=6687b783-98d3-4159-aa36-651646df980a
+	ROTACION paso=setSecret token=6687b783-98d3-4159-aa36-651646df980a
+	ROTACION paso=testSecret token=6687b783-98d3-4159-aa36-651646df980a
+	ROTACION paso=finishSecret token=6687b783-98d3-4159-aa36-651646df980a
+
+
+## LIMPIEZA
+}
+lambda eliminada
+prueba-6r3/secreto
+pool us-east-1_uBxUQww9X eliminado

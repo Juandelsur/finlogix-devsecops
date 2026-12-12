@@ -7,11 +7,34 @@ Rediseño seguro en AWS con Infraestructura como Código y flujo DevSecOps.
 ```
 backend/            API REST en Go (LogixPay-API)
 frontend/            Sitio estático (LogixPortal)
-infra/               Plantillas CloudFormation
+infra/               Plantillas CloudFormation (base, auditoría y aplicación) y código de la Lambda de rotación
 .github/workflows/   Pipelines de CI/CD
 scripts/             Scripts auxiliares
 docs/evidencias/     Evidencias de la entrega
 ```
+
+## Stacks de CloudFormation
+
+| Stack | Plantilla | Ciclo de vida | Contenido |
+|---|---|---|---|
+| `finlogix-base` | `infra/base.yaml` | Permanente | Bucket del código de las Lambda (`finlogix-codigo-<cuenta>`): versionado, cifrado, sin acceso público y con política que exige TLS. |
+| `finlogix-auditoria` | `infra/auditoria.yaml` | Permanente | Bucket y trail de CloudTrail. Se mantiene separado de lo que audita. |
+| `finlogix` | `infra/template.yaml` | Se destruye y recrea | La aplicación: red, ALB, WAF, instancias, Cognito, secretos, buckets de la aplicación y la Lambda de rotación. |
+
+El pipeline despliega `finlogix-base` y luego `finlogix`; `finlogix-auditoria` se despliega aparte. `finlogix` importa el nombre del bucket de código desde `finlogix-base`, por lo que ese stack no puede eliminarse mientras `finlogix` exista. `scripts/destruir.sh` elimina únicamente `finlogix`.
+
+## Rotación del client secret de Cognito
+
+El app client de Cognito admite dos secretos activos a la vez. Una Lambda (`infra/lambda/rotacion_cognito/`) rota el secreto en Secrets Manager cada 30 días, sin cortar el servicio:
+
+1. **createSecret**: genera un secreto nuevo (`AWSPENDING`). Si quedó un secreto sobrante de Cognito, no rota mientras alguna instancia use una versión distinta de la vigente.
+2. **setSecret**: agrega el secreto nuevo al app client (libera antes el cupo si ya hay dos).
+3. **testSecret**: `InitiateAuth` con un usuario inexistente. Con un `SECRET_HASH` correcto Cognito responde `Incorrect username or password`; con uno incorrecto, `Unable to verify secret hash`.
+4. **finishSecret**: promueve la versión a `AWSCURRENT` y reinvoca la función de forma asíncrona para propagar.
+
+La propagación espera a que el stack `finlogix` y el ASG estén estables (con un tiempo acotado; si no se liberan, aborta sin tocar el ASG). Luego lanza una instancia de reemplazo antes de terminar cada instancia vieja (`SetDesiredCapacity` y `TerminateInstanceInAutoScalingGroup`; `StartInstanceRefresh` está denegado por una SCP del Lab). Cada instancia se marca con la etiqueta `finlogix:secret-version`. El secreto anterior se elimina de Cognito solo si todas las instancias están marcadas con la versión nueva y el secreto nuevo vuelve a pasar la verificación; en caso contrario se conserva y queda registrado en CloudWatch Logs (`/aws/lambda/finlogix-rotacion-cognito`).
+
+El secreto de CloudFormation se crea con un valor de arranque (`GenerateSecretString`) y nunca se vuelve a escribir desde la plantilla, por lo que una actualización del stack no revierte el secreto rotado. CloudFormation no espera la primera rotación (medido en `docs/evidencias/6r3/07_cfn_espera_primera_rotacion.txt`): las instancias aguardan por sí mismas a que exista el secreto vigente antes de arrancar el backend. Evidencias en `docs/evidencias/6r3/`.
 
 ## Ejecución local
 
@@ -64,11 +87,12 @@ Un job inicial, **Detectar cambios**, compara el commit del evento contra su bas
 
 1. **Gitleaks** — secretos en todo el historial de git. Bloquea si encuentra cualquier secreto.
 2. **Checkov** — IaC (`cloudformation`, `dockerfile`, `github_actions`). Bloquea ante cualquier check fallido; las excepciones se suprimen una por una, en el archivo correspondiente, con un comentario que las justifica.
-3. **Pruebas** (tras 1 y 2) — `go vet` y `go test ./...` del backend. Bloquea si el código no compila, no pasa `vet` o falla algún test.
+3. **Pruebas** (tras 1 y 2) — `go vet` y `go test ./...` del backend, y `ruff` y las pruebas unitarias (`unittest`) de la Lambda de rotación. Bloquea si el código no compila, no pasa el linter o falla algún test.
 4. **Build & scan** (tras 3) — construye las imágenes de backend y frontend para `linux/amd64` y las escanea con Trivy (vulnerabilidades y secretos, severidad `CRITICAL`). Bloquea ante cualquier hallazgo `CRITICAL` con parche disponible; los reportes quedan como artefactos del run.
 5. **Publicar** (tras 4, solo en push a `main`) — publica en GHCR exactamente las imágenes que pasaron el escaneo de Trivy (sin reconstruirlas), etiquetadas con el SHA del commit y `latest`.
 6. **Desplegar** (tras 5, solo en push a `main`, `environment: produccion`) — requiere **aprobación manual** de `Juandelsur` antes de ejecutarse (revisión del environment en GitHub); los secretos de AWS viven únicamente en ese environment, no en el repositorio. Una vez aprobado:
-   - Ejecuta `aws cloudformation deploy` sobre el stack `finlogix`, con `ImagenBackend`/`ImagenFrontend` apuntando a las imágenes recién publicadas con la etiqueta del SHA del commit; el resto de los parámetros (por ejemplo `CertificadoArn`) conserva su valor actual en el stack.
+   - Despliega el stack permanente `finlogix-base`, empaqueta la Lambda de rotación (`rotacion.py`) y la sube a su bucket de código con el SHA del commit en la clave.
+   - Ejecuta `aws cloudformation deploy` sobre el stack `finlogix` (con `CodigoRotacionS3Key` apuntando a ese paquete), con `ImagenBackend`/`ImagenFrontend` apuntando a las imágenes recién publicadas con la etiqueta del SHA del commit; el resto de los parámetros (por ejemplo `CertificadoArn`) conserva su valor actual en el stack.
    - La actualización gradual del Auto Scaling Group nunca baja de 2 instancias en servicio (lanza la instancia de reemplazo y espera su señal antes de retirar la antigua).
    - Registra el despliegue en `s3://finlogix-artefactos-<cuenta>/deployments/<sha>/`: la plantilla desplegada, los reportes de Trivy del run y un resumen (`resumen.json`) con commit, run id/URL, actor, fecha UTC y el digest de cada imagen publicada.
    - Corre una **prueba de humo** por HTTPS contra el DNS del ALB: `/` y `/health` deben responder `200`, `/api/v1/liquidaciones` sin token debe responder `401`. El job falla si alguna no se cumple.

@@ -1,0 +1,19 @@
+## Autoinvocacion asincrona de Lambda con LabRole
+Pending
+invoke Event desde CLI: 202
+AUTOINVOCACION n=0
+	AUTOINVOCACION n=1
+	AUTOINVOCACION n=2
+	AUTOINVOCACION n=0
+	AUTOINVOCACION n=1
+	AUTOINVOCACION n=2
+
+invoke Event status=202
+	invoke Event status=202
+	invoke Event status=202
+	invoke Event status=202
+
+{
+    "StatusCode": 204
+}
+lambda eliminada

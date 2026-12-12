@@ -1,0 +1,44 @@
+## CloudFormation espera la primera rotacion? (stack de prueba, createSecret tarda 45 s)
+arn:aws:cloudformation:us-east-1:693764518517:stack/prueba-6r3-cfn/af483660-f5bf-11f1-b769-0afff3b6054f
+CREATE_COMPLETE
+-- Eventos de CloudFormation (UTC):
+2026-12-12T00:05:08.776000+00:00	Secreto	CREATE_IN_PROGRESS
+2026-12-12T00:05:08.780000+00:00	Funcion	CREATE_IN_PROGRESS
+2026-12-12T00:05:09.824000+00:00	Funcion	CREATE_IN_PROGRESS
+2026-12-12T00:05:11.776000+00:00	Secreto	CREATE_IN_PROGRESS
+2026-12-12T00:05:12.277000+00:00	Secreto	CREATE_COMPLETE
+2026-12-12T00:05:17.884000+00:00	Funcion	CREATE_COMPLETE
+2026-12-12T00:05:18.245000+00:00	Permiso	CREATE_IN_PROGRESS
+2026-12-12T00:05:19.171000+00:00	Permiso	CREATE_IN_PROGRESS
+2026-12-12T00:05:19.700000+00:00	Permiso	CREATE_COMPLETE
+2026-12-12T00:05:20.161000+00:00	Rotacion	CREATE_IN_PROGRESS
+2026-12-12T00:05:23.510000+00:00	Rotacion	CREATE_IN_PROGRESS
+2026-12-12T00:05:24.151000+00:00	Rotacion	CREATE_COMPLETE
+2026-12-12T00:05:24.499000+00:00	Dependiente	CREATE_IN_PROGRESS
+2026-12-12T00:05:25.395000+00:00	Dependiente	CREATE_IN_PROGRESS
+2026-12-12T00:05:25.987000+00:00	Dependiente	CREATE_COMPLETE
+-- Registros de la Lambda:
+ROT createSecret inicio=00:05:21
+
+{
+    "Etapas": {
+        "618c2512-ac02-e510-25da-08b08ff1345d": [
+            "AWSPENDING"
+        ],
+        "d1e75aad-029c-2eaf-c793-8f822694d0ce": [
+            "AWSCURRENT"
+        ]
+    },
+    "Ultima": null
+}
+
+-- Tras esperar el fin de la rotacion (la Lambda tarda 45 s en createSecret):
+ROT createSecret inicio=00:05:21
+	ROT setSecret inicio=00:06:07
+	ROT testSecret inicio=00:06:07
+	ROT finishSecret inicio=00:06:07
+	ROT finishSecret fin=00:06:07
+
+
+CONCLUSION: el recurso Rotacion pasa a CREATE_COMPLETE a los ~4 s de iniciada la rotacion y los recursos con DependsOn sobre ella se crean sin esperar a finishSecret. CloudFormation NO espera la primera rotacion.
+stack de prueba eliminado

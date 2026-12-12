@@ -1,0 +1,33 @@
+## A. Deriva: que hace UpdateUserPoolClient (lo que ejecuta CloudFormation) con los secretos
+Secretos tras Add:
+idfu96s031du6aqd6u7om03ur--1797033314837	idfu96s031du6aqd6u7om03ur--1797033315761
+Describe devuelve el secreto 1? 
+SI (igual al original)
+Tras eliminar el original, Describe devuelve:
+otro valor, longitud 4
+UpdateUserPoolClient (cambia AccessTokenValidity, resto igual):
+30
+idfu96s031du6aqd6u7om03ur--1797033315761
+(esperado: solo idfu96s031du6aqd6u7om03ur--1797033315761 si el update no toca los secretos)
+
+## B. Lanzar-antes-de-terminar con SetDesiredCapacity/Terminate desde Lambda (LabRole) en un ASG de prueba
+prueba-6r3-lt
+asg de prueba creado (capacidad 0)
+Pending
+{
+    "Estado": 200,
+    "Error": null
+}
+[
+  "SetDesiredCapacity=1 OK",
+  "instancias: [('i-045d14f62d7a21aa1', 'InService')]",
+  "Terminate(decrement) OK: InProgress",
+  "DescribeInstanceRefreshes: []"
+]
+
+## LIMPIEZA
+asg eliminado
+prueba-6r3-lt
+}
+lambda eliminada
+pool us-east-1_KqytqwJey eliminado
