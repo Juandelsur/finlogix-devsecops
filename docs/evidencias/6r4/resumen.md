@@ -102,3 +102,5 @@ aws ec2 describe-instances --filters Name=tag:aws:autoscaling:groupName,Values=f
 | `08_usuarios_alta.txt` | Alta de usuarios, sin contraseñas |
 | `09_e2e_salida.txt` | Salida de `e2e.sh` contra el stack recreado |
 | `10_destruir_reintento_simulado.txt` | Prueba simulada del reintento de `destruir.sh` |
+| `captura_cloudformation_eventos.png` | Consola de CloudFormation: `finlogix` en `CREATE_COMPLETE` (10:09:37 UTC-3) |
+| `captura_portal_auditor.png` | Portal en el ALB nuevo con sesión de `auditor01`: las 6 liquidaciones |
