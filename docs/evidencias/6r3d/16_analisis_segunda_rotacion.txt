@@ -1,0 +1,20 @@
+## Monitor de zonas y salud (cada 3 s): 124 muestras, 02:12:45 a 02:20:14 UTC
+Minimo de instancias sanas (InService y healthy en ambos target groups): 2
+Muestras con menos de 2 sanas: 0
+
+## Cambios de composicion (instancia:zona:estado:salud) por ronda
+02:12:45 deseada=2 sanas=2 | zonas InService: a,b | 7f49ef:a:InService:sana;39f37b:b:InService:sana
+02:13:17 deseada=3 sanas=2 | zonas InService: a,b | 7f49ef:a:InService:sana;39f37b:b:InService:sana;1c1080:a:Pending:no-sana
+02:13:25 deseada=3 sanas=2 | zonas InService: a,a,b | 7f49ef:a:InService:sana;39f37b:b:InService:sana;1c1080:a:InService:no-sana
+02:15:03 deseada=3 sanas=3 | zonas InService: a,a,b | 7f49ef:a:InService:sana;39f37b:b:InService:sana;1c1080:a:InService:sana
+02:15:25 deseada=2 sanas=2 | zonas InService: a,b | 7f49ef:a:Terminating:no-sana;39f37b:b:InService:sana;1c1080:a:InService:sana
+02:16:23 deseada=2 sanas=2 | zonas InService: a,b | 39f37b:b:InService:sana;1c1080:a:InService:sana
+02:16:34 deseada=3 sanas=2 | zonas InService: a,b | 39f37b:b:InService:sana;1c1080:a:InService:sana;d86256:b:Pending:no-sana
+02:16:41 deseada=3 sanas=2 | zonas InService: a,b,b | 39f37b:b:InService:sana;1c1080:a:InService:sana;d86256:b:InService:no-sana
+02:18:20 deseada=3 sanas=3 | zonas InService: a,b,b | 39f37b:b:InService:sana;1c1080:a:InService:sana;d86256:b:InService:sana
+02:18:42 deseada=2 sanas=2 | zonas InService: a,b | 39f37b:b:Terminating:no-sana;1c1080:a:InService:sana;d86256:b:InService:sana
+02:19:37 deseada=2 sanas=2 | zonas InService: a,b | 1c1080:a:InService:sana;d86256:b:InService:sana
+
+Muestras con 2 o mas instancias sanas todas en la misma zona (desbalance): 0
+
+## Sondeo al ALB: 645 peticiones (2026-12-12T02:12:44Z a 2026-12-12T02:20:16Z), con codigo inesperado: 0

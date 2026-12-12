@@ -1,0 +1,27 @@
+## Segunda rotacion forzada 6R-3d (codigo con comprobacion de instancias sanas) (sondeo continuo ya activo)
+version AWSCURRENT antes: 6ecd13c1
+estado inicial:
+  [02:13:04] deseada=2 instancias: i-031fc0b36667f49ef a InService;i-084fc6b865139f37b b InService;
+[02:13:06] >>> rotate-secret --rotate-immediately
+577595b3
+  [02:13:19] LAMBDA 	{"evento": "paso", "paso": "createSecret", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:13:19] LAMBDA 	{"evento": "paso", "paso": "setSecret", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:13:19] LAMBDA 	{"evento": "secreto_agregado", "id": "1fgu7q4qslnoqs44th3p8uvash--1797041590098"}
+  [02:13:19] LAMBDA 	{"evento": "paso", "paso": "testSecret", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:13:19] LAMBDA 	{"evento": "secreto_nuevo_verificado", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:13:19] LAMBDA 	{"evento": "paso", "paso": "finishSecret", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:13:19] LAMBDA 	{"evento": "rotacion_finalizada", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:13:19] LAMBDA 	{"evento": "capacidad_aumentada", "deseada": 3, "viejas": ["i-031fc0b36667f49ef", "i-084fc6b865139f37b"]}
+  [02:13:19] deseada=3 instancias: i-031fc0b36667f49ef a InService;i-084fc6b865139f37b b InService;i-08ede528e771c1080 a InService;
+  [02:15:41] LAMBDA 	{"evento": "instancia_retirada", "instancia": "i-031fc0b36667f49ef", "motivo": "secreto anterior"}
+  [02:15:42] deseada=2 instancias: i-031fc0b36667f49ef a Terminating;i-084fc6b865139f37b b InService;i-08ede528e771c1080 a InService;
+  [02:16:43] LAMBDA 	{"evento": "capacidad_aumentada", "deseada": 3, "viejas": ["i-084fc6b865139f37b"]}
+  [02:16:43] deseada=3 instancias: i-084fc6b865139f37b b InService;i-08ede528e771c1080 a InService;i-0d6dfcf5da9d86256 b InService;
+  [02:18:54] LAMBDA 	{"evento": "instancia_retirada", "instancia": "i-084fc6b865139f37b", "motivo": "secreto anterior"}
+  [02:18:54] deseada=2 instancias: i-084fc6b865139f37b b Terminating;i-08ede528e771c1080 a InService;i-0d6dfcf5da9d86256 b InService;
+  [02:19:19] LAMBDA 	{"evento": "propagacion_completo", "version": "577595b3-d210-4fa8-8b92-373a718e0df0"}
+  [02:19:19] LAMBDA 	{"evento": "secreto_anterior_eliminado", "id": "1fgu7q4qslnoqs44th3p8uvash--1797040360991"}
+  [02:19:19] deseada=2 instancias: i-084fc6b865139f37b b Terminating;i-08ede528e771c1080 a InService;i-0d6dfcf5da9d86256 b InService;
+[02:19:41] estado final:
+  [02:19:41] deseada=2 instancias: i-08ede528e771c1080 a InService;i-0d6dfcf5da9d86256 b InService;
+version AWSCURRENT despues: 577595b3
