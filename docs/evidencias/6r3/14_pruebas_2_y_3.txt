@@ -1,0 +1,20 @@
+(el secreto anterior se lee de la etapa AWSPREVIOUS, version 4fec4143, que es la vigente antes de la rotacion.
+ Nota: el sha256 registrado antes de rotar en 13_rotacion_forzada_linea_de_tiempo.txt (0039c14599ed) se calculo sobre un
+ archivo con salto de linea final; sobre el valor sin ese salto de linea, como lo calcula este guion, es 8d628680712f.
+ Se comprobo que ambos corresponden al mismo valor: sha256(valor + "\n") = 0039c14599ed. Este guion no verifica esa igualdad.)
+## Prueba 2: el secreto anterior es rechazado despues de la limpieza
+secretos registrados en Cognito: 1 ['1fgu7q4qslnoqs44th3p8uvash--1797036258666']
+secreto ANTERIOR (sha256 8d628680712f): NotAuthorizedException: Unable to verify secret hash
+
+## Prueba 3: el secreto nuevo es aceptado
+version vigente: 12ba18ca | secreto NUEVO (sha256 91078139348e): NotAuthorizedException: Incorrect username or password.
+anterior != nuevo: True
+ASG: deseada=2 min=2 max=3
+i-022f4c31006353a83 us-east-1b etiqueta version=12ba18ca | sha256 del secreto en el contenedor backend=91078139348e | coincide con el vigente: True | coincide con el anterior: False
+i-0edda996c59bc76dd us-east-1a etiqueta version=12ba18ca | sha256 del secreto en el contenedor backend=91078139348e | coincide con el vigente: True | coincide con el anterior: False
+
+ALB tras la rotacion:
+  GET / -> 200
+  GET /health -> 200
+  GET /api/v1/liquidaciones -> 401
+  POST /api/v1/auth/login (usuario inexistente, via ALB+backend) -> 401

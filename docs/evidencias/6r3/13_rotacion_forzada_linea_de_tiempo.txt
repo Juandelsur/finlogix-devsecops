@@ -1,0 +1,55 @@
+## Prueba 1: rotacion forzada con sondeo continuo al ALB (finlogix-alb-1876451750.us-east-1.elb.amazonaws.com)
+version vigente antes de rotar: 4fec4143 (sha256 del valor: 0039c14599ed)
+estado inicial:
+  [00:43:39] ASG deseada=2 | secretos Cognito=1
+      i-0939cbdf4a8d3e317 InService version=4fec4143
+      i-0e8b79dad1a6fef04 InService version=4fec4143
+[00:43:46] sondeo iniciado (pid 16963); 30 s de linea base
+[00:44:16] >>> aws secretsmanager rotate-secret --rotate-immediately
+12ba18ca-9b94-4d2c-8fb8-2cd756306fd1
+  [00:44:35] LAMBDA 	{"evento": "paso", "paso": "createSecret", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:44:35] LAMBDA 	{"evento": "paso", "paso": "setSecret", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:44:35] LAMBDA 	{"evento": "secreto_agregado", "id": "1fgu7q4qslnoqs44th3p8uvash--1797036258666"}
+  [00:44:35] LAMBDA 	{"evento": "paso", "paso": "testSecret", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:44:35] LAMBDA {"evento": "secreto_nuevo_verificado", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:44:35] LAMBDA 	{"evento": "paso", "paso": "finishSecret", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:44:35] LAMBDA 	{"evento": "rotacion_finalizada", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:44:35] LAMBDA 	{"evento": "capacidad_aumentada", "deseada": 3, "viejas": ["i-0939cbdf4a8d3e317", "i-0e8b79dad1a6fef04"]}
+  [00:44:51] LAMBDA 	{"evento": "secreto_nuevo_verificado", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:45:25] ASG deseada=3 | secretos Cognito=2
+      i-022f4c31006353a83 InService version=None
+      i-0939cbdf4a8d3e317 InService version=4fec4143
+      i-0e8b79dad1a6fef04 InService version=4fec4143
+  [00:46:41] LAMBDA 	{"evento": "instancia_retirada", "instancia": "i-0e8b79dad1a6fef04", "motivo": "secreto anterior"}
+  [00:46:41] ASG deseada=2 | secretos Cognito=2
+      i-022f4c31006353a83 InService version=12ba18ca
+      i-0939cbdf4a8d3e317 InService version=4fec4143
+      i-0e8b79dad1a6fef04 Terminating version=4fec4143
+  [00:47:58] LAMBDA 	{"evento": "capacidad_aumentada", "deseada": 3, "viejas": ["i-0939cbdf4a8d3e317"]}
+  [00:47:58] ASG deseada=3 | secretos Cognito=2
+      i-022f4c31006353a83 InService version=12ba18ca
+      i-0939cbdf4a8d3e317 InService version=4fec4143
+      i-0edda996c59bc76dd InService version=None
+  [00:48:24] LAMBDA {"evento": "capacidad_aumentada", "deseada": 3, "viejas": ["i-0939cbdf4a8d3e317"]}
+  [00:48:41] LAMBDA 	{"evento": "capacidad_aumentada", "deseada": 3, "viejas": ["i-0939cbdf4a8d3e317"]}
+  [00:49:14] ASG deseada=3 | secretos Cognito=2
+      i-022f4c31006353a83 InService version=12ba18ca
+      i-0939cbdf4a8d3e317 InService version=4fec4143
+      i-0edda996c59bc76dd InService version=12ba18ca
+  [00:49:40] LAMBDA 	{"evento": "instancia_retirada", "instancia": "i-0939cbdf4a8d3e317", "motivo": "secreto anterior"}
+  [00:49:56] LAMBDA 	{"evento": "propagacion_completo", "version": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"}
+  [00:49:56] LAMBDA 	{"evento": "secreto_anterior_eliminado", "id": "1fgu7q4qslnoqs44th3p8uvash--1797035859809"}
+[00:49:56] fin de la propagacion=1
+  [00:49:56] ASG deseada=2 | secretos Cognito=1
+      i-022f4c31006353a83 InService version=12ba18ca
+      i-0939cbdf4a8d3e317 Terminating version=4fec4143
+      i-0edda996c59bc76dd InService version=12ba18ca
+[00:50:36] sondeo detenido
+
+## Resultado del sondeo
+peticiones: 582 | inicio: 2026-12-12T00:43:47Z | fin: 2026-12-12T00:50:35Z
+  / n=194 esperado 200 max=0.906s media=0.510s
+  /health n=194 esperado 200 max=0.582s media=0.513s
+  /api/v1/liquidaciones n=194 esperado 401 max=0.590s media=0.512s
+codigos observados: {('/', '200'): 194, ('/health', '200'): 194, ('/api/v1/liquidaciones', '401'): 194}
+PETICIONES CON CODIGO INESPERADO: 0

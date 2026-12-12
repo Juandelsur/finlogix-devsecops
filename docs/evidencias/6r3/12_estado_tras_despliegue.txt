@@ -1,0 +1,45 @@
+## Estado tras el despliegue exitoso (run 48906573028)
+-- instancias del ASG y su etiqueta finlogix:secret-version
+i-0939cbdf4a8d3e317 us-east-1a	2026-12-12T00:39:46+00:00	4fec4143-f482-d704-8ff1-adec80b7c16f
+i-0e8b79dad1a6fef04 us-east-1b	2026-12-12T00:37:57+00:00	4fec4143-f482-d704-8ff1-adec80b7c16f
+-- secreto
+{
+    "Rotacion": true,
+    "Dias": 30,
+    "Etapas": {
+        "113482eb-5d44-ba17-1a80-25f5e07bfc29": [
+            "AWSPREVIOUS"
+        ],
+        "4fec4143-f482-d704-8ff1-adec80b7c16f": [
+            "AWSCURRENT",
+            "AWSPENDING"
+        ]
+    },
+    "Etiquetas": [
+        {
+            "Key": "finlogix:cognito-secret-id-actual",
+            "Value": "1fgu7q4qslnoqs44th3p8uvash--1797035859809"
+        }
+    ]
+}
+-- secretos en Cognito
+1fgu7q4qslnoqs44th3p8uvash--1797035859809	2026-12-11T21:37:39.809000-03:00
+-- ALB
+/ 200
+/health 200
+/api/v1/liquidaciones 401
+-- pipeline
+completed success
+  Set up job | success
+  Checkout | success
+  Configurar credenciales AWS | success
+  Verificar vigencia de credenciales | skipped
+  Desplegar stack base (bucket de codigo) | success
+  Empaquetar y subir la Lambda de rotacion | success
+  Desplegar stack finlogix | success
+  Descargar reportes de Trivy de este run | success
+  Registrar el despliegue en S3 | success
+  Prueba de humo | success
+  Post Configurar credenciales AWS | success
+  Post Checkout | success
+  Complete job | success
