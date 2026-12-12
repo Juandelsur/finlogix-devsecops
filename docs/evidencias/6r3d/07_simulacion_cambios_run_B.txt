@@ -1,0 +1,13 @@
+## Run B (48914451788, commit b752438): solo toca README.md y docs/; el commit previo (A, run 48914042800) cambio infra/ y no se desplego (cancelado)
+Ultimo despliegue exitoso: 80229948b85c883e3577d9cb99c6077c9e730fd9
+.github/workflows/devsecops.yml
+README.md
+docs/evidencias/6r3d/01_s3_linea_base.txt
+infra/auditoria.yaml
+infra/base.yaml
+infra/lambda/rotacion_cognito/rotacion.py
+infra/lambda/rotacion_cognito/test_rotacion.py
+infra/template.yaml
+  Build y escaneo de imagenes (Trivy): completed
+  Desplegar en produccion: waiting
+RESULTADO: el commit B (solo documentacion) solicita despliegue, porque desde el ultimo despliegue exitoso (8022994) hubo cambios en infra/ y en el workflow.

@@ -368,7 +368,9 @@ class Propagacion(Base):
             "i-3": descripcion_ec2(V_NUEVA, hace_s=60, az="us-east-1b"),
         })
         self.elb.describe_target_health.return_value = {
-            "TargetHealthDescriptions": [{"Target": {"Id": "i-3"}, "TargetHealth": {"State": "healthy"}}]
+            "TargetHealthDescriptions": [
+                {"Target": {"Id": i}, "TargetHealth": {"State": "healthy"}} for i in ("i-1", "i-2", "i-3")
+            ]
         }
         self.contexto.get_remaining_time_in_millis.return_value = 1000
         self.propagar(cambiando=True)
@@ -385,7 +387,7 @@ class Propagacion(Base):
         })
         self.elb.describe_target_health.return_value = {
             "TargetHealthDescriptions": [
-                {"Target": {"Id": i}, "TargetHealth": {"State": "healthy"}} for i in ("i-1", "i-3")
+                {"Target": {"Id": i}, "TargetHealth": {"State": "healthy"}} for i in ("i-1", "i-2", "i-3")
             ]
         }
         self.contexto.get_remaining_time_in_millis.return_value = 1000
@@ -405,6 +407,27 @@ class Propagacion(Base):
         terminar = self.asg.terminate_instance_in_auto_scaling_group
         llamadas = [c.kwargs["InstanceId"] for c in terminar.call_args_list]
         self.assertNotIn("i-2", llamadas)
+
+    def test_no_retira_si_quedarian_menos_instancias_sanas_que_la_capacidad_base(self):
+        # Ronda 2: el reemplazo de la ronda anterior (i-1) esta sano, pero el
+        # de la ronda en curso (i-3) aun no lo esta; retirar i-2 dejaria una
+        # sola instancia sana.
+        self.asg_con([instancia("i-1"), instancia("i-2"), instancia("i-3")], deseada=3)
+        self.ec2_con({
+            "i-1": descripcion_ec2(V_NUEVA, hace_s=300, az="us-east-1a"),
+            "i-2": descripcion_ec2("vieja", az="us-east-1b"),
+            "i-3": descripcion_ec2(V_NUEVA, hace_s=60, az="us-east-1a"),
+        })
+        self.elb.describe_target_health.return_value = {
+            "TargetHealthDescriptions": [
+                {"Target": {"Id": "i-1"}, "TargetHealth": {"State": "healthy"}},
+                {"Target": {"Id": "i-2"}, "TargetHealth": {"State": "healthy"}},
+                {"Target": {"Id": "i-3"}, "TargetHealth": {"State": "initial"}},
+            ]
+        }
+        self.contexto.get_remaining_time_in_millis.return_value = 1000
+        self.propagar(cambiando=True)
+        self.asg.terminate_instance_in_auto_scaling_group.assert_not_called()
 
     def test_no_retira_si_el_reemplazo_aun_no_esta_saludable(self):
         self.asg_con([instancia("i-1"), instancia("i-2"), instancia("i-3")])

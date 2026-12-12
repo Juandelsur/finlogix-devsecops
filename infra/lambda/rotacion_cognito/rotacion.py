@@ -517,6 +517,13 @@ def avanzar(evento, version):
     candidatas = [i for i in viejas if i["LifecycleState"] == "InService"]
     if not candidatas:
         return "esperar:sin instancia vieja en servicio"
+    # Retirar una vieja solo si despues quedan al menos `base` instancias sanas;
+    # un reemplazo de una ronda anterior no sustituye al de la ronda en curso.
+    sanas = [
+        i for i in vivas if i["LifecycleState"] == "InService" and saludable(i["InstanceId"], grupo)
+    ]
+    if len(sanas) <= base:
+        return "esperar:reemplazo aun no esta saludable"
     # Retiramos la vieja de la misma AZ que el reemplazo mas reciente para no
     # desbalancear el grupo.
     listas.sort(key=lambda i: datos[i["InstanceId"]]["lanzada"])

@@ -1,0 +1,12 @@
+## Actividades del ASG durante la rotacion forzada
+01:53:01 us-east-1a LANZA: i-02d21fa48303dba35 | At 2026-12-12T01:52:44Z a user request explicitly set group desired capacity changing the desired capacity from 2 to 3.  At 2026-12-12T01:53:00Z an in
+01:54:53 us-east-1a TERMINA: i-0b452fe190380904d | At 2026-12-12T01:54:53Z instance i-0b452fe190380904d was taken out of service in response to a user request, shrinking the capacity from 3 to 2.
+01:56:06 us-east-1a LANZA: i-0892e56d1f40b71a3 | At 2026-12-12T01:55:58Z a user request explicitly set group desired capacity changing the desired capacity from 2 to 3.  At 2026-12-12T01:56:04Z an in
+01:57:44 us-east-1b TERMINA: i-0e5433e0cb3437fcd | At 2026-12-12T01:57:44Z instance i-0e5433e0cb3437fcd was taken out of service in response to a user request, shrinking the capacity from 3 to 2.
+01:57:56 us-east-1b LANZA: i-015f4bf6e65457313 | At 2026-12-12T01:57:54Z availability zones  us-east-1a us-east-1b had  2 0 instances respectively. An instance was launched to aid in balancing the gr
+01:58:06 us-east-1a TERMINA: i-02d21fa48303dba35 | At 2026-12-12T01:57:54Z instances were launched to balance instances in zones  us-east-1a us-east-1b with other zones resulting in more than desired n
+
+## Eventos de la Lambda con instancia_retirada / desbalance
+{"evento": "instancia_retirada", "instancia": "i-0b452fe190380904d", "motivo": "secreto anterior"}
+	{"evento": "instancia_retirada", "instancia": "i-0e5433e0cb3437fcd", "motivo": "secreto anterior"}
+

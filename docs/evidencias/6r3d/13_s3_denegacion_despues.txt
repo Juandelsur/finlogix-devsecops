@@ -1,0 +1,24 @@
+## DESPUES de aplicar las politicas (iteracion 6R-3d). SSM CommandId 4ffb7045-8236-43f8-a1e2-0d826435e0bf, 02:01:54Z
+Success	instancia=i-015f4bf6e65457313 identidad=i-015f4bf6e65457313  (credenciales del instance profile)
+--- finlogix-artefactos-693764518517
+DENEGADO   s3:DeleteBucket
+DENEGADO   s3:DeleteObjectVersion (clave inexistente)
+DENEGADO   s3:PutBucketPolicy (documento invalido)
+--- finlogix-logs-693764518517
+DENEGADO   s3:DeleteBucket
+DENEGADO   s3:DeleteObjectVersion (clave inexistente)
+DENEGADO   s3:PutBucketPolicy (documento invalido)
+--- aws-waf-logs-finlogix-693764518517
+DENEGADO   s3:DeleteBucket
+DENEGADO   s3:DeleteObjectVersion (clave inexistente)
+DENEGADO   s3:PutBucketPolicy (documento invalido)
+--- finlogix-codigo-693764518517
+DENEGADO   s3:DeleteBucket
+DENEGADO   s3:DeleteObjectVersion (clave inexistente)
+DENEGADO   s3:PutBucketPolicy (documento invalido)
+--- finlogix-auditoria-693764518517
+DENEGADO   s3:DeleteBucket
+DENEGADO   s3:DeleteObjectVersion (clave inexistente)
+DENEGADO   s3:PutBucketPolicy (documento invalido)
+
+Resumen: 15 denegadas de 15 (5 buckets x 3 acciones); autorizadas: 0

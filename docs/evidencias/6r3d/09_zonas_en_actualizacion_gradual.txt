@@ -1,0 +1,5 @@
+## Actualizacion gradual de CloudFormation (despliegue del run 48914451788): actividades del ASG
+01:47:46 -> 01:47:52 us-east-1a LANZA: i-0b452fe190380904d
+01:49:34 -> 01:50:32 us-east-1a TERMINA: i-03420a566daa1db75
+01:49:45 -> 01:49:51 us-east-1b LANZA: i-0e5433e0cb3437fcd
+01:51:29 -> 01:52:06 us-east-1b TERMINA: i-0f4e78473054d710f
