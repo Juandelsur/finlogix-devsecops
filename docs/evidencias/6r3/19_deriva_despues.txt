@@ -1,0 +1,10 @@
+## Foto DESPUES (2026-12-12T01:21:24Z UTC)
+VersionId de AWSCURRENT      : 12ba18ca-9b94-4d2c-8fb8-2cd756306fd1
+Etapas del secreto           : {'12ba18ca-9b94-4d2c-8fb8-2cd756306fd1': ['AWSCURRENT'], '4fec4143-f482-d704-8ff1-adec80b7c16f': ['AWSPREVIOUS']}
+LastChangedDate del secreto  : 2026-12-12T01:01:24Z
+sha256 del valor vigente     : 91078139348e48c4 (sin el valor)
+Secretos del app client      : 1 ['1fgu7q4qslnoqs44th3p8uvash--1797036258666']
+Etiqueta secreto-id-actual   : 1fgu7q4qslnoqs44th3p8uvash--1797036258666
+Instancias del ASG           : ['i-022f4c31006353a83', 'i-029abcf4fe6740ccf', 'i-03420a566daa1db75', 'i-0f4e78473054d710f']
+Login de prueba (usuario inexistente): Incorrect username or password.
+Estado del stack             : UPDATE_COMPLETE

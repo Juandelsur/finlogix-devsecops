@@ -1,0 +1,20 @@
+## Prueba 6 (6b): falla simulada de testSecret
+  [01:23:45] ANTES: AWSCURRENT=12ba18ca secretos_Cognito=1 instancias=['a1db75', '4d710f'] deseada=2 AWSPENDING_colgando=[] etiqueta_pendiente=None
+  [01:23:45] preparada version AWSPENDING c45c299a con un valor V' (no se registra)
+  [01:23:45] agregado a Cognito un secreto W distinto de V' (id ...1797038625474) y fijada la etiqueta pendiente, como si setSecret hubiera dejado un estado inconsistente
+  [01:23:46] PREPARADO: AWSCURRENT=12ba18ca secretos_Cognito=2 instancias=['a1db75', '4d710f'] deseada=2 AWSPENDING_colgando=['c45c299a'] etiqueta_pendiente=c45c299a-5605-46c7-9b22-094fd0fe6c42:1fgu7q4qslnoqs44th3p8uvash--1797038625474
+  [01:24:04] invocacion de testSecret -> FunctionError=Unhandled | Cognito rechaza el secreto nuevo (version c45c299a-5605-46c7-9b22-094fd0fe6c42)
+  [01:24:08] DESPUES: AWSCURRENT=12ba18ca secretos_Cognito=1 instancias=['a1db75', '4d710f'] deseada=2 AWSPENDING_colgando=[] etiqueta_pendiente=None
+   OK    testSecret fallo
+   OK    AWSCURRENT no cambio
+   OK    las instancias y la capacidad del ASG no se tocaron
+   OK    no quedan secretos huerfanos en Cognito (1 antes, 1 despues)
+   OK    no hay versiones AWSPENDING colgando
+   OK    la etiqueta pendiente fue retirada
+RESULTADO: TODO OK
+SONDEO DURANTE LA PRUEBA: 96 peticiones (2026-12-12T01:23:22Z a 2026-12-12T01:24:30Z), con codigo inesperado: 0
+	{"evento": "paso", "paso": "testSecret", "version": "c45c299a-5605-46c7-9b22-094fd0fe6c42"}
+	{"evento": "secreto_pendiente_eliminado", "id": "1fgu7q4qslnoqs44th3p8uvash--1797038625474"}
+	{"evento": "rotacion_revertida", "version": "c45c299a-5605-46c7-9b22-094fd0fe6c42"}
+	[ERROR] ValueError: Cognito rechaza el secreto nuevo (version c45c299a-5605-46c7-9b22-094fd0fe6c42)
+    raise ValueError(f"Cognito rechaza el secreto nuevo (version {token})")	END RequestId: 8498d303-8196-4078-9903-ccbf1f15b30f

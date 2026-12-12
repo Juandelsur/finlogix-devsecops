@@ -1,0 +1,30 @@
+## Comparacion antes/despues (campos que no deben cambiar)
+IGUAL      VersionId de AWSCURRENT
+IGUAL      Etapas del secreto
+IGUAL      LastChangedDate del secreto
+IGUAL      sha256 del valor vigente
+IGUAL      Secretos del app client
+IGUAL      Etiqueta secreto-id-actual
+DIFERENTE  Instancias del ASG | antes: ['i-022f4c31006353a83', 'i-0edda996c59bc76dd'] | despues: ['i-022f4c31006353a83', 'i-029abcf4fe6740ccf', 'i-03420a566daa1db75', 'i-0f4e78473054d710f']
+IGUAL      Login de prueba
+
+## Lo que SI cambio en el stack (CloudFormation):
+2026-12-12T01:16:35.025000+00:00	RotacionLogGroup	UPDATE_COMPLETE
+2026-12-12T01:16:36.478000+00:00	AppLaunchTemplate	UPDATE_COMPLETE
+2026-12-12T01:16:44.677000+00:00	RotacionFuncion	UPDATE_COMPLETE
+2026-12-12T01:20:50.953000+00:00	AutoScalingGroupApp	UPDATE_COMPLETE
+2026-12-12T01:20:52.899000+00:00	finlogix	UPDATE_COMPLETE_CLEANUP_IN_PROGRESS
+2026-12-12T01:20:53.812000+00:00	finlogix	UPDATE_COMPLETE
+
+Codigo de la Lambda desplegado:
+{
+    "Clave": "sWK9QUCFYGX/XF3K8/sBypO77nVc2mzOejWSJ6NTmvk=",
+    "Modificada": "2026-12-12T01:16:43.768+0000",
+    "Etiquetas": {
+        "aws:cloudformation:stack-name": "finlogix",
+        "Proyecto": "FinLogix",
+        "aws:cloudformation:stack-id": "arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/de6a21e0-f193-11f1-b576-0affca6c2909",
+        "aws:cloudformation:logical-id": "RotacionFuncion"
+    }
+}
+lambda/rotacion-cognito/80229948b85c883e3577d9cb99c6077c9e730fd9.zip

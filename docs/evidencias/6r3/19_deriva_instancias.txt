@@ -1,0 +1,16 @@
+## Instancias tras el despliegue de la prueba 5 (el despliegue cambio la imagen al SHA del commit, lo que reemplaza instancias; el rebalanceo de zonas del ASG lanzo i-0f4e... en us-east-1b y termino i-029a... en us-east-1a)
+version vigente 12ba18ca, sha256 91078139348e
+ASG: deseada=2 min=2 max=3
+  i-03420a566daa1db75 us-east-1a InService lanzada=01:18:59Z etiqueta_version=12ba18ca | secreto del contenedor backend coincide con el vigente: True | imagen=80229948
+  i-0f4e78473054d710f us-east-1b InService lanzada=01:20:59Z etiqueta_version=12ba18ca | secreto del contenedor backend coincide con el vigente: True | imagen=80229948
+  GET / -> 200
+  GET /health -> 200
+  GET /api/v1/liquidaciones -> 401
+  POST /api/v1/auth/login (usuario inexistente) -> 401
+
+VersionId de AWSCURRENT      : 12ba18ca-9b94-4d2c-8fb8-2cd756306fd1
+Etapas del secreto           : {'12ba18ca-9b94-4d2c-8fb8-2cd756306fd1': ['AWSCURRENT'], '4fec4143-f482-d704-8ff1-adec80b7c16f': ['AWSPREVIOUS']}
+sha256 del valor vigente     : 91078139348e48c4 (sin el valor)
+Secretos del app client      : 1 ['1fgu7q4qslnoqs44th3p8uvash--1797036258666']
+Login de prueba (usuario inexistente): Incorrect username or password.
+Eventos de la Lambda de rotacion desde el despliegue: 0 (ninguna rotacion)
