@@ -1,0 +1,27 @@
+## Run A (48914042800, commit 7ed14c1): cambia infra/ y el workflow; el job cambios usa el ultimo despliegue exitoso
+✓ Request to cancel workflow 48914042800 submitted.
+run A: completed / cancelled (cancelado en espera de aprobacion; la infraestructura de A NO se desplego)
+# Sin despliegue previo, sin acceso al historial de deployments o con
+  echo "Sin despliegue exitoso utilizable: se ejecuta el flujo completo."
+echo "Ultimo despliegue exitoso: ${BASE}"
+Ultimo despliegue exitoso: 80229948b85c883e3577d9cb99c6077c9e730fd9
+.github/workflows/devsecops.yml
+docs/evidencias/6r3/15_e2e_post_rotacion.txt
+docs/evidencias/6r3/15_login_real_e2e.txt
+docs/evidencias/6r3/18_cloudtrail_validacion_integridad.txt
+docs/evidencias/6r3/19_deriva_comparacion.txt
+docs/evidencias/6r3/19_deriva_despues.txt
+docs/evidencias/6r3/19_deriva_instancias.txt
+docs/evidencias/6r3/22_prueba6b_falla_con_codigo_corregido.txt
+docs/evidencias/6r3/22_sondeo_prueba6b.csv
+docs/evidencias/6r3/resumen.md
+docs/evidencias/6r3d/01_s3_linea_base.txt
+docs/evidencias/6r3d/02_changesets_stacks_permanentes.txt
+docs/evidencias/6r3d/03_aplicacion_stacks_permanentes.txt
+docs/evidencias/6r3d/04_diagnostico_zonas.txt
+docs/evidencias/6r3d/05_prueba_unitaria_zonas_codigo_anterior.txt
+infra/auditoria.yaml
+infra/base.yaml
+infra/lambda/rotacion_cognito/rotacion.py
+infra/lambda/rotacion_cognito/test_rotacion.py
+infra/template.yaml

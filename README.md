@@ -83,7 +83,7 @@ La regla de frecuencia complementa, no sustituye, la protección de Cognito cont
 
 En `.github/workflows/devsecops.yml`, cada gate bloquea al siguiente (push a `main`, pull request hacia `main` o manual).
 
-Un job inicial, **Detectar cambios**, compara el commit del evento contra su base (`git diff` contra el commit previo del push o la base del PR) y determina si se modificó `backend/`, `frontend/`, `infra/` o `.github/workflows/`. **Gitleaks** y **Checkov** se ejecutan siempre. Los pasos 3 a 6 (pruebas, build & scan, publicar y desplegar) se ejecutan solo si hubo cambios en esas rutas; de lo contrario quedan como omitidos (*skipped*), el run termina en verde y no se solicita aprobación. En ejecuciones manuales, o si no hay un commit base utilizable, se ejecuta el flujo completo.
+Un job inicial, **Detectar cambios**, compara el commit del evento contra el commit del **último despliegue exitoso** en el environment `produccion` (historial de deployments de GitHub; si no hay ninguno o no se puede consultar, se ejecuta el flujo completo) y determina si se modificó `backend/`, `frontend/`, `infra/` o `.github/workflows/`. **Gitleaks** y **Checkov** se ejecutan siempre. Los pasos 3 a 6 (pruebas, build & scan, publicar y desplegar) se ejecutan solo si hubo cambios en esas rutas; de lo contrario quedan como omitidos (*skipped*), el run termina en verde y no se solicita aprobación. En ejecuciones manuales, o si no hay un commit base utilizable, se ejecuta el flujo completo.
 
 1. **Gitleaks** — secretos en todo el historial de git. Bloquea si encuentra cualquier secreto.
 2. **Checkov** — IaC (`cloudformation`, `dockerfile`, `github_actions`). Bloquea ante cualquier check fallido; las excepciones se suprimen una por una, en el archivo correspondiente, con un comentario que las justifica.
@@ -97,3 +97,11 @@ Un job inicial, **Detectar cambios**, compara el commit del evento contra su bas
    - Registra el despliegue en `s3://finlogix-artefactos-<cuenta>/deployments/<sha>/`: la plantilla desplegada, los reportes de Trivy del run y un resumen (`resumen.json`) con commit, run id/URL, actor, fecha UTC y el digest de cada imagen publicada.
    - Corre una **prueba de humo** por HTTPS contra el DNS del ALB: `/` y `/health` deben responder `200`, `/api/v1/liquidaciones` sin token debe responder `401`. El job falla si alguna no se cumple.
    - Un solo despliegue a la vez: si llega un push nuevo mientras uno está en curso, el siguiente espera en cola (no se cancela el que está corriendo).
+
+## Protección de los buckets frente a las instancias
+
+Las políticas de los cinco buckets (artefactos, logs de la aplicación, logs de WAF, código en `finlogix-base` y auditoría en `finlogix-auditoria`) niegan `s3:DeleteBucket`, `s3:DeleteObjectVersion` y `s3:PutBucketPolicy` a las sesiones originadas en las instancias (`aws:userid` = `<RoleId de LabRole>:i-*` y `:finlogix-carga-*`). Los servicios (ELB, WAF, CloudTrail, S3 server access logs) y el pipeline no se ven afectados. Los stacks permanentes se actualizan por CLI; el de auditoría debe desplegarse con `--tags Proyecto=FinLogix` para conservar su etiqueta.
+
+## Zonas de disponibilidad durante los reemplazos
+
+La Lambda de rotación retira la instancia antigua de la misma zona que el reemplazo más reciente; si no existe y retirarla dejaría dos instancias nuevas en una zona, retira la nueva redundante sin reducir la capacidad para que el ASG relance en la otra zona. En la actualización gradual de CloudFormation no existe un ajuste que fije la zona del reemplazo; ver `docs/evidencias/6r3d/resumen.md`.
