@@ -1,0 +1,61 @@
+## Pruebas de extremo a extremo (scripts/e2e.sh) ejecutadas despues de la rotacion forzada
+## Ejecutadas por la persona usuaria el 2026-12-12 alrededor de las 00:55 UTC (hora indicada por ella; la rotacion forzada termino a las 00:50 UTC).
+## Salida literal tal como se entrego. Unica edicion: los tres codigos MFA (TOTP de un solo uso) se reemplazaron por <omitido>.
+## Las contrasenas no aparecen: el script las lee sin eco.
+
+cd /Users/juanmunoz/Documents/Proyectos/finlogix-devsecops/scripts
+/opt/homebrew/bin/bash e2e.sh
+DNS del ALB: finlogix-alb-1876451750.us-east-1.elb.amazonaws.com
+ADVERTENCIA: cada codigo TOTP sirve una sola vez. Cuando se pida un
+codigo nuevo, espera a que el autenticador muestre uno distinto del
+ya usado (ventanas de 30s).
+
+--- transportista01: login ---
+Contraseña de transportista01:
+Código MFA de transportista01 (recien generado): <omitido>
+OK    login correcto de transportista01 (esperado=200 obtenido=200)
+--- cliente01: login ---
+Contraseña de cliente01:
+Código MFA de cliente01 (recien generado): <omitido>
+OK    login correcto de cliente01 (esperado=200 obtenido=200)
+--- auditor01: login ---
+Contraseña de auditor01:
+Código MFA de auditor01 (recien generado): <omitido>
+OK    login correcto de auditor01 (esperado=200 obtenido=200)
+
+--- Filtrado de liquidaciones por titular ---
+OK    GET liquidaciones de transportista01 -> 200 (esperado=200 obtenido=200)
+      transportista01 ve 3 liquidaciones propias
+OK    transportista01 ve al menos una liquidacion propia (esperado=true obtenido=true)
+OK    transportista01 solo ve sus propias liquidaciones (ajenas) (esperado=0 obtenido=0)
+OK    GET liquidaciones de cliente01 -> 200 (esperado=200 obtenido=200)
+      cliente01 ve 3 liquidaciones propias
+OK    cliente01 ve al menos una liquidacion propia (esperado=true obtenido=true)
+OK    cliente01 solo ve sus propias liquidaciones (ajenas) (esperado=0 obtenido=0)
+OK    GET liquidaciones de auditor01 -> 200 (esperado=200 obtenido=200)
+      auditor01 ve liquidaciones de 2 titulares
+OK    auditor01 ve liquidaciones de mas de un titular (esperado=true obtenido=true)
+
+--- Rechazo explicito por grupo (parametro titular) ---
+OK    transportista01 pide titular=cliente01 -> 403 (esperado=403 obtenido=403)
+OK    cuerpo del 403 (transportista01) (esperado=acceso_denegado obtenido=acceso_denegado)
+OK    cliente01 pide titular=transportista01 -> 403 (esperado=403 obtenido=403)
+OK    cuerpo del 403 (cliente01) (esperado=acceso_denegado obtenido=acceso_denegado)
+OK    auditor01 pide titular=cliente01 -> 200 (esperado=200 obtenido=200)
+      auditor01 recibe 3 liquidaciones de cliente01
+OK    auditor01 recibe al menos una liquidacion (esperado=true obtenido=true)
+OK    todas las liquidaciones recibidas son de cliente01 (esperado=0 obtenido=0)
+
+--- Casos negativos de login (mismo mensaje de error) ---
+OK    contraseña incorrecta -> 401 (esperado=401 obtenido=401)
+OK    codigo MFA incorrecto -> 401 (esperado=401 obtenido=401)
+OK    usuario inexistente -> 401 (esperado=401 obtenido=401)
+OK    mensaje de error identico (password incorrecta vs mfa incorrecto) (esperado=usuario, contraseña o código de verificación incorrectos obtenido=usuario, contraseña o código de verificación incorrectos)
+OK    mensaje de error identico (password incorrecta vs usuario inexistente) (esperado=usuario, contraseña o código de verificación incorrectos obtenido=usuario, contraseña o código de verificación incorrectos)
+
+--- Revocacion de token (GlobalSignOut) ---
+OK    liquidaciones con token vigente -> 200 (esperado=200 obtenido=200)
+GlobalSignOut ejecutado para transportista01.
+OK    liquidaciones con token revocado -> 401 (esperado=401 obtenido=401)
+
+=== Resumen: 25/25 casos OK ===
