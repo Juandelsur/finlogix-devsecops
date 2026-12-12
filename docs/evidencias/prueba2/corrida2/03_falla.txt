@@ -1,0 +1,18 @@
+T0=2026-12-12T16:55:36.006Z
+$ aws ec2 stop-instances --instance-ids i-0ef9974aa26587fe9 --force
+{
+    "StoppingInstances": [
+        {
+            "InstanceId": "i-0ef9974aa26587fe9",
+            "CurrentState": {
+                "Code": 64,
+                "Name": "stopping"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}
+codigo_salida=0

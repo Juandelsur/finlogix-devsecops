@@ -95,7 +95,7 @@ Los access logs del ALB contienen 1067 de las 1068 solicitudes (falta la del err
 
 Las 50 respuestas fallidas tenían como destino el nodo detenido (`10.20.10.10`, puertos 8080 y 8081). En todas, los tres tiempos del ALB son `-1` y no hay código de destino: la solicitud no llegó a la aplicación.
 
-**Fase 1: 14 respuestas 502, de 16:21:01.235 a 16:21:07.747.** El ALB respondió en 2 a 15 ms: el nodo rechazaba la conexión de inmediato. La causa es que `--force` no cortó la instancia de golpe. La consola (`04_consola_instancia.txt`) muestra que las interfaces de Docker se desactivan cerca del segundo 324 desde el arranque y que la máquina se apaga en el 331. Hubo así unos 7 s con el sistema operativo encendido y los contenedores ya detenidos, lo que coincide con los 6,5 s de 502. La correspondencia se basa en duraciones, porque la consola no registra la hora UTC de cada línea.
+**Fase 1: 14 respuestas 502, de 16:21:01.235 a 16:21:07.747.** El ALB respondió en 2 a 15 ms: el nodo rechazaba la conexión de inmediato. La causa es que `--force` no cortó la instancia de golpe. La consola (`04_consola_instancia.txt`) muestra que las interfaces de Docker se desactivan cerca del segundo 324 desde el arranque y que la máquina se apaga en el 331. Hubo así unos 7 s con el sistema operativo encendido y los contenedores ya detenidos, lo que coincide con los 6,5 s de 502. La marca epoch de los registros `audit` de la consola permite fecharlo: contenedores detenidos cerca de las 16:21:01.2 y apagado a las 16:21:08.7.
 
 **Fase 2: 21 504 y 15 460, solicitudes creadas entre 16:21:08.204 y 16:21:26.708.** Con la máquina apagada, nadie contestaba la conexión y el ALB esperó su límite de 10 s antes de responder 504. El cliente también esperaba 10 s: cuando cortó primero, el ALB registró 460. Ambos códigos son la misma falla; cuál aparece depende de qué límite venció antes. Con un cliente más paciente, esperamos que los 460 hubieran sido 504.
 
@@ -118,6 +118,10 @@ Los logs registran un solo destino por solicitud fallida: el ALB no la reintent�
 ## Mitigación (no probada en la corrida 1)
 
 La comparación de opciones, la recomendación y el diff propuesto están en `opciones_mitigacion.md`. El reintento en el cliente queda como propuesta, sin implementar.
+
+## Corrida 2
+
+Tras aplicar la mitigación repetimos la prueba: ver `corrida2/resumen.md` y `comparacion.md`.
 
 ## Archivos
 

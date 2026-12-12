@@ -1,6 +1,6 @@
 # Opciones de mitigación para la desviación del RNF-05
 
-Estado: **aprobada**; el cambio de la plantilla se aplica en el commit siguiente al de estas evidencias y aún no se ha probado. Documentación de AWS consultada el 12 de diciembre de 2026.
+Estado: **aprobada**; el cambio de la plantilla se aplica en el commit siguiente al de estas evidencias y se probó en la corrida 2 (ver `comparacion.md`). Documentación de AWS consultada el 12 de diciembre de 2026.
 
 Referencias:
 
@@ -89,9 +89,27 @@ No usamos slow start ni sticky sessions, así que esas incompatibilidades no nos
 
 `git apply --check` acepta el diff. No ejecutamos cfn-lint ni Checkov sobre él (no están instalados en el equipo); Checkov corre como gate en el pipeline.
 
-## Reintento en el cliente (propuesta, sin implementar)
+## Drenaje en el apagado (propuesta, no implementada)
 
-Reintentar una vez las solicitudes GET ante 502, 504 o error de conexión, con una espera máxima por intento bastante menor que 10 s. No se aplicaría a `POST /api/v1/auth/login` sin evaluar antes su efecto sobre el límite de intentos del WAF. Es la única medida de esta lista que actúa sobre las solicitudes que ya fallaron.
+En las dos corridas los 14 errores 502 ocurrieron porque los contenedores se detuvieron unos segundos antes que la máquina, mientras el ALB seguía enviándole solicitudes. Proponemos una unidad de systemd en cada instancia, ordenada después de `docker.service` (`After=`) para que se detenga antes que Docker, cuyo `ExecStop`:
+
+1. Haga que la aplicación responda 503 en `/health`, sin dejar de atender las demás solicitudes.
+2. Espere a que el ALB descarte el nodo: 2 chequeos fallidos cada 5 s más un margen (unos 15 s).
+3. Recién entonces detenga los contenedores.
+
+Con esto **esperamos eliminar los 502 de un apagado ordenado. No elimina los errores de una caída abrupta** (corte de energía o de red, falla del kernel), donde no se ejecuta ningún paso de apagado.
+
+Aspectos a resolver antes de implementarlo:
+
+- El target group de frontend comprueba `/`, no `/health`: también debe fallar su chequeo.
+- `/health` es pública a través del ALB, así que un cliente podría recibir ese 503 durante el drenaje. Conviene que los chequeos usen una ruta propia, no expuesta por las reglas del listener.
+- Ni el backend ni Nginx tienen hoy un modo de drenaje; requiere cambios en ambos.
+- No verificamos que un apagado forzado conceda los 15 s necesarios. `TimeoutStopSec` debe cubrirlos.
+- En la corrida 1 el ALB siguió enviando tráfico después de ver el target descartado, por lo que el margen debe medirse.
+
+## Reintento en el cliente (propuesta, no implementada)
+
+Para los errores restantes, reintentar una vez los GET, que son idempotentes, ante 502, 504, error de conexión o espera agotada, con un límite por intento bastante menor que 10 s. No se aplicaría a `POST /api/v1/auth/login`, que no es idempotente y cuenta para el límite de intentos del WAF. A diferencia de las medidas anteriores, actúa sobre una solicitud que ya falló.
 
 ## Corrida 2 (después del despliegue)
 
