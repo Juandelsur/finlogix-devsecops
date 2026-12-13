@@ -28,3 +28,33 @@ cd44d39f998f70b1515d180bda1ca4dbf1d105fd:docs/evidencias/6r3/17_cloudtrail_event
 3737da6c9adec118354bae32e11bb7513a5eae62:docs/evidencias/6r3/19_deriva_despues.txt:generic-api-key:7
 # Falso positivo: cadena literal de prueba 'prueba-ocultamiento' usada como valor de Authorization en la comprobacion del ocultamiento de headers del WAF (iteracion 6R-2); no es un token real.
 41d0a4bc18c69a2bfd6718838ba24f98b0f80458:docs/evidencias/6r2/10_ocultamiento_headers.txt:curl-auth-header:5
+# Falso positivo (Prueba 4): token de idempotencia, igual al VersionId de la version del secreto, en el evento RotateSecret.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:40
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento RotateSecret.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:59
+# Falso positivo (Prueba 4): token de idempotencia, igual al VersionId de la version del secreto, en el evento PutSecretValue.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:128
+# Falso positivo (Prueba 4): identificador del client secret de Cognito (ClientSecretId, nunca su valor) en el evento AddUserPoolClientSecret.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:200
+# Falso positivo (Prueba 4): identificador del client secret de Cognito (ClientSecretId, nunca su valor) en el evento DeleteUserPoolClientSecret.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:351
+# Falso positivo (Prueba 4): nombre de un parametro de CloudFormation (CodigoRotacionS3Key) en el evento CreateChangeSet.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:606
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento PutObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:1610
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento PutObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:1689
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento DeleteObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:1765
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento GetObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:1841
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento CopyObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:1922
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento GetObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:1997
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento CreateRole.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:2046
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento CreateVirtualMFADevice.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:2095
+# Falso positivo (Prueba 4): nombre del algoritmo de intercambio de claves TLS (X25519MLKEM768) en el evento PutObject.
+89e093ba12b1d4a0f42a077fde0334d74a51532b:docs/evidencias/prueba4/03_eventos_clave.json:generic-api-key:2700
