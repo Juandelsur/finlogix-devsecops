@@ -713,6 +713,11 @@ Resources:
       Certificates:
         - CertificateArn: !Ref CertificadoArn
       SslPolicy: ELBSecurityPolicy-TLS13-1-2-2021-06
+      ListenerAttributes:
+        # Aplicamos HSTS en el ALB para cubrir todas las rutas; usamos el mismo
+        # valor que nginx por el certificado autofirmado.
+        - Key: routing.http.response.strict_transport_security.header_value
+          Value: max-age=86400
       DefaultActions:
         - Type: forward
           TargetGroupArn: !Ref TargetGroupFrontend
