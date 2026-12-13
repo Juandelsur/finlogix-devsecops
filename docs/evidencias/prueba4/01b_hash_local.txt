@@ -1,0 +1,94 @@
+Prueba 4, verificación local del hash de un log contra su digest. Ejecutado el 2026-12-13T02:12:07Z (UTC).
+Log: el de la rotación que contiene RotateSecret. El hashValue del digest se calcula sobre el contenido descomprimido.
+Las copias se descargan a un directorio temporal, fuera del repositorio; en S3 solo hacemos lecturas.
+
+$ B=finlogix-auditoria-693764518517
+
+$ DIGEST=AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T012159Z.json.gz
+
+$ LOG=AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz
+
+$ aws s3api list-object-versions --bucket $B --prefix $LOG --region us-east-1 --output json
+{
+    "Versions": [
+        {
+            "ETag": "\"fbdfe97417bd3abfda99534d3bfc62e2\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 49683,
+            "StorageClass": "STANDARD",
+            "Key": "AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz",
+            "VersionId": "yH8_3Bi4WqwreDhd3WB6a3AL1eRcmYuD",
+            "IsLatest": true,
+            "LastModified": "2026-12-12T00:48:45+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+}
+
+$ aws s3 cp s3://$B/$DIGEST digest.json.gz --region us-east-1 --only-show-errors
+
+$ aws s3 cp s3://$B/$LOG log.json.gz --region us-east-1 --only-show-errors
+
+$ gunzip -c digest.json.gz | jq --arg k "$LOG" '.logFiles[] | select(.s3Object==$k) | {s3Object, hashAlgorithm, hashValue}'
+{
+  "s3Object": "AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz",
+  "hashAlgorithm": "SHA-256",
+  "hashValue": "bf7deaa8bc21f287adaec4a801249ef1eff99fd233e56dd97d2231d7f79598e6"
+}
+
+$ gunzip -c log.json.gz > log.json
+
+$ shasum -a 256 log.json
+bf7deaa8bc21f287adaec4a801249ef1eff99fd233e56dd97d2231d7f79598e6  log.json
+
+$ gunzip -c digest.json.gz | jq -r --arg k "$LOG" '.logFiles[] | select(.s3Object==$k) | .hashValue + "  log.json"' | shasum -a 256 -c -
+log.json: OK
+
+# Copia alterada: cambiamos un solo byte.
+
+$ cp log.json alterada.json
+
+$ printf 'X' | dd of=alterada.json bs=1 seek=20 count=1 conv=notrunc status=none
+
+$ cmp -l log.json alterada.json
+    21 145 130
+
+$ shasum -a 256 alterada.json
+1038fd9c7ba963da1e856856eb961f76714fec42f4a36900e6fc2808b8c55f0d  alterada.json
+
+$ gunzip -c digest.json.gz | jq -r --arg k "$LOG" '.logFiles[] | select(.s3Object==$k) | .hashValue + "  alterada.json"' | shasum -a 256 -c -
+alterada.json: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+
+# El objeto del bucket conserva una única versión.
+
+$ aws s3api list-object-versions --bucket $B --prefix $LOG --region us-east-1 --output json
+{
+    "Versions": [
+        {
+            "ETag": "\"fbdfe97417bd3abfda99534d3bfc62e2\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 49683,
+            "StorageClass": "STANDARD",
+            "Key": "AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz",
+            "VersionId": "yH8_3Bi4WqwreDhd3WB6a3AL1eRcmYuD",
+            "IsLatest": true,
+            "LastModified": "2026-12-12T00:48:45+00:00",
+            "Owner": {
+                "ID": "d257a9dfc26cb1c83abe668c8a55e3e8e96931674caee8ff17bedaf65a637243"
+            }
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz"
+}

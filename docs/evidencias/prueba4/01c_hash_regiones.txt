@@ -1,0 +1,31 @@
+Prueba 4, comprobación complementaria de hashes en todas las regiones. Ejecutada el 2026-12-13T02:33:49Z (UTC).
+No verifica firmas. Las firmas de us-east-1 y us-west-2 se validan en 01_validate_logs.txt.
+"Logs en digests" supera a "logs en ventana" porque el primer y el último digest cubren también tiempo fuera de la ventana.
+
+$ python verificacion_hash_regiones.py 2026-12-11T23:00:00Z 2026-12-13T02:08:08Z
+Ventana: 2026-12-11T23:00:00Z a 2026-12-13T02:08:08Z. Regiones con logs en el bucket: 17.
+
+región           digests  último digest          logs en digests  hash igual  logs en ventana  sin digest  errores
+ap-northeast-1        28  2026-12-13T02:21:59Z                89          89               88           0        0
+ap-northeast-2        28  2026-12-13T02:21:59Z                64          64               63           0        0
+ap-northeast-3        28  2026-12-13T02:21:59Z                62          62               61           0        0
+ap-south-1            28  2026-12-13T02:21:59Z                63          63               62           0        0
+ap-southeast-1        28  2026-12-13T02:21:59Z                65          65               64           0        0
+ap-southeast-2        28  2026-12-13T02:21:59Z                64          64               63           0        0
+ca-central-1          28  2026-12-13T02:21:59Z                63          63               62           0        0
+eu-central-1          28  2026-12-13T02:21:59Z                62          62               61           0        0
+eu-north-1            28  2026-12-13T02:21:59Z                63          63               62           0        0
+eu-west-1             28  2026-12-13T02:21:59Z                62          62               61           0        0
+eu-west-2             28  2026-12-13T02:21:59Z                62          62               61           0        0
+eu-west-3             28  2026-12-13T02:21:59Z                63          63               62           0        0
+sa-east-1             28  2026-12-13T02:21:59Z                78          78               75           0        0
+us-east-1             28  2026-12-13T02:21:59Z               593         593              575           0        0
+us-east-2             28  2026-12-13T02:21:59Z                82          82               81           0        0
+us-west-1             28  2026-12-13T02:21:59Z                63          63               62           0        0
+us-west-2             28  2026-12-13T02:21:59Z               120         120              118           0        0
+
+Logs de la ventana que ningún digest referencia:
+ninguno
+
+Errores:
+ninguno

@@ -1,0 +1,543 @@
+$ python extrae_eventos_clave.py 2026-12-11T23:00:00Z 2026-12-13T02:08:08Z .
+03_eventos_clave.json: 38 registros
+
+== eventos por eventSource y eventName (14839)
+     4  account | GetAccountInformation
+     5  acm | DescribeCertificate
+     1  acm | ListCertificates
+     2  autoscaling | CreateAutoScalingGroup
+     2  autoscaling | DeleteAutoScalingGroup
+   623  autoscaling | DescribeAutoScalingGroups
+    31  autoscaling | DescribeAutoScalingInstances
+     2  autoscaling | DescribeInstanceRefreshes
+    18  autoscaling | DescribeLifecycleHooks
+    18  autoscaling | DescribeNotificationConfigurations
+   218  autoscaling | DescribeScalingActivities
+     7  autoscaling | DescribeScheduledActions
+     8  autoscaling | ResumeProcesses
+    19  autoscaling | SetDesiredCapacity
+     3  autoscaling | StartInstanceRefresh
+     8  autoscaling | SuspendProcesses
+    19  autoscaling | TerminateInstanceInAutoScalingGroup
+    35  autoscaling | UpdateAutoScalingGroup
+    12  bedrock | ListEvaluationJobs
+     8  bedrock | ListModelCustomizationJobs
+    12  bedrock | ListModelInvocationJobs
+     5  ce | GetCostAndUsage
+     2  ce | GetCostForecast
+     1  cloudformation | CancelUpdateStack
+    22  cloudformation | CreateChangeSet
+     1  cloudformation | CreateStack
+     6  cloudformation | DeleteChangeSet
+     3  cloudformation | DeleteStack
+    56  cloudformation | DescribeChangeSet
+    47  cloudformation | DescribeStackEvents
+    14  cloudformation | DescribeStackResources
+   368  cloudformation | DescribeStacks
+     2  cloudformation | DescribeType
+    11  cloudformation | ExecuteChangeSet
+     2  cloudformation | GetTemplate
+    22  cloudformation | GetTemplateSummary
+     7  cloudformation | ListChangeSets
+     1  cloudformation | ListStackResources
+     3  cloudformation | ListStacks
+    31  cloudformation | SignalResource
+    14  cloudtrail | DescribeTrails
+     1  cloudtrail | GetTrail
+     7  cloudtrail | GetTrailStatus
+     4  cloudtrail | ListPublicKeys
+     7  cloudtrail | LookupEvents
+    15  cognito-idp | AddUserPoolClientSecret
+     3  cognito-idp | AdminAddUserToGroup
+     3  cognito-idp | AdminCreateUser
+     6  cognito-idp | AdminGetUser
+     3  cognito-idp | AssociateSoftwareToken
+     3  cognito-idp | CreateGroup
+     4  cognito-idp | CreateUserPool
+     4  cognito-idp | CreateUserPoolClient
+     3  cognito-idp | DeleteGroup
+     4  cognito-idp | DeleteUserPool
+     1  cognito-idp | DeleteUserPoolClient
+    12  cognito-idp | DeleteUserPoolClientSecret
+     3  cognito-idp | DescribeUserPool
+     7  cognito-idp | DescribeUserPoolClient
+    15  cognito-idp | GetGroup
+    18  cognito-idp | GetUser
+     2  cognito-idp | GetUserPoolMfaConfig
+     2  cognito-idp | GlobalSignOut
+    58  cognito-idp | InitiateAuth
+    44  cognito-idp | ListUserPoolClientSecrets
+     3  cognito-idp | ListUserPools
+     2  cognito-idp | ListUsers
+    16  cognito-idp | RespondToAuthChallenge
+     1  cognito-idp | SetUserPoolMfaConfig
+     1  cognito-idp | UpdateUserPoolClient
+     3  cognito-idp | VerifySoftwareToken
+    12  comprehend | ListDocumentClassifiers
+    12  comprehend | ListDominantLanguageDetectionJobs
+    12  comprehend | ListEntitiesDetectionJobs
+    12  comprehend | ListEntityRecognizers
+    12  comprehend | ListEventsDetectionJobs
+    12  comprehend | ListKeyPhrasesDetectionJobs
+    12  comprehend | ListPiiEntitiesDetectionJobs
+    12  comprehend | ListSentimentDetectionJobs
+    12  comprehend | ListTargetedSentimentDetectionJobs
+    12  comprehend | ListTopicsDetectionJobs
+     2  cost-optimization-hub | ListEnrollmentStatuses
+     2  ec2 | AllocateAddress
+     2  ec2 | AssociateAddress
+     4  ec2 | AssociateRouteTable
+     1  ec2 | AttachInternetGateway
+     3  ec2 | AuthorizeSecurityGroupEgress
+     4  ec2 | AuthorizeSecurityGroupIngress
+     1  ec2 | AutomatedDefaultVpcCreation
+     1  ec2 | CreateDefaultVpcResourceCreation
+     1  ec2 | CreateInternetGateway
+     2  ec2 | CreateLaunchTemplate
+     8  ec2 | CreateLaunchTemplateVersion
+     2  ec2 | CreateNetworkInterface
+     1  ec2 | CreateRoute
+     1  ec2 | CreateRouteTable
+     2  ec2 | CreateSecurityGroup
+     5  ec2 | CreateSubnet
+    31  ec2 | CreateTags
+     1  ec2 | CreateVpc
+     1  ec2 | CreateVpcResourceCreation
+     1  ec2 | DeleteInternetGateway
+     2  ec2 | DeleteLaunchTemplate
+    66  ec2 | DeleteNetworkInterface
+     1  ec2 | DeleteRoute
+     1  ec2 | DeleteRouteTable
+     2  ec2 | DeleteSecurityGroup
+     4  ec2 | DeleteSubnet
+     1  ec2 | DeleteTags
+     1  ec2 | DeleteVpc
+     1  ec2 | DeleteVpcResourceDeletion
+     2  ec2 | DescribeAccountAttributes
+     1  ec2 | DescribeAddresses
+    31  ec2 | DescribeAvailabilityZones
+     1  ec2 | DescribeCapacityReservations
+     1  ec2 | DescribeHosts
+     8  ec2 | DescribeImages
+    31  ec2 | DescribeInstanceAttribute
+   342  ec2 | DescribeInstanceStatus
+  1698  ec2 | DescribeInstances
+    26  ec2 | DescribeInternetGateways
+    17  ec2 | DescribeKeyPairs
+   196  ec2 | DescribeLaunchTemplateVersions
+    32  ec2 | DescribeLaunchTemplates
+    13  ec2 | DescribeNetworkAcls
+     1  ec2 | DescribePlacementGroups
+     4  ec2 | DescribeRegions
+    37  ec2 | DescribeRouteTables
+     6  ec2 | DescribeSecurityGroupRules
+    22  ec2 | DescribeSecurityGroups
+     1  ec2 | DescribeSnapshots
+    67  ec2 | DescribeSubnets
+    86  ec2 | DescribeTags
+     1  ec2 | DescribeVolumeStatus
+     1  ec2 | DescribeVolumes
+     8  ec2 | DescribeVpcAttribute
+    49  ec2 | DescribeVpcs
+     7  ec2 | DetachInternetGateway
+     4  ec2 | DisassociateRouteTable
+     5  ec2 | GetConsoleOutput
+     2  ec2 | GetSecurityGroupsForVpc
+     2  ec2 | ModifySubnetAttribute
+     2  ec2 | ModifyVpcAttribute
+     2  ec2 | NetworkInterfaceAttachmentCompleted
+     8  ec2 | RevokeSecurityGroupEgress
+    93  ec2 | RunInstances
+    63  ec2 | SharedSnapshotVolumeCreated
+     1  ec2 | StartInstances
+     5  ec2 | StopInstances
+    31  ec2 | TerminateInstances
+     2  elasticloadbalancing | CreateListener
+     1  elasticloadbalancing | CreateLoadBalancer
+     1  elasticloadbalancing | CreateRule
+     2  elasticloadbalancing | CreateTargetGroup
+     2  elasticloadbalancing | DeleteListener
+     1  elasticloadbalancing | DeleteLoadBalancer
+     1  elasticloadbalancing | DeleteRule
+     2  elasticloadbalancing | DeleteTargetGroup
+    60  elasticloadbalancing | DeregisterTargets
+     9  elasticloadbalancing | DescribeCapacityReservation
+     7  elasticloadbalancing | DescribeListenerAttributes
+    16  elasticloadbalancing | DescribeListeners
+    10  elasticloadbalancing | DescribeLoadBalancerAttributes
+    51  elasticloadbalancing | DescribeLoadBalancers
+     5  elasticloadbalancing | DescribeRules
+     1  elasticloadbalancing | DescribeSSLPolicies
+    28  elasticloadbalancing | DescribeTags
+    77  elasticloadbalancing | DescribeTargetGroupAttributes
+    99  elasticloadbalancing | DescribeTargetGroups
+  1173  elasticloadbalancing | DescribeTargetHealth
+     6  elasticloadbalancing | GetLoadBalancerWebACL
+     1  elasticloadbalancing | ModifyListenerAttributes
+     1  elasticloadbalancing | ModifyLoadBalancerAttributes
+     2  elasticloadbalancing | ModifyTargetGroup
+     4  elasticloadbalancing | ModifyTargetGroupAttributes
+    64  elasticloadbalancing | RegisterTargets
+    10  events | ListRules
+     7  freetier | GetAccountPlanState
+    30  glue | GetJobs
+    24  glue | ListColumnStatisticsTaskRuns
+    24  glue | ListCrawlers
+    12  glue | ListSessions
+    12  glue | ListTriggers
+    12  glue | ListWorkflows
+     6  health | DescribeEventAggregates
+     1  health | DescribeEvents
+     7  iam | AttachRolePolicy
+     4  iam | CreatePolicyVersion
+     1  iam | CreateRole
+     3  iam | CreateUser
+     1  iam | CreateVirtualMFADevice
+     4  iam | DeletePolicyVersion
+     5  iam | DeleteRolePolicy
+     4  iam | GetPolicy
+    10  iam | GetPolicyVersion
+    26  iam | GetRole
+     6  iam | GetUser
+     9  iam | ListAttachedRolePolicies
+     5  iam | ListPolicies
+     4  iam | ListPolicyVersions
+     9  iam | ListRolePolicies
+     3  iam | ListRoles
+     1  iam | ListUsers
+     7  iam | PutRolePolicy
+     1  iam | SimulatePrincipalPolicy
+     5  iam | UpdateRole
+   129  kms | CreateGrant
+   346  kms | Decrypt
+     6  kms | DescribeKey
+     3  kms | Encrypt
+   951  kms | GenerateDataKey
+    63  kms | GenerateDataKeyWithoutPlaintext
+     2  kms | GetKeyPolicy
+     2  kms | GetKeyRotationStatus
+     2  kms | ListResourceTags
+     1  kms | ReEncrypt
+   127  kms | RetireGrant
+     5  lambda | AddPermission20150331v2
+     8  lambda | CreateFunction20150331
+     7  lambda | DeleteFunction20150331
+     4  lambda | GetAccountSettings20160819
+    68  lambda | GetFunction20150331v2
+    14  lambda | GetFunctionCodeSigningConfig
+    14  lambda | GetFunctionRecursionConfig
+     7  lambda | GetPolicy20150331v2
+    14  lambda | GetRuntimeManagementConfig
+     1  lambda | ListFunctions20150331
+     3  lambda | RemovePermission20150331v2
+     1  lambda | TagResource20170331v2
+     5  lambda | UpdateFunctionCode20150331v2
+     9  logs | CreateLogGroup
+    20  logs | CreateLogStream
+     7  logs | DeleteLogGroup
+     6  logs | DescribeIndexPolicies
+    18  logs | DescribeLogGroups
+     1  logs | DescribeLogStreams
+     6  logs | DescribeResourcePolicies
+   357  logs | FilterLogEvents
+     7  logs | ListTagsForResource
+     3  logs | PutRetentionPolicy
+     1  logs | TagResource
+     3  monitoring | DescribeAlarms
+     6  notifications | ListManagedNotificationEvents
+     4  notifications | ListNotificationHubs
+    30  redshift | DescribeClusters
+    42  rekognition | DescribeProjects
+    12  rekognition | ListStreamProcessors
+     2  resource-explorer-2 | ListIndexes
+     6  resource-explorer-2 | Search
+     5  route53 | ListHostedZones
+     1  s3 | CopyObject
+     5  s3 | CreateBucket
+    21  s3 | DeleteBucket
+     3  s3 | DeleteBucketPolicy
+    47  s3 | DeleteObject
+     1  s3 | DeleteObjects
+    29  s3 | GetAccelerateConfiguration
+    29  s3 | GetBucketAbac
+   208  s3 | GetBucketAcl
+    29  s3 | GetBucketAnalyticsConfiguration
+    29  s3 | GetBucketCors
+    29  s3 | GetBucketDefaultStorageClass
+    30  s3 | GetBucketEncryption
+    29  s3 | GetBucketIntelligentTieringConfiguration
+    29  s3 | GetBucketInventoryConfiguration
+    30  s3 | GetBucketLifecycle
+     4  s3 | GetBucketLocation
+    29  s3 | GetBucketLogging
+    29  s3 | GetBucketMetadataConfiguration
+    29  s3 | GetBucketMetadataTableConfiguration
+    29  s3 | GetBucketMetricsConfiguration
+    29  s3 | GetBucketNotification
+    29  s3 | GetBucketObjectLockConfiguration
+    29  s3 | GetBucketOwnershipControls
+    23  s3 | GetBucketPolicy
+    30  s3 | GetBucketPublicAccessBlock
+    29  s3 | GetBucketReplication
+    31  s3 | GetBucketVersioning
+    29  s3 | GetBucketWebsite
+    44  s3 | GetObject
+    10  s3 | HeadBucket
+     1  s3 | HeadObject
+     3  s3 | ListBuckets
+    14  s3 | ListObjectVersions
+     6  s3 | ListObjects
+    29  s3 | ListTagsForResource
+     4  s3 | PutBucketEncryption
+     1  s3 | PutBucketLifecycle
+     2  s3 | PutBucketLogging
+    20  s3 | PutBucketPolicy
+     4  s3 | PutBucketPublicAccessBlock
+     4  s3 | PutBucketVersioning
+    30  s3 | PutObject
+    42  sagemaker | ListApps
+  1096  sagemaker | ListNotebookInstances
+  1054  sagemaker | ListTrainingJobs
+     3  secretsmanager | CancelRotateSecret
+     3  secretsmanager | CreateSecret
+     3  secretsmanager | DeleteSecret
+   320  secretsmanager | DescribeSecret
+     3  secretsmanager | EndSecretVersionDelete
+     4  secretsmanager | GetRandomPassword
+    88  secretsmanager | GetSecretValue
+     5  secretsmanager | ListSecrets
+    11  secretsmanager | PutSecretValue
+     8  secretsmanager | RotateSecret
+     1  secretsmanager | RotationAbandoned
+     1  secretsmanager | RotationFailed
+     8  secretsmanager | RotationStarted
+     7  secretsmanager | RotationSucceeded
+     3  secretsmanager | StartSecretVersionDelete
+    80  secretsmanager | TagResource
+    12  secretsmanager | UntagResource
+     3  secretsmanager | UpdateSecret
+    10  secretsmanager | UpdateSecretVersionStage
+     3  servicequotas | GetServiceQuota
+     2  signin | ConsoleLogin
+     2  signin | GetSigninToken
+     1  ssm | DeleteParameter
+     3  ssm | DescribeInstanceInformation
+    41  ssm | GetCommandInvocation
+     1  ssm | GetParameter
+    12  ssm | GetParameters
+   157  ssm | ListInstanceAssociations
+     1  ssm | ListTagsForResource
+     1  ssm | PutParameter
+    33  ssm | RegisterManagedInstance
+    13  ssm | SendCommand
+   348  ssm | UpdateInstanceInformation
+   971  sts | AssumeRole
+    45  sts | GetCallerIdentity
+     4  uxc | GetAccountColor
+     1  wafv2 | AssociateWebACL
+     1  wafv2 | CreateWebACL
+     1  wafv2 | DeleteLoggingConfiguration
+     1  wafv2 | DeleteWebACL
+     1  wafv2 | DisassociateWebACL
+     3  wafv2 | GetLoggingConfiguration
+    18  wafv2 | GetWebACL
+     6  wafv2 | GetWebACLForResource
+    16  wafv2 | ListTagsForResource
+     1  wafv2 | PutLoggingConfiguration
+
+== errores de cloudformation por grupo (284)
+   180  1. lectura de una subconfiguración que el recurso no tiene
+    33  2. lectura que el Lab no permite
+    59  3. comprobación de un recurso aún no creado o ya eliminado
+    12  4. operación que no se completó al primer intento
+
+== errores de cloudformation, detalle (284)
+    29  1. lectura de una subconfiguración que el recurso no tiene | MetadataConfigurationNotFound | GetBucketMetadataConfiguration
+     7  1. lectura de una subconfiguración que el recurso no tiene | NoSuchBucketPolicy | GetBucketPolicy
+    29  1. lectura de una subconfiguración que el recurso no tiene | NoSuchCORSConfiguration | GetBucketCors
+    26  1. lectura de una subconfiguración que el recurso no tiene | NoSuchLifecycleConfiguration | GetBucketLifecycle
+    29  1. lectura de una subconfiguración que el recurso no tiene | NoSuchWebsiteConfiguration | GetBucketWebsite
+    29  1. lectura de una subconfiguración que el recurso no tiene | ReplicationConfigurationNotFoundError | GetBucketReplication
+    29  1. lectura de una subconfiguración que el recurso no tiene | V1APIsNotAllowed | GetBucketMetadataTableConfiguration
+     2  1. lectura de una subconfiguración que el recurso no tiene | WAFNonexistentItemException | GetLoggingConfiguration
+    29  2. lectura que el Lab no permite | AccessDenied | GetBucketObjectLockConfiguration
+     3  2. lectura que el Lab no permite | AccessDenied | GetServiceQuota
+     1  2. lectura que el Lab no permite | AccessDenied | HeadBucket
+     2  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidGroup.NotFound | DescribeSecurityGroups
+     3  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidInternetGatewayID.NotFound | DescribeInternetGateways
+     1  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidLaunchTemplateId.NotFound | DescribeLaunchTemplates
+     2  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidRouteTableID.NotFound | DescribeRouteTables
+     2  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidSecurityGroupRuleId.NotFound | DescribeSecurityGroupRules
+     8  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidSubnetID.NotFound | DescribeSubnets
+     2  3. comprobación de un recurso aún no creado o ya eliminado | Client.InvalidVpcID.NotFound | DescribeVpcs
+     2  3. comprobación de un recurso aún no creado o ya eliminado | ListenerNotFoundException | DescribeListeners
+     1  3. comprobación de un recurso aún no creado o ya eliminado | LoadBalancerNotFoundException | DescribeLoadBalancers
+     5  3. comprobación de un recurso aún no creado o ya eliminado | ResourceNotFoundException | DescribeSecret
+     1  3. comprobación de un recurso aún no creado o ya eliminado | ResourceNotFoundException | DescribeUserPool
+     1  3. comprobación de un recurso aún no creado o ya eliminado | ResourceNotFoundException | DescribeUserPoolClient
+    13  3. comprobación de un recurso aún no creado o ya eliminado | ResourceNotFoundException | GetFunction20150331v2
+     9  3. comprobación de un recurso aún no creado o ya eliminado | ResourceNotFoundException | GetGroup
+     3  3. comprobación de un recurso aún no creado o ya eliminado | ResourceNotFoundException | GetPolicy20150331v2
+     1  3. comprobación de un recurso aún no creado o ya eliminado | RuleNotFoundException | DescribeRules
+     2  3. comprobación de un recurso aún no creado o ya eliminado | TargetGroupNotFoundException | DescribeTargetGroups
+     1  3. comprobación de un recurso aún no creado o ya eliminado | WAFNonexistentItemException | GetWebACL
+     1  4. operación que no se completó al primer intento | BucketNotEmpty | DeleteBucket
+     6  4. operación que no se completó al primer intento | Client.DependencyViolation | DetachInternetGateway
+     4  4. operación que no se completó al primer intento | Client.InvalidPermission.NotFound | RevokeSecurityGroupEgress
+     1  4. operación que no se completó al primer intento | Client.RequestLimitExceeded | CreateSubnet
+
+== operaciones de cloudformation que no se completaron al primer intento
+  2026-12-12T03:31:55Z  DetachInternetGateway Client.DependencyViolation x6  éxito posterior con los mismos parámetros: 2026-12-12T03:33:27Z
+  2026-12-12T03:33:59Z  DeleteBucket BucketNotEmpty x1  éxito posterior con los mismos parámetros: 2026-12-12T03:34:56Z
+  2026-12-12T13:07:16Z  CreateSubnet Client.RequestLimitExceeded x1  éxito posterior con los mismos parámetros: 2026-12-12T13:07:18Z
+  2026-12-12T13:07:33Z  RevokeSecurityGroupEgress Client.InvalidPermission.NotFound x1  éxito posterior con los mismos parámetros: no registrado
+  2026-12-12T13:07:36Z  RevokeSecurityGroupEgress Client.InvalidPermission.NotFound x1  éxito posterior con los mismos parámetros: 2026-12-12T13:07:36Z
+  2026-12-12T13:07:36Z  RevokeSecurityGroupEgress Client.InvalidPermission.NotFound x2  éxito posterior con los mismos parámetros: no registrado
+
+== errores de los nodos por prueba (56)
+     3  nodo-instance-profile | 6R-3a, permisos
+    11  nodo-instance-profile | 6R-3d, después del cambio
+    11  nodo-instance-profile | 6R-3d, línea base
+     9  nodo-instance-profile | Prueba 3
+    12  nodo-sesion-restringida | 6R-3a, permisos
+    10  nodo-sesion-restringida | Prueba 3
+
+== errores de nodo-instance-profile, detalle (34)
+     1  6R-3a, permisos | BucketNotEmpty | DeleteBucket
+     1  6R-3a, permisos | NoSuchBucket | DeleteBucket
+     1  6R-3a, permisos | ValidationException | GetUser
+     5  6R-3d, después del cambio | AccessDenied | DeleteBucket
+     1  6R-3d, después del cambio | AccessDenied | DeleteObject
+     5  6R-3d, después del cambio | AccessDenied | PutBucketPolicy
+     1  6R-3d, línea base | AccessDenied | DeleteBucket
+     1  6R-3d, línea base | AccessDenied | DeleteObject
+     1  6R-3d, línea base | AccessDenied | PutBucketPolicy
+     4  6R-3d, línea base | BucketNotEmpty | DeleteBucket
+     4  6R-3d, línea base | MalformedPolicy | PutBucketPolicy
+     1  Prueba 3 | AccessDenied | AttachRolePolicy
+     1  Prueba 3 | AccessDenied | CreateUser
+     1  Prueba 3 | AccessDenied | DeleteBucket
+     1  Prueba 3 | AccessDenied | DeleteObject
+     1  Prueba 3 | AccessDenied | PutBucketPolicy
+     1  Prueba 3 | AccessDenied | PutRolePolicy
+     1  Prueba 3 | InvalidArgument | DeleteObject
+     1  Prueba 3 | NoSuchEntityException | GetUser
+     1  Prueba 3 | ResourceNotFoundException | GetSecretValue
+
+== Prueba 3, intentos denegados (20)
+     1  nodo-instance-profile | AttachRolePolicy | AccessDenied | us-east-1
+     1  nodo-instance-profile | CreateUser | AccessDenied | us-east-1
+     1  nodo-instance-profile | DeleteBucket | AccessDenied | us-east-1
+     1  nodo-instance-profile | DeleteObject | AccessDenied | us-east-1
+     1  nodo-instance-profile | PutBucketPolicy | AccessDenied | us-east-1
+     1  nodo-instance-profile | PutRolePolicy | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | AttachRolePolicy | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | CreateUser | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | DeleteBucket | AccessDenied | us-east-1
+     2  nodo-sesion-restringida | DeleteObject | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | GetSecretValue | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | GetUser | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | ListSecrets | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | PutBucketPolicy | AccessDenied | us-east-1
+     1  nodo-sesion-restringida | PutRolePolicy | AccessDenied | us-east-1
+     1  operador | CreateRole | AccessDenied | us-east-1
+     1  operador | CreateVirtualMFADevice | AccessDenied | us-east-1
+     1  operador | DescribeVpcs | Client.UnauthorizedOperation | sa-east-1
+     1  operador | StartInstanceRefresh | AccessDenied | us-east-1
+
+== Prueba 3, otros errores de la misma ventana (7)
+     1  nodo-instance-profile | DeleteObject | InvalidArgument
+     1  nodo-instance-profile | GetSecretValue | ResourceNotFoundException
+     1  nodo-instance-profile | GetUser | NoSuchEntityException
+     1  operador | GetObject | NoSuchKey
+     2  operador | GetRole | NoSuchEntityException
+     1  operador | GetUser | NoSuchEntityException
+
+== errores fuera de la Prueba 3, por actor (621)
+    30  autoscaling
+   284  cloudformation
+    49  cognito-publico
+     3  elb
+    10  lambda-rotacion
+    25  nodo-instance-profile
+    12  nodo-sesion-restringida
+   117  operador
+     1  pipeline
+    47  plataforma-lab
+     7  pruebas-equipo
+    30  servicio:aws-internal
+     1  servicio:cognito-idp
+     5  servicio:lambda
+
+== GetSecretValue por actor (88)
+     3  cloudformation | finlogix/cognito/app-client-secret-ToaPp5 | con éxito
+     1  lambda-rotacion | finlogix/cognito/app-client-secret-7i2WWB | ResourceNotFoundException
+     3  lambda-rotacion | finlogix/cognito/app-client-secret-7i2WWB | con éxito
+     5  lambda-rotacion | finlogix/cognito/app-client-secret-ToaPp5 | ResourceNotFoundException
+    15  lambda-rotacion | finlogix/cognito/app-client-secret-ToaPp5 | con éxito
+     1  nodo-instance-profile | finlogix/cognito/app-client-secret | con éxito
+     1  nodo-instance-profile | finlogix/otro-secreto | ResourceNotFoundException
+     2  nodo-sesion-restringida | (sin parámetros en el registro) | AccessDenied
+     1  nodo-sesion-restringida | finlogix/cognito/app-client-secret | con éxito
+    12  nodo-sesion-restringida | finlogix/cognito/app-client-secret-7i2WWB | con éxito
+    20  nodo-sesion-restringida | finlogix/cognito/app-client-secret-ToaPp5 | con éxito
+    24  operador | finlogix/cognito/app-client-secret | con éxito
+
+== GetSecretValue con error, por etapa solicitada (9)
+     6  lambda-rotacion | AWSPENDING | ResourceNotFoundException
+     1  nodo-instance-profile | (sin etapa) | ResourceNotFoundException
+     2  nodo-sesion-restringida | (sin etapa) | AccessDenied
+
+== lecturas del instance profile y del operador (hora, actor, identidad, recurso, resultado)
+  2026-12-12T00:31:41Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:31:42Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:32:01Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:32:02Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:43:37Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:43:39Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:51:01Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:51:19Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:51:19Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:51:40Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:51:41Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T00:59:08Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T01:02:31Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T01:21:22Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T01:21:49Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T01:22:58Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T01:23:11Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T01:52:35Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T02:00:05Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T02:13:04Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T02:19:44Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T13:19:17Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T13:28:20Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T13:29:15Z  operador  voclabs/<usuario-lab>  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T17:51:54Z  nodo-instance-profile  LabRole/i-*  finlogix/cognito/app-client-secret  con éxito
+  2026-12-12T17:51:59Z  nodo-instance-profile  LabRole/i-*  finlogix/otro-secreto  ResourceNotFoundException
+
+== cambios de stack (hora, actor, evento, stack, SHA en el código de la Lambda)
+  2026-12-12T00:05:05Z  operador   CreateStack       prueba-6r3-cfn       
+  2026-12-12T00:07:31Z  operador   DeleteStack       prueba-6r3-cfn       
+  2026-12-12T00:22:00Z  operador   ExecuteChangeSet  finlogix-base        
+  2026-12-12T00:29:19Z  pipeline   ExecuteChangeSet  finlogix             9dd3f3e4554c5185a87f5e50f8eb4ad9c1c9a1d2
+  2026-12-12T00:37:09Z  pipeline   ExecuteChangeSet  finlogix             9f8bf19fa25f565949aece83945bd7ce9a5d220c
+  2026-12-12T01:16:30Z  pipeline   ExecuteChangeSet  finlogix             80229948b85c883e3577d9cb99c6077c9e730fd9
+  2026-12-12T01:34:10Z  operador   ExecuteChangeSet  finlogix-base        
+  2026-12-12T01:34:48Z  operador   ExecuteChangeSet  finlogix-auditoria   
+  2026-12-12T01:47:17Z  pipeline   ExecuteChangeSet  finlogix             b75243816646e813fa1c3107352434ce9b62f680
+  2026-12-12T02:07:05Z  pipeline   ExecuteChangeSet  finlogix             37108ccd59dc8a07e5c3a1554cef127d4848c1c2
+  2026-12-12T03:31:49Z  operador   DeleteStack       finlogix             
+  2026-12-12T03:34:52Z  operador   DeleteStack       finlogix             
+  2026-12-12T13:06:58Z  pipeline   ExecuteChangeSet  finlogix             514599ef9c9156a4fc066c77b203c2827dce6e03
+  2026-12-12T16:49:05Z  pipeline   ExecuteChangeSet  finlogix             51af61d0f3cd55f48ebe14a505b59f70d94e9b96
+  2026-12-13T01:50:41Z  pipeline   ExecuteChangeSet  finlogix             43471aa43220228bbf75cdbde71b449e11d5fba0
+
+== primer PutObject del pipeline en cada deployments/<sha>/
+  2026-12-12T00:42:15Z  9f8bf19fa25f565949aece83945bd7ce9a5d220c
+  2026-12-12T01:21:04Z  80229948b85c883e3577d9cb99c6077c9e730fd9
+  2026-12-12T01:51:52Z  b75243816646e813fa1c3107352434ce9b62f680
+  2026-12-12T02:11:38Z  37108ccd59dc8a07e5c3a1554cef127d4848c1c2
+  2026-12-12T13:10:01Z  514599ef9c9156a4fc066c77b203c2827dce6e03
+  2026-12-12T16:53:39Z  51af61d0f3cd55f48ebe14a505b59f70d94e9b96
+  2026-12-13T01:55:16Z  43471aa43220228bbf75cdbde71b449e11d5fba0

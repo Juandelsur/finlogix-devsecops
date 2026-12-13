@@ -1,0 +1,123 @@
+$ python scripts/cloudtrail_analiza.py --inicio 2026-12-11T23:00:00Z --fin 2026-12-13T02:08:08Z --salida docs/evidencias/prueba4/02_eventos.csv
+Ventana: 2026-12-11T23:00:00Z a 2026-12-13T02:08:08Z. Regiones: 17. Archivos leídos: 2542.
+Eventos en la ventana: 14839 (entregas repetidas descartadas por eventID: 3).
+
+Conteo por actor:
+    4231  plataforma-lab                   con error: 47
+    2380  operador                         con error: 125
+    2282  autoscaling                      con error: 30
+    1957  cloudformation                   con error: 284
+    1137  servicio:cloudtrail              con error: 0
+     740  nodo-instance-profile            con error: 34
+     736  lambda-rotacion                  con error: 10
+     284  servicio:ec2                     con error: 0
+     225  pipeline                         con error: 1
+     192  servicio:aws-internal            con error: 30
+     126  servicio:lambda                  con error: 5
+     100  cognito-publico                  con error: 49
+      90  nodo-sesion-restringida          con error: 22
+      81  servicio:fas.s3                  con error: 0
+      63  servicio:ebs                     con error: 0
+      58  servicio:secretsmanager          con error: 0
+      43  pruebas-equipo                   con error: 7
+      35  servicio:events                  con error: 0
+      35  elb                              con error: 3
+      33  nodo-ssm                         con error: 0
+       6  servicio:wafv2                   con error: 0
+       4  servicio:acm                     con error: 0
+       1  servicio:cognito-idp             con error: 1
+   14839  total
+
+Detalle por identidad de las categorías agrupadas:
+
+  plataforma-lab:
+      3281  vocareum/sys4199500
+       456  vocareum/resource
+       251  cuenta:117530877863
+       178  vocareum/exec4199500
+        65  LabRole/MainMonitoringFunction
+
+  cognito-publico:
+        48  sin-credenciales-iam/origen=nodos
+        32  sin-credenciales-iam/origen=operador
+        20  sin-credenciales-iam/origen=lambda-rotacion
+
+  pruebas-equipo:
+        16  LabRole/prueba-6r3-lambda
+        13  LabRole/prueba-6r3-asg
+         7  LabRole/prueba-6r3-self
+         7  LabRole/prueba-6r3-cfn-rot
+
+  nodo-ssm:
+        33  aws:ec2-instance/i-*
+
+  lambda-rotacion:
+       733  LabRole/finlogix-rotacion-cognito
+         3  LabRole/awslambda_*
+
+Actor desconocido: 0 eventos.
+
+Errores por actor y errorCode (648):
+      30  autoscaling                  Client.DryRunOperation
+      33  cloudformation               AccessDenied
+      32  cloudformation               ResourceNotFoundException
+      29  cloudformation               MetadataConfigurationNotFound
+      29  cloudformation               NoSuchCORSConfiguration
+      29  cloudformation               NoSuchWebsiteConfiguration
+      29  cloudformation               ReplicationConfigurationNotFoundError
+      29  cloudformation               V1APIsNotAllowed
+      26  cloudformation               NoSuchLifecycleConfiguration
+       8  cloudformation               Client.InvalidSubnetID.NotFound
+       7  cloudformation               NoSuchBucketPolicy
+       6  cloudformation               Client.DependencyViolation
+       4  cloudformation               Client.InvalidPermission.NotFound
+       3  cloudformation               Client.InvalidInternetGatewayID.NotFound
+       3  cloudformation               WAFNonexistentItemException
+       2  cloudformation               Client.InvalidGroup.NotFound
+       2  cloudformation               Client.InvalidRouteTableID.NotFound
+       2  cloudformation               Client.InvalidSecurityGroupRuleId.NotFound
+       2  cloudformation               Client.InvalidVpcID.NotFound
+       2  cloudformation               ListenerNotFoundException
+       2  cloudformation               TargetGroupNotFoundException
+       1  cloudformation               BucketNotEmpty
+       1  cloudformation               Client.InvalidLaunchTemplateId.NotFound
+       1  cloudformation               Client.RequestLimitExceeded
+       1  cloudformation               LoadBalancerNotFoundException
+       1  cloudformation               RuleNotFoundException
+      47  cognito-publico              NotAuthorizedException
+       2  cognito-publico              CodeMismatchException
+       3  elb                          Client.InvalidParameterValue
+       6  lambda-rotacion              ResourceNotFoundException
+       3  lambda-rotacion              DryRunOperationException
+       1  lambda-rotacion              InvalidRequestException
+      20  nodo-instance-profile        AccessDenied
+       5  nodo-instance-profile        BucketNotEmpty
+       4  nodo-instance-profile        MalformedPolicy
+       1  nodo-instance-profile        InvalidArgument
+       1  nodo-instance-profile        NoSuchBucket
+       1  nodo-instance-profile        NoSuchEntityException
+       1  nodo-instance-profile        ResourceNotFoundException
+       1  nodo-instance-profile        ValidationException
+      20  nodo-sesion-restringida      AccessDenied
+       1  nodo-sesion-restringida      Client.UnauthorizedOperation
+       1  nodo-sesion-restringida      NoSuchBucket
+      44  operador                     ValidationException
+      32  operador                     AccessDenied
+      20  operador                     LoadBalancerNotFoundException
+      14  operador                     ResourceNotFoundException
+       3  operador                     LimitExceededException
+       3  operador                     NoSuchEntityException
+       3  operador                     UserNotFoundException
+       2  operador                     Client.UnauthorizedOperation
+       2  operador                     InvalidParameterException
+       1  operador                     NoSuchKey
+       1  operador                     NoSuchLifecycleConfiguration
+       1  pipeline                     ValidationException
+      30  plataforma-lab               Client.UnauthorizedOperation
+      12  plataforma-lab               AccessDenied
+       5  plataforma-lab               NoSuchEntityException
+       6  pruebas-equipo               ResourceNotFoundException
+       1  pruebas-equipo               AccessDenied
+      30  servicio:aws-internal        AccessDenied
+       1  servicio:cognito-idp         ResourceNotFoundException
+       5  servicio:lambda              DryRunOperationException

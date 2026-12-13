@@ -1,0 +1,2705 @@
+{
+  "ventana": [
+    "2026-12-11T23:00:00Z",
+    "2026-12-13T02:08:08Z"
+  ],
+  "enmascarado": "IP públicas como etiquetas, sesión del Lab como <usuario-lab> y accessKeyId oculto.",
+  "eventos": [
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-11T23:44:14Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T00:44:17Z",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "eventName": "RotateSecret",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,E,n,AN,Z cfg/retry-mode#standard md/installer#source sid/6f526add0dd5 md/prompt#off md/command#secretsmanager.rotate-secret",
+        "requestParameters": {
+          "secretId": "finlogix/cognito/app-client-secret",
+          "clientRequestToken": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+          "rotateImmediately": true
+        },
+        "responseElements": {
+          "versionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+          "name": "finlogix/cognito/app-client-secret",
+          "arn": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+        },
+        "requestID": "65a23674-2e3b-409f-8bab-5629c03e2af5",
+        "eventID": "44d9055a-5aa7-42bf-91be-e728920f5221",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "accountId": "693764518517",
+          "invokedBy": "secretsmanager.amazonaws.com"
+        },
+        "eventTime": "2026-12-12T00:44:17Z",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "eventName": "RotationStarted",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "secretsmanager.amazonaws.com",
+        "userAgent": "secretsmanager.amazonaws.com",
+        "requestParameters": null,
+        "responseElements": null,
+        "additionalEventData": {
+          "SecretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+        },
+        "requestID": "Rotation-arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5-12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+        "eventID": "91483310-73d5-4f8c-9805-58d226962c10",
+        "readOnly": false,
+        "eventType": "AwsServiceEvent",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T00:37:37Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "inScopeOf": {
+            "issuerType": "AWS::Lambda::Function",
+            "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+            "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+          }
+        },
+        "eventTime": "2026-12-12T00:44:18Z",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "eventName": "PutSecretValue",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-30>",
+        "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+        "requestParameters": {
+          "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+          "clientRequestToken": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+          "versionStages": [
+            "AWSPENDING"
+          ]
+        },
+        "responseElements": {
+          "arn": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+        },
+        "requestID": "4f7ce857-872e-488a-b9b6-9f2ba73b3764",
+        "eventID": "2913a081-d3ec-4da8-96a8-c87fc2d49457",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::SecretsManager::Secret",
+            "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+          "keyExchange": "x25519"
+        }
+      }
+    },
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T00:37:37Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "inScopeOf": {
+            "issuerType": "AWS::Lambda::Function",
+            "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+            "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+          }
+        },
+        "eventTime": "2026-12-12T00:44:18Z",
+        "eventSource": "cognito-idp.amazonaws.com",
+        "eventName": "AddUserPoolClientSecret",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-30>",
+        "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+        "requestParameters": {
+          "userPoolId": "us-east-1_kTa1OU1E4",
+          "clientId": "1fgu7q4qslnoqs44th3p8uvash",
+          "clientSecret": "HIDDEN_DUE_TO_SECURITY_REASONS"
+        },
+        "responseElements": {
+          "clientSecretDescriptor": {
+            "clientSecretId": "1fgu7q4qslnoqs44th3p8uvash--1797036258666",
+            "clientSecretCreateDate": "Dec 12, 2026, 12:44:18 AM"
+          }
+        },
+        "requestID": "276030fb-a1ac-418c-9773-93a492bd3166",
+        "eventID": "4f7aaedb-bee6-4198-ac19-c99ff082723f",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cognito-idp.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T00:37:37Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "inScopeOf": {
+            "issuerType": "AWS::Lambda::Function",
+            "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+            "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+          }
+        },
+        "eventTime": "2026-12-12T00:44:19Z",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "eventName": "UpdateSecretVersionStage",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-30>",
+        "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+        "requestParameters": {
+          "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5",
+          "versionStage": "AWSCURRENT",
+          "removeFromVersionId": "4fec4143-f482-d704-8ff1-adec80b7c16f",
+          "moveToVersionId": "12ba18ca-9b94-4d2c-8fb8-2cd756306fd1"
+        },
+        "responseElements": {
+          "name": "finlogix/cognito/app-client-secret",
+          "arn": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+        },
+        "requestID": "4c35e2cd-bd61-4d67-bbe1-20e8f731a91d",
+        "eventID": "1985ec6c-70f5-4254-ae34-59dc325daca5",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::SecretsManager::Secret",
+            "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+          "keyExchange": "x25519"
+        }
+      }
+    },
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "accountId": "693764518517",
+          "invokedBy": "secretsmanager.amazonaws.com"
+        },
+        "eventTime": "2026-12-12T00:44:19Z",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "eventName": "RotationSucceeded",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "secretsmanager.amazonaws.com",
+        "userAgent": "secretsmanager.amazonaws.com",
+        "requestParameters": null,
+        "responseElements": null,
+        "additionalEventData": {
+          "SecretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5"
+        },
+        "requestID": "Rotation-arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-ToaPp5-12ba18ca-9b94-4d2c-8fb8-2cd756306fd1",
+        "eventID": "def24195-1eea-482f-996f-063e09a7dd23",
+        "readOnly": false,
+        "eventType": "AwsServiceEvent",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Rotación del secreto",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-rotacion-cognito",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-rotacion-cognito",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T00:37:37Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "inScopeOf": {
+            "issuerType": "AWS::Lambda::Function",
+            "credentialsIssuedTo": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+            "credentialsIssuedToVersion": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito:$LATEST"
+          }
+        },
+        "eventTime": "2026-12-12T00:49:46Z",
+        "eventSource": "cognito-idp.amazonaws.com",
+        "eventName": "DeleteUserPoolClientSecret",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-30>",
+        "userAgent": "Boto3/1.42.97 md/Botocore#1.42.97 ua/2.1 os/linux#5.10.255-273-275.1133.amzn2.x86_64.microvm md/arch#x86_64 lang/python#3.13.18 md/pyimpl#CPython exec-env/AWS_Lambda_python3.13 m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.97",
+        "requestParameters": {
+          "userPoolId": "us-east-1_kTa1OU1E4",
+          "clientId": "1fgu7q4qslnoqs44th3p8uvash",
+          "clientSecretId": "1fgu7q4qslnoqs44th3p8uvash--1797035859809"
+        },
+        "responseElements": null,
+        "requestID": "d8bece55-fb05-458e-8ca7-1c959cabbf6a",
+        "eventID": "d8613e97-049e-4bd0-8cba-c86b7d3bf417",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cognito-idp.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Plataforma del Lab: StopInstances",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ24OFVNF4C6:exec4199500",
+          "arn": "arn:aws:sts::693764518517:assumed-role/vocareum/exec4199500",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ24OFVNF4C6",
+              "arn": "arn:aws:iam::693764518517:role/vocareum",
+              "accountId": "693764518517",
+              "userName": "vocareum"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T02:43:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T02:43:51Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "StopInstances",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-64>",
+        "userAgent": "aws-sdk-php/3.376.1 ua/2.1 OS/Linux#6.18.65-130.183.amzn2023.aarch64 lang/php#8.5.13 m/P,e,N GuzzleHttp/7",
+        "requestParameters": {
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0d6dfcf5da9d86256"
+              },
+              {
+                "instanceId": "i-08ede528e771c1080"
+              }
+            ]
+          },
+          "force": false,
+          "skipOsShutdown": false
+        },
+        "responseElements": {
+          "requestId": "129f9a59-08b6-4adc-8aa8-6e398d8e2062",
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0d6dfcf5da9d86256",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              },
+              {
+                "instanceId": "i-08ede528e771c1080",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              }
+            ]
+          }
+        },
+        "requestID": "129f9a59-08b6-4adc-8aa8-6e398d8e2062",
+        "eventID": "91516e92-ca5d-4987-908d-7999809ddf59",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-08ede528e771c1080"
+          },
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-0d6dfcf5da9d86256"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Destrucción del stack finlogix",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T02:45:40Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T03:31:49Z",
+        "eventSource": "cloudformation.amazonaws.com",
+        "eventName": "DeleteStack",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/n,AN,Z,E,b cfg/retry-mode#standard md/installer#source sid/3486f9296fd1 md/prompt#off md/command#cloudformation.delete-stack",
+        "requestParameters": {
+          "stackName": "finlogix"
+        },
+        "responseElements": null,
+        "requestID": "518c85b4-a4ad-4bbc-bd01-837d553b0961",
+        "eventID": "178e9dce-7f6e-4f22-a106-44a1772adae5",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cloudformation.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Destrucción del stack finlogix",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T02:45:40Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T03:34:52Z",
+        "eventSource": "cloudformation.amazonaws.com",
+        "eventName": "DeleteStack",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,AN,n,Z,E cfg/retry-mode#standard md/installer#source sid/3486f9296fd1 md/prompt#off md/command#cloudformation.delete-stack",
+        "requestParameters": {
+          "stackName": "finlogix"
+        },
+        "responseElements": null,
+        "requestID": "7692a518-3363-4901-9151-2b8849863495",
+        "eventID": "c37dca99-98fe-44f4-8d9e-4b94876eb05e",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cloudformation.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Recreación del stack finlogix: change set",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T12:46:57Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T13:06:47Z",
+        "eventSource": "cloudformation.amazonaws.com",
+        "eventName": "CreateChangeSet",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-80>",
+        "userAgent": "aws-cli/2.42.5 md/awscrt#0.38.1 ua/2.1 os/linux#7.0.0-1020-azure md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/g,E,Z,b cfg/retry-mode#standard app/finlogix-pipeline md/installer#exe sid/c928c079fcde md/distrib#ubuntu.26 md/prompt#off md/command#cloudformation.deploy",
+        "requestParameters": {
+          "stackName": "finlogix",
+          "parameters": [
+            {
+              "parameterKey": "CertificadoArn"
+            },
+            {
+              "parameterKey": "ImagenBackend"
+            },
+            {
+              "parameterKey": "ImagenFrontend"
+            },
+            {
+              "parameterKey": "CodigoRotacionS3Key"
+            }
+          ],
+          "capabilities": [
+            "CAPABILITY_IAM"
+          ],
+          "changeSetName": "awscli-cloudformation-package-deploy-1797080807",
+          "description": "Created by AWS CLI at 2026-12-12T13:06:47.371123 UTC"
+        },
+        "responseElements": {
+          "id": "arn:aws:cloudformation:us-east-1:693764518517:changeSet/awscli-cloudformation-package-deploy-1797080807/36d7b32b-4cd0-44da-be0b-f361cf2f2663"
+        },
+        "requestID": "63368098-0d03-48b8-9669-d224cb55c947",
+        "eventID": "34e91ad7-f38f-4197-afcc-6ed8069371bb",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cloudformation.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Recreación del stack finlogix: ejecución",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T12:46:57Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T13:06:58Z",
+        "eventSource": "cloudformation.amazonaws.com",
+        "eventName": "ExecuteChangeSet",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-80>",
+        "userAgent": "aws-cli/2.42.5 md/awscrt#0.38.1 ua/2.1 os/linux#7.0.0-1020-azure md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/g,E,Z,b cfg/retry-mode#standard app/finlogix-pipeline md/installer#exe sid/c928c079fcde md/distrib#ubuntu.26 md/prompt#off md/command#cloudformation.deploy",
+        "requestParameters": {
+          "changeSetName": "arn:aws:cloudformation:us-east-1:693764518517:changeSet/awscli-cloudformation-package-deploy-1797080807/36d7b32b-4cd0-44da-be0b-f361cf2f2663",
+          "stackName": "finlogix"
+        },
+        "responseElements": null,
+        "requestID": "42bc87bc-22b7-45ba-ad4c-f21e909e9730",
+        "eventID": "b3d961a4-40d0-4555-904b-11bc17a42b9d",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cloudformation.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Recreación del stack finlogix: creación de la VPC",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T12:46:57Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "invokedBy": "cloudformation.amazonaws.com"
+        },
+        "eventTime": "2026-12-12T13:07:03Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "CreateVpc",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "cloudformation.amazonaws.com",
+        "userAgent": "cloudformation.amazonaws.com",
+        "requestParameters": {
+          "cidrBlock": "10.20.0.0/16",
+          "instanceTenancy": "default",
+          "tagSpecificationSet": {
+            "items": [
+              {
+                "resourceType": "vpc",
+                "tags": [
+                  {
+                    "key": "aws:cloudformation:stack-name",
+                    "value": "finlogix"
+                  },
+                  {
+                    "key": "aws:cloudformation:logical-id",
+                    "value": "Vpc"
+                  },
+                  {
+                    "key": "aws:cloudformation:stack-id",
+                    "value": "arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/e3303fa0-f62c-11f1-b2fc-0affe81d4aef"
+                  },
+                  {
+                    "key": "Name",
+                    "value": "finlogix-vpc"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "responseElements": {
+          "requestId": "71667870-8a40-449e-bc57-3d50f1c1be49",
+          "vpc": {
+            "vpcId": "vpc-035f77e89ea7f64b3",
+            "state": "pending",
+            "ownerId": "693764518517",
+            "cidrBlock": "10.20.0.0/16",
+            "cidrBlockAssociationSet": {
+              "items": [
+                {
+                  "cidrBlock": "10.20.0.0/16",
+                  "associationId": "vpc-cidr-assoc-07a66bd4d5c44058b",
+                  "cidrBlockState": {
+                    "state": "associated"
+                  }
+                }
+              ]
+            },
+            "ipv6CidrBlockAssociationSet": {},
+            "dhcpOptionsId": "dopt-05a81792997360740",
+            "instanceTenancy": "default",
+            "tagSet": {
+              "items": [
+                {
+                  "key": "aws:cloudformation:stack-name",
+                  "value": "finlogix"
+                },
+                {
+                  "key": "aws:cloudformation:logical-id",
+                  "value": "Vpc"
+                },
+                {
+                  "key": "aws:cloudformation:stack-id",
+                  "value": "arn:aws:cloudformation:us-east-1:693764518517:stack/finlogix/e3303fa0-f62c-11f1-b2fc-0affe81d4aef"
+                },
+                {
+                  "key": "Name",
+                  "value": "finlogix-vpc"
+                }
+              ]
+            },
+            "isDefault": false
+          }
+        },
+        "requestID": "71667870-8a40-449e-bc57-3d50f1c1be49",
+        "eventID": "22c777e5-2ccb-441e-8abb-edc7e4fc7fce",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Lectura del secreto por la sesión restringida",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-carga-i-07880b23f0c502b2b",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-07880b23f0c502b2b",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T13:09:14Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T13:09:15Z",
+        "eventSource": "secretsmanager.amazonaws.com",
+        "eventName": "GetSecretValue",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-89>",
+        "userAgent": "aws-cli/2.38.0 md/awscrt#0.37.0 ua/2.1 os/linux#6.18.65-133.195.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython m/b,g,E,Z cfg/retry-mode#standard md/installer#source sid/466e9319fff1 md/distrib#amzn.2023 md/prompt#off md/command#secretsmanager.get-secret-value",
+        "requestParameters": {
+          "secretId": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-7i2WWB"
+        },
+        "responseElements": null,
+        "requestID": "9df0d71e-0f31-48d9-8e4f-04dae4bfe681",
+        "eventID": "7ba7d93b-e57b-4436-a485-73332dfef4fe",
+        "readOnly": true,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::SecretsManager::Secret",
+            "ARN": "arn:aws:secretsmanager:us-east-1:693764518517:secret:finlogix/cognito/app-client-secret-7i2WWB"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "secretsmanager.us-east-1.amazonaws.com",
+          "keyExchange": "x25519"
+        }
+      }
+    },
+    {
+      "clave": "Operador: escalado del ASG a cero antes de una detención",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T12:46:57Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T13:53:11Z",
+        "eventSource": "autoscaling.amazonaws.com",
+        "eventName": "UpdateAutoScalingGroup",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,E,Z,n cfg/retry-mode#standard md/installer#source sid/27dc7382a4d6 md/prompt#off md/command#autoscaling.update-auto-scaling-group",
+        "requestParameters": {
+          "autoScalingGroupName": "finlogix-asg-app",
+          "minSize": 0,
+          "desiredCapacity": 0
+        },
+        "responseElements": null,
+        "additionalEventData": {
+          "GroupId": "bafba014-e58a-4ca8-9c01-ef98e1d60c0e"
+        },
+        "requestID": "648898f0-59da-4abc-9479-3bb8e8d25e0c",
+        "eventID": "7ab3af1d-36d0-4f3a-a179-e8cb8369dbfa",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "autoscaling.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Plataforma del Lab: StopInstances",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ24OFVNF4C6:exec4199500",
+          "arn": "arn:aws:sts::693764518517:assumed-role/vocareum/exec4199500",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ24OFVNF4C6",
+              "arn": "arn:aws:iam::693764518517:role/vocareum",
+              "accountId": "693764518517",
+              "userName": "vocareum"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T13:53:24Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T13:53:26Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "StopInstances",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-91>",
+        "userAgent": "aws-sdk-php/3.376.1 ua/2.1 OS/Linux#6.18.65-133.195.amzn2023.aarch64 lang/php#8.5.13 m/P,e,N GuzzleHttp/7",
+        "requestParameters": {
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0739d7ec51c333ccd"
+              },
+              {
+                "instanceId": "i-07880b23f0c502b2b"
+              }
+            ]
+          },
+          "force": false,
+          "skipOsShutdown": false
+        },
+        "responseElements": {
+          "requestId": "f50a95c9-72c7-45c4-9d66-48acbf332316",
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-07880b23f0c502b2b",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              },
+              {
+                "instanceId": "i-0739d7ec51c333ccd",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              }
+            ]
+          }
+        },
+        "requestID": "f50a95c9-72c7-45c4-9d66-48acbf332316",
+        "eventID": "e7ece520-10a0-4b12-9d9f-1b83383a46eb",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-0739d7ec51c333ccd"
+          },
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-07880b23f0c502b2b"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 2: detención forzada",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T16:21:00Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "StopInstances",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,n,AN,E,Z cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#ec2.stop-instances",
+        "requestParameters": {
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0e107b6de5b3a4d49"
+              }
+            ]
+          },
+          "force": true,
+          "skipOsShutdown": false
+        },
+        "responseElements": {
+          "requestId": "d9a62d72-98fd-4451-b3ca-a43106dd0dbb",
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0e107b6de5b3a4d49",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              }
+            ]
+          }
+        },
+        "requestID": "d9a62d72-98fd-4451-b3ca-a43106dd0dbb",
+        "eventID": "835a460f-e0a2-4937-9e3b-e2a96478a771",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-0e107b6de5b3a4d49"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 2: cambio de target groups entre corridas",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "invokedBy": "cloudformation.amazonaws.com"
+        },
+        "eventTime": "2026-12-12T16:49:11Z",
+        "eventSource": "elasticloadbalancing.amazonaws.com",
+        "eventName": "ModifyTargetGroupAttributes",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "cloudformation.amazonaws.com",
+        "userAgent": "cloudformation.amazonaws.com",
+        "requestParameters": {
+          "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-frontend/e29ccc342c93585f",
+          "attributes": [
+            {
+              "key": "deregistration_delay.timeout_seconds",
+              "value": "15"
+            },
+            {
+              "key": "load_balancing.algorithm.type",
+              "value": "least_outstanding_requests"
+            }
+          ]
+        },
+        "responseElements": {
+          "attributes": [
+            {
+              "key": "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage",
+              "value": "off"
+            },
+            {
+              "key": "deregistration_delay.timeout_seconds",
+              "value": "15"
+            },
+            {
+              "key": "stickiness.type",
+              "value": "lb_cookie"
+            },
+            {
+              "key": "stickiness.lb_cookie.duration_seconds",
+              "value": "86400"
+            },
+            {
+              "key": "slow_start.duration_seconds",
+              "value": "0"
+            },
+            {
+              "key": "stickiness.app_cookie.duration_seconds",
+              "value": "86400"
+            },
+            {
+              "key": "load_balancing.algorithm.type",
+              "value": "least_outstanding_requests"
+            },
+            {
+              "key": "load_balancing.cross_zone.enabled",
+              "value": "use_load_balancer_configuration"
+            },
+            {
+              "key": "target_group_health.dns_failover.minimum_healthy_targets.percentage",
+              "value": "off"
+            },
+            {
+              "key": "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count",
+              "value": "1"
+            },
+            {
+              "key": "stickiness.enabled",
+              "value": "false"
+            },
+            {
+              "key": "target_group_health.dns_failover.minimum_healthy_targets.count",
+              "value": "1"
+            },
+            {
+              "key": "stickiness.app_cookie.cookie_name",
+              "value": ""
+            },
+            {
+              "key": "load_balancing.algorithm.anomaly_mitigation",
+              "value": "off"
+            }
+          ]
+        },
+        "requestID": "3f866935-4a9e-4c3b-955d-c0d102ca2d74",
+        "eventID": "472159c1-7390-4514-bac8-fd772ad77852",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "apiVersion": "2015-12-01",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Prueba 2: cambio de target groups entre corridas",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "invokedBy": "cloudformation.amazonaws.com"
+        },
+        "eventTime": "2026-12-12T16:49:11Z",
+        "eventSource": "elasticloadbalancing.amazonaws.com",
+        "eventName": "ModifyTargetGroupAttributes",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "cloudformation.amazonaws.com",
+        "userAgent": "cloudformation.amazonaws.com",
+        "requestParameters": {
+          "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:targetgroup/finlogix-tg-backend/8da587322ed67686",
+          "attributes": [
+            {
+              "key": "deregistration_delay.timeout_seconds",
+              "value": "15"
+            },
+            {
+              "key": "load_balancing.algorithm.type",
+              "value": "least_outstanding_requests"
+            }
+          ]
+        },
+        "responseElements": {
+          "attributes": [
+            {
+              "key": "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage",
+              "value": "off"
+            },
+            {
+              "key": "deregistration_delay.timeout_seconds",
+              "value": "15"
+            },
+            {
+              "key": "stickiness.type",
+              "value": "lb_cookie"
+            },
+            {
+              "key": "stickiness.lb_cookie.duration_seconds",
+              "value": "86400"
+            },
+            {
+              "key": "slow_start.duration_seconds",
+              "value": "0"
+            },
+            {
+              "key": "stickiness.app_cookie.duration_seconds",
+              "value": "86400"
+            },
+            {
+              "key": "load_balancing.algorithm.type",
+              "value": "least_outstanding_requests"
+            },
+            {
+              "key": "load_balancing.cross_zone.enabled",
+              "value": "use_load_balancer_configuration"
+            },
+            {
+              "key": "target_group_health.dns_failover.minimum_healthy_targets.percentage",
+              "value": "off"
+            },
+            {
+              "key": "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count",
+              "value": "1"
+            },
+            {
+              "key": "stickiness.enabled",
+              "value": "false"
+            },
+            {
+              "key": "target_group_health.dns_failover.minimum_healthy_targets.count",
+              "value": "1"
+            },
+            {
+              "key": "stickiness.app_cookie.cookie_name",
+              "value": ""
+            },
+            {
+              "key": "load_balancing.algorithm.anomaly_mitigation",
+              "value": "off"
+            }
+          ]
+        },
+        "requestID": "480c41e8-9573-47e4-a190-bfd897d2376f",
+        "eventID": "898d2732-5946-41e0-815b-633fbe375ebf",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "apiVersion": "2015-12-01",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Prueba 2: detención forzada",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T16:55:37Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "StopInstances",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/Z,E,AN,b,n cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#ec2.stop-instances",
+        "requestParameters": {
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0ef9974aa26587fe9"
+              }
+            ]
+          },
+          "force": true,
+          "skipOsShutdown": false
+        },
+        "responseElements": {
+          "requestId": "67e2149b-3e16-4574-b57a-edcad0819eef",
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-0ef9974aa26587fe9",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              }
+            ]
+          }
+        },
+        "requestID": "67e2149b-3e16-4574-b57a-edcad0819eef",
+        "eventID": "9b7f78a0-2178-4d64-ae0b-6f5c5bb0a378",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-0ef9974aa26587fe9"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: borrado de bucket denegado (instance profile)",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:i-0f96346784f039acb",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T17:34:37Z",
+              "mfaAuthenticated": "false"
+            },
+            "ec2RoleDelivery": "2.0"
+          },
+          "inScopeOf": {
+            "issuerType": "AWS::EC2::Instance",
+            "credentialsIssuedTo": "arn:aws:ec2:us-east-1:693764518517:instance/i-0f96346784f039acb"
+          }
+        },
+        "eventTime": "2026-12-12T17:51:54Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "DeleteBucket",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-104>",
+        "userAgent": "[aws-cli/2.38.0 md/awscrt#0.37.0 ua/2.1 os/linux#6.18.65-133.195.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython m/Z,b,E,0 cfg/retry-mode#standard md/installer#source sid/bf0d59e9c965 md/distrib#amzn.2023 md/prompt#off md/command#s3api.delete-bucket]",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User: arn:aws:sts::693764518517:assumed-role/LabRole/i-0f96346784f039acb is not authorized to perform: s3:DeleteBucket on resource: \"arn:aws:s3:::finlogix-artefactos-693764518517\" with an explicit deny in a resource-based policy",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com"
+        },
+        "responseElements": null,
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "bytesTransferredIn": 0,
+          "startTime": 1797097914918,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797097914956,
+          "x-amz-id-2": "VWRjQy1xjFQ96cCzWDcOXxh1utF7/Qawak2mD7n/X56j0M2/23DWDc623kKaO06qiMZgV8h3fBb8Qsf39oQPyihR0B3r3TLQ",
+          "httpStatusCode": 403,
+          "bytesTransferredOut": 478
+        },
+        "requestID": "Q8XN8WCPF6TH2MXN",
+        "eventID": "e3050988-0598-49ff-977a-3010b998cbc6",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "x25519"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: borrado de bucket denegado (sesión restringida)",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ23KV2CEO76:finlogix-carga-i-0f96346784f039acb",
+          "arn": "arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ23KV2CEO76",
+              "arn": "arn:aws:iam::693764518517:role/LabRole",
+              "accountId": "693764518517",
+              "userName": "LabRole"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T17:52:00Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:52:02Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "DeleteBucket",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-104>",
+        "userAgent": "[aws-cli/2.38.0 md/awscrt#0.37.0 ua/2.1 os/linux#6.18.65-133.195.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython m/g,b,Z,E cfg/retry-mode#standard md/installer#source sid/bf0d59e9c965 md/distrib#amzn.2023 md/prompt#off md/command#s3api.delete-bucket]",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User: arn:aws:sts::693764518517:assumed-role/LabRole/finlogix-carga-i-0f96346784f039acb is not authorized to perform: s3:DeleteBucket on resource: \"arn:aws:s3:::finlogix-artefactos-693764518517\" with an explicit deny in a resource-based policy",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com"
+        },
+        "responseElements": null,
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "bytesTransferredIn": 0,
+          "startTime": 1797097922928,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797097922965,
+          "x-amz-id-2": "j4KqLO8g/bDqA4GG+ebg1m6098wX6Wwq6Ru5fmjL3Oulfm7+qAESZ66LqvyZL7wDRkhQuXuV24o=",
+          "httpStatusCode": 403,
+          "bytesTransferredOut": 473
+        },
+        "requestID": "0W0S7AAGAZX7N5EA",
+        "eventID": "86adc0ea-1c38-4681-b1ea-004fe4e9dd77",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "x25519"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: restauración en pruebas/restauracion/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:34Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "[aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/n,b,Z,W,E,AN cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#s3api.put-object]",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "key": "pruebas/restauracion/registro.txt"
+        },
+        "responseElements": {
+          "x-amz-server-side-encryption": "AES256",
+          "x-amz-version-id": "fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3"
+        },
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "objectSize": 94,
+          "bytesTransferredIn": 144,
+          "SSEApplied": "Default_SSE_S3",
+          "startTime": 1797098074004,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797098074224,
+          "x-amz-id-2": "s3cJHFQlQZVjmAGx8sHz12Hx3XoCWBkME48Xj//6jewxqjqII8vuSU68Lf2MRKmb9osxZv0BuiA=",
+          "turnAroundTime": 13,
+          "httpStatusCode": 200,
+          "bytesTransferredOut": 0
+        },
+        "requestID": "43ZXG0C2Y56TQ69P",
+        "eventID": "a0e223cf-9a3b-4a0f-bd09-2b827f609476",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: restauración en pruebas/restauracion/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:35Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "[aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,AN,n,Z,W,E cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#s3api.put-object]",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "key": "pruebas/restauracion/registro.txt"
+        },
+        "responseElements": {
+          "x-amz-server-side-encryption": "AES256",
+          "x-amz-version-id": "9tXBsFxs80jBM18GlhljLWyYXOZSBnxE"
+        },
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "objectSize": 43,
+          "bytesTransferredIn": 93,
+          "SSEApplied": "Default_SSE_S3",
+          "startTime": 1797098075207,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797098075390,
+          "x-amz-id-2": "cEA8zXXPkYLeOTnnoTRXc3Xz/HSDpuDgQ2MtQY3bnzdM52pCzwGB/2ONmPhkN181imrQA7HX5kHeCxlh5IaI+Jp4+O/7D27t",
+          "turnAroundTime": 13,
+          "httpStatusCode": 200,
+          "bytesTransferredOut": 0
+        },
+        "requestID": "VEGK376J6QYQFNMR",
+        "eventID": "1eba2a93-bc58-4c37-935f-42a69b9d3cc7",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: restauración en pruebas/restauracion/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:36Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "DeleteObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "[aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,Z,AN,E,n cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#s3api.delete-object]",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "key": "pruebas/restauracion/registro.txt"
+        },
+        "responseElements": {
+          "x-amz-delete-marker": "true",
+          "x-amz-version-id": "wIcmOi4yEh_CDq7pn0ZayxwBAmGKOAmL"
+        },
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "bytesTransferredIn": 0,
+          "startTime": 1797098076375,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797098076418,
+          "x-amz-id-2": "IBGOYwuieRQ1CFYOdFW9HlC9V52WBYv01IkthFvVoj1HcMgbE3rQ3yOKfNWZ8/ebBGF7FE1Gin7yIbyohDowV95fnFKoAAal",
+          "httpStatusCode": 204,
+          "bytesTransferredOut": 0
+        },
+        "requestID": "DK539YYM02928BYM",
+        "eventID": "e1062934-6bfc-40c0-ae1c-b5108d8c1eea",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: restauración en pruebas/restauracion/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:37Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "[aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/b,Z,AN,E,n cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#s3api.get-object]",
+        "errorCode": "NoSuchKey",
+        "errorMessage": "The specified key does not exist.",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "key": "pruebas/restauracion/registro.txt"
+        },
+        "responseElements": null,
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "objectSize": 0,
+          "bytesTransferredIn": 0,
+          "startTime": 1797098077315,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797098077341,
+          "x-amz-id-2": "1JEY9KejKm0WfXK2FnO4Nfjq2L6GMcCW3B2ALcn3dDQxyRD7ImRg/DFjC1JcMjkAOkaaUIbKzKd1mRrs1ThdvehDdEM50+jU",
+          "httpStatusCode": 404,
+          "bytesTransferredOut": 324
+        },
+        "requestID": "K3CS8YHXDHYJMJAT",
+        "eventID": "d1126e3a-65f8-4211-a5f3-90c905117dae",
+        "readOnly": true,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: restauración en pruebas/restauracion/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:39Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "CopyObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "[aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/Z,AN,n,b,E cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#s3api.copy-object]",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "x-amz-copy-source": "finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt?versionId=fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3",
+          "key": "pruebas/restauracion/registro.txt"
+        },
+        "responseElements": {
+          "x-amz-copy-source-version-id": "fCp0TeYq1QICAMQ9YurQUqAQzKw8bIw3",
+          "x-amz-server-side-encryption": "AES256",
+          "x-amz-version-id": "iEY9PWUKypeVbX.WwfW_tdB_RcIjNBYC"
+        },
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "objectSize": 94,
+          "bytesTransferredIn": 0,
+          "SSEApplied": "Default_SSE_S3",
+          "startTime": 1797098079317,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797098079378,
+          "x-amz-id-2": "NzPL+CQC8GRGIlvmeRu7rvIIgZSsMZsgAdPwnyaHpIqMDueGtQapG9VdFEuSiQD92K3yZOcCjcwWI9iuMXrzbRrgb/tWPrHL",
+          "turnAroundTime": 43,
+          "httpStatusCode": 200,
+          "bytesTransferredOut": 315
+        },
+        "requestID": "T725A6R8BA8H01VY",
+        "eventID": "4900cfa3-d544-43b0-8a80-b93419a62296",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: restauración en pruebas/restauracion/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:40Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "[aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/AN,Z,b,n,E cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#s3api.get-object]",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "key": "pruebas/restauracion/registro.txt"
+        },
+        "responseElements": null,
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_CHACHA20_POLY1305_SHA256",
+          "objectSize": 94,
+          "bytesTransferredIn": 0,
+          "startTime": 1797098080390,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797098080415,
+          "x-amz-id-2": "2ivmyhv+xsQ7aJ16j6rOsr+p0oZqht1lBsWTKOsvbPv4BoC0huQ9ZwJhXI5HyZKcPUFiBFWgDzUJ/y1zSmr8aQiNhxYJHRz8",
+          "turnAroundTime": 25,
+          "httpStatusCode": 200,
+          "bytesTransferredOut": 94
+        },
+        "requestID": "C8GYW8MQZ50D6P8A",
+        "eventID": "d1eb0ee8-8dcd-43d5-b5aa-6b41ddf3d97e",
+        "readOnly": true,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/pruebas/restauracion/registro.txt"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_CHACHA20_POLY1305_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: CreateRole denegado",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:43Z",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "CreateRole",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/Z,b,AN,E,n cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#iam.create-role",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: iam:CreateRole on resource: arn:aws:iam::693764518517:role/finlogix-prueba-imposibilidad because no identity-based policy allows the iam:CreateRole action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/eibjx2skhg7epzico39cju97k for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: eibjx2skhg7epzico39cju97k",
+        "requestParameters": null,
+        "responseElements": null,
+        "requestID": "cf225b6c-a671-4ca7-a55c-60c2307c81b0",
+        "eventID": "d37f8cff-f09d-45f4-ba50-244be2816706",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "iam.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: CreateVirtualMFADevice denegado",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:46Z",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "CreateVirtualMFADevice",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/Z,E,n,b,AN cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#iam.create-virtual-mfa-device",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: iam:CreateVirtualMFADevice on resource: arn:aws:iam::693764518517:mfa/finlogix-prueba-mfa because no identity-based policy allows the iam:CreateVirtualMFADevice action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/7sw0r37rgydvmyolok7m2ueio for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 7sw0r37rgydvmyolok7m2ueio",
+        "requestParameters": null,
+        "responseElements": null,
+        "requestID": "f875871b-6880-4faa-a7f4-7b4bacd28424",
+        "eventID": "d97969a3-90d9-4ade-a282-47cbf1762a68",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "iam.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: StartInstanceRefresh denegado",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:47Z",
+        "eventSource": "autoscaling.amazonaws.com",
+        "eventName": "StartInstanceRefresh",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/n,AN,E,Z,b cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#autoscaling.start-instance-refresh",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: autoscaling:StartInstanceRefresh on resource: arn:aws:autoscaling:us-east-1:693764518517:autoScalingGroup:bafba014-e58a-4ca8-9c01-ef98e1d60c0e:autoScalingGroupName/finlogix-asg-app with an explicit deny in a service control policy: arn:aws:organizations::148218674121:policy/o-q117dr5lql/service_control_policy/p-8ltauivx",
+        "requestParameters": null,
+        "responseElements": null,
+        "requestID": "1e4336be-9e7e-401a-880c-531adb255b67",
+        "eventID": "575024b1-5503-450a-9615-fe5096d6c437",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "autoscaling.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Prueba 3: DescribeVpcs en sa-east-1 denegado",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T16:10:50Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T17:54:50Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "DescribeVpcs",
+        "awsRegion": "sa-east-1",
+        "sourceIPAddress": "<ip-operador>",
+        "userAgent": "aws-cli/2.43.1 md/awscrt#0.38.1 ua/2.1 os/macos#27.2.0 md/arch#arm64 lang/python#3.15.2 md/pyimpl#CPython m/n,Z,b,AN,E,C cfg/retry-mode#standard md/installer#source sid/8480d2e7f3c4 md/prompt#off md/command#ec2.describe-vpcs",
+        "errorCode": "Client.UnauthorizedOperation",
+        "errorMessage": "You are not authorized to perform this operation. User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: ec2:DescribeVpcs because no identity-based policy allows the ec2:DescribeVpcs action. Go to https://sa-east-1.console.aws.amazon.com/iam/home?region=sa-east-1#/authorization-details/93en79bauws3isnfr33k6zqpp for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 93en79bauws3isnfr33k6zqpp",
+        "requestParameters": {
+          "vpcSet": {},
+          "filterSet": {}
+        },
+        "responseElements": null,
+        "requestID": "41279fb4-197d-414c-a6c1-63b8f57c0919",
+        "eventID": "1db8f436-d606-424a-93fb-96b8b748006b",
+        "readOnly": true,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "ec2.sa-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Plataforma del Lab: StopInstances",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ24OFVNF4C6:exec4199500",
+          "arn": "arn:aws:sts::693764518517:assumed-role/vocareum/exec4199500",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ24OFVNF4C6",
+              "arn": "arn:aws:iam::693764518517:role/vocareum",
+              "accountId": "693764518517",
+              "userName": "vocareum"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T20:11:03Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-12T20:11:05Z",
+        "eventSource": "ec2.amazonaws.com",
+        "eventName": "StopInstances",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-75>",
+        "userAgent": "aws-sdk-php/3.376.1 ua/2.1 OS/Linux#6.1.189-236.400.amzn2023.x86_64 lang/php#8.4.27 m/P,e,N GuzzleHttp/7",
+        "requestParameters": {
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-020fbb442e8fcf94d"
+              },
+              {
+                "instanceId": "i-0f96346784f039acb"
+              }
+            ]
+          },
+          "force": false,
+          "skipOsShutdown": false
+        },
+        "responseElements": {
+          "requestId": "dc2d35b5-60b4-4bc5-9e31-110cc50f3402",
+          "instancesSet": {
+            "items": [
+              {
+                "instanceId": "i-020fbb442e8fcf94d",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              },
+              {
+                "instanceId": "i-0f96346784f039acb",
+                "currentState": {
+                  "code": 64,
+                  "name": "stopping"
+                },
+                "previousState": {
+                  "code": 16,
+                  "name": "running"
+                }
+              }
+            ]
+          }
+        },
+        "requestID": "dc2d35b5-60b4-4bc5-9e31-110cc50f3402",
+        "eventID": "ee6c336e-29a5-4a86-825b-dea0abd59073",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-0f96346784f039acb"
+          },
+          {
+            "accountId": "693764518517",
+            "type": "AWS::EC2::Instance",
+            "ARN": "arn:aws:ec2:us-east-1:693764518517:instance/i-020fbb442e8fcf94d"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Arranque fallido con la sesión del Lab cerrada",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "693764518517:aws:ec2-infrastructure:i-0ce17b9af40f624a8",
+          "arn": "arn:aws:sts::693764518517:assumed-role/aws:ec2-infrastructure/i-0ce17b9af40f624a8",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "693764518517:aws:ec2-infrastructure",
+              "arn": "arn:aws:iam::693764518517:role/aws:ec2-infrastructure",
+              "accountId": "693764518517",
+              "userName": "aws:ec2-infrastructure"
+            },
+            "attributes": {
+              "creationDate": "2026-12-12T20:12:58Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "invokedBy": "AWS Internal",
+          "inScopeOf": {
+            "issuerType": "AWS::EC2::Instance",
+            "credentialsIssuedTo": "arn:aws:ec2:us-east-1:693764518517:instance/i-0ce17b9af40f624a8"
+          }
+        },
+        "eventTime": "2026-12-12T20:13:00Z",
+        "eventSource": "kms.amazonaws.com",
+        "eventName": "Decrypt",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "AWS Internal",
+        "userAgent": "AWS Internal",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User: arn:aws:sts::693764518517:assumed-role/aws:ec2-infrastructure/i-0ce17b9af40f624a8 is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:693764518517:key/9a70d7b8-2cb8-4675-9d1c-a2f9546c6e3e because no resource-based policy allows the kms:Decrypt action",
+        "requestParameters": null,
+        "responseElements": null,
+        "requestID": "ab6da151-69e8-41a8-a009-e90d6765762e",
+        "eventID": "33101ecb-3a2f-33e4-b9db-0d2830bc843f",
+        "readOnly": true,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "sharedEventID": "970f00c4-095d-4bab-a7cd-825bb876af63",
+        "vpcEndpointId": "AWS Internal",
+        "vpcEndpointAccountId": "AWS Internal",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Despliegue del pipeline (HSTS): ejecución",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-13T01:31:36Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-13T01:50:41Z",
+        "eventSource": "cloudformation.amazonaws.com",
+        "eventName": "ExecuteChangeSet",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-133>",
+        "userAgent": "aws-cli/2.42.5 md/awscrt#0.38.1 ua/2.1 os/linux#7.0.0-1020-azure md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython m/g,E,Z,b cfg/retry-mode#standard app/finlogix-pipeline md/installer#exe sid/6657315e3cbc md/distrib#ubuntu.26 md/prompt#off md/command#cloudformation.deploy",
+        "requestParameters": {
+          "stackName": "finlogix",
+          "changeSetName": "arn:aws:cloudformation:us-east-1:693764518517:changeSet/awscli-cloudformation-package-deploy-1797126624/17ff8737-9409-437b-b935-927e8dfb17b5"
+        },
+        "responseElements": null,
+        "requestID": "e58560a4-9b4a-462b-b769-5e769b99837d",
+        "eventID": "39296c3a-e154-445e-81f8-1fa82ed047f8",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "cloudformation.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "clave": "Despliegue del pipeline (HSTS): atributo del listener",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-13T01:31:36Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "invokedBy": "cloudformation.amazonaws.com"
+        },
+        "eventTime": "2026-12-13T01:50:46Z",
+        "eventSource": "elasticloadbalancing.amazonaws.com",
+        "eventName": "ModifyListenerAttributes",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "cloudformation.amazonaws.com",
+        "userAgent": "cloudformation.amazonaws.com",
+        "requestParameters": {
+          "listenerArn": "arn:aws:elasticloadbalancing:us-east-1:693764518517:listener/app/finlogix-alb/ae4514b3c2716980/45d4efffb04c2a3d",
+          "attributes": [
+            {
+              "key": "routing.http.response.strict_transport_security.header_value",
+              "value": "max-age=86400"
+            }
+          ]
+        },
+        "responseElements": {
+          "attributes": [
+            {
+              "key": "routing.http.response.strict_transport_security.header_value",
+              "value": "max-age=86400"
+            },
+            {
+              "key": "routing.http.request.x_amzn_mtls_clientcert_subject.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.access_control_allow_credentials.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.access_control_expose_headers.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_mtls_clientcert_serial_number.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_mtls_clientcert_issuer.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_mtls_clientcert.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.x_content_type_options.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.content_security_policy.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.access_control_allow_methods.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.x_frame_options.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_mtls_clientcert_leaf.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_mtls_clientcert_validity.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_tls_cipher_suite.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.access_control_allow_origin.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.request.x_amzn_tls_version.header_name",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.server.enabled",
+              "value": "true"
+            },
+            {
+              "key": "routing.http.response.access_control_max_age.header_value",
+              "value": ""
+            },
+            {
+              "key": "routing.http.response.access_control_allow_headers.header_value",
+              "value": ""
+            }
+          ]
+        },
+        "requestID": "84013e8e-1bf9-47ba-b7f5-9920360272bc",
+        "eventID": "8cccc78b-8e00-4210-bee2-b0daf9c4e15d",
+        "readOnly": false,
+        "eventType": "AwsApiCall",
+        "apiVersion": "2015-12-01",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Despliegue del pipeline (HSTS): código con el SHA",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-13T01:31:36Z",
+              "mfaAuthenticated": "false"
+            }
+          },
+          "invokedBy": "cloudformation.amazonaws.com"
+        },
+        "eventTime": "2026-12-13T01:50:47Z",
+        "eventSource": "lambda.amazonaws.com",
+        "eventName": "UpdateFunctionCode20150331v2",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "cloudformation.amazonaws.com",
+        "userAgent": "cloudformation.amazonaws.com",
+        "requestParameters": {
+          "functionName": "finlogix-rotacion-cognito",
+          "s3Bucket": "finlogix-codigo-693764518517",
+          "s3Key": "lambda/rotacion-cognito/43471aa43220228bbf75cdbde71b449e11d5fba0.zip",
+          "architectures": [
+            "x86_64"
+          ],
+          "publish": false,
+          "dryRun": false
+        },
+        "responseElements": {
+          "functionName": "finlogix-rotacion-cognito",
+          "functionArn": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito",
+          "runtime": "python3.13",
+          "role": "arn:aws:iam::693764518517:role/LabRole",
+          "handler": "rotacion.handler",
+          "codeSize": 6272,
+          "description": "Rota el client secret del app client de Cognito y lo propaga a las instancias.",
+          "timeout": 900,
+          "memorySize": 256,
+          "lastModified": "2026-12-13T01:50:47.000+0000",
+          "codeSha256": "4zHur56bPg6Xhm7bHrsEcWshnICc2Fw4/Sa7s6opVfc=",
+          "version": "$LATEST",
+          "environment": {},
+          "tracingConfig": {
+            "mode": "PassThrough"
+          },
+          "revisionId": "2e883631-90e2-499f-add1-16c9bb3c194b",
+          "state": "Active",
+          "lastUpdateStatus": "InProgress",
+          "lastUpdateStatusReason": "The function is being created.",
+          "lastUpdateStatusReasonCode": "Creating",
+          "packageType": "Zip",
+          "architectures": [
+            "x86_64"
+          ],
+          "ephemeralStorage": {
+            "size": 512
+          },
+          "snapStart": {
+            "applyOn": "None",
+            "optimizationStatus": "Off"
+          },
+          "runtimeVersionConfig": {
+            "runtimeVersionArn": "arn:aws:lambda:us-east-1::runtime:94107394b7943d336b78c01af71e42f453f8186ba74ab877f115e1908ea07783"
+          },
+          "loggingConfig": {
+            "logFormat": "Text",
+            "logGroup": "/aws/lambda/finlogix-rotacion-cognito"
+          }
+        },
+        "requestID": "6cfddff5-b29a-4f3c-8684-3a0f61c37105",
+        "eventID": "c87f614a-85b6-42bd-833d-dfeb61c64faf",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::Lambda::Function",
+            "ARN": "arn:aws:lambda:us-east-1:693764518517:function:finlogix-rotacion-cognito"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": true,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Management"
+      }
+    },
+    {
+      "clave": "Despliegue del pipeline (HSTS): PutObject en deployments/<sha>/",
+      "registro": {
+        "eventVersion": "1.11",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "principalId": "AROA2DB4WOJ2QAKXZLTRD:<usuario-lab>",
+          "arn": "arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab>",
+          "accountId": "693764518517",
+          "accessKeyId": "<access-key-id>",
+          "sessionContext": {
+            "sessionIssuer": {
+              "type": "Role",
+              "principalId": "AROA2DB4WOJ2QAKXZLTRD",
+              "arn": "arn:aws:iam::693764518517:role/voclabs",
+              "accountId": "693764518517",
+              "userName": "voclabs"
+            },
+            "attributes": {
+              "creationDate": "2026-12-13T01:31:36Z",
+              "mfaAuthenticated": "false"
+            }
+          }
+        },
+        "eventTime": "2026-12-13T01:55:16Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "us-east-1",
+        "sourceIPAddress": "<ip-publica-133>",
+        "userAgent": "[aws-cli/2.42.5 md/awscrt#0.38.1 ua/2.1 os/linux#7.0.0-1020-azure md/arch#x86_64 lang/python#3.14.10 md/pyimpl#CPython cfg/retry-mode#standard app/finlogix-pipeline md/installer#exe sid/6657315e3cbc md/distrib#ubuntu.26 md/prompt#off md/command#s3.cp CRTS3NativeClient/1.5.1 platform/unknown m/G,W,Z,E,Ag,b,AY,Ab,Al]",
+        "requestParameters": {
+          "bucketName": "finlogix-artefactos-693764518517",
+          "Host": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "key": "deployments/43471aa43220228bbf75cdbde71b449e11d5fba0/template.yaml"
+        },
+        "responseElements": {
+          "x-amz-server-side-encryption": "AES256",
+          "x-amz-version-id": "Yj_hkGIFLmeQ_6NatDE5ZlsZcjn4e9SV"
+        },
+        "additionalEventData": {
+          "SignatureVersion": "SigV4",
+          "CipherSuite": "TLS_AES_128_GCM_SHA256",
+          "objectSize": 44818,
+          "bytesTransferredIn": 44870,
+          "SSEApplied": "Default_SSE_S3",
+          "startTime": 1797126916326,
+          "AuthenticationMethod": "AuthHeader",
+          "endTime": 1797126916387,
+          "x-amz-id-2": "DjwYCsv7GvxxS8p4JmDcmN/Qfbf4WWTxHXPOybpGDX6jC9XfWFV8CE1BvQwB+XXBaUU16fAIViWa8MWRFg4x0frwi4VyCFYE",
+          "turnAroundTime": 18,
+          "httpStatusCode": 200,
+          "bytesTransferredOut": 0
+        },
+        "requestID": "A3N496W0VZRRGAPG",
+        "eventID": "2bed4f42-62d1-42cb-895a-25916596e8e8",
+        "readOnly": false,
+        "resources": [
+          {
+            "accountId": "693764518517",
+            "type": "AWS::S3::Bucket",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517"
+          },
+          {
+            "type": "AWS::S3::Object",
+            "ARN": "arn:aws:s3:::finlogix-artefactos-693764518517/deployments/43471aa43220228bbf75cdbde71b449e11d5fba0/template.yaml"
+          }
+        ],
+        "eventType": "AwsApiCall",
+        "managementEvent": false,
+        "recipientAccountId": "693764518517",
+        "eventCategory": "Data",
+        "tlsDetails": {
+          "tlsVersion": "TLSv1.3",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "clientProvidedHostHeader": "finlogix-artefactos-693764518517.s3.us-east-1.amazonaws.com",
+          "keyExchange": "X25519MLKEM768"
+        }
+      }
+    }
+  ]
+}

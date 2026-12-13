@@ -1,0 +1,110 @@
+Prueba 4, integridad de los logs de finlogix-trail.
+Ventana completa: 2026-12-11T23:00:00Z a 2026-12-13T02:08:08Z (UTC). Ventana de la rotación: 2026-12-12T00:43:00Z a 00:50:00Z.
+La salida --verbose completa está en 01_validate_logs_verbose.txt. Los resúmenes son literales; solo enmascaramos el nombre de sesión del Lab.
+
+El trail es multirregión y cada región tiene su propia cadena de digests. validate-logs recorre una sola
+región por ejecución (la de --region; sin ella, solo us-east-1), por lo que lo ejecutamos por región.
+
+== 1. Ventana completa, ejecución definitiva (2026-12-13T02:30:38Z)
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-east-1 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+Results requested for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z
+Results found for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z:
+
+28/28 digest files valid
+593/593 log files valid
+código de salida: 0
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-west-2 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+Results requested for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z
+Results found for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z:
+
+28/28 digest files valid
+120/120 log files valid
+código de salida: 0
+
+== 2. Ventana de la rotación, ejecución definitiva (2026-12-13T02:30:38Z)
+
+El digest es horario: la CLI valida completo el digest que contiene la ventana (00:21:59Z a 01:21:59Z), con todos sus logs.
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region us-east-1 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-12T00:43:00Z and 2026-12-12T00:50:00Z
+
+Results requested for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z
+Results found for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z:
+
+1/1 digest files valid
+47/47 log files valid
+código de salida: 0
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region us-west-2 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-12T00:43:00Z and 2026-12-12T00:50:00Z
+
+Results requested for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z
+Results found for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z:
+
+1/1 digest files valid
+4/4 log files valid
+código de salida: 0
+
+== 3. Retraso de entrega de los digests
+
+Primera ejecución (2026-12-13T02:10:58Z), con la misma hora de fin. El digest más reciente terminaba a las 01:21:59Z
+(entregado a las 01:30Z), así que los logs entregados entre esa hora y las 2026-12-13T02:08:08Z no estaban
+cubiertos. Ese tramo incluye el despliegue de HSTS (cerca de las 01:50Z). Repetimos la validación cuando
+CloudTrail entregó el digest que termina a las 02:21:59Z (sección 1).
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-east-1 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+Results requested for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z
+Results found for 2026-12-11T23:00:00Z to 2026-12-13T01:21:59Z:
+
+27/27 digest files valid
+559/559 log files valid
+código de salida: 0
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-west-2 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+Results requested for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z
+Results found for 2026-12-11T23:00:00Z to 2026-12-13T01:21:59Z:
+
+27/27 digest files valid
+114/114 log files valid
+código de salida: 0
+
+== 4. Regiones sin validación de firma
+
+En las demás regiones con logs el Lab deniega las llamadas regionales y validate-logs no puede ejecutarse:
+ap-northeast-1 ap-northeast-2 ap-northeast-3 ap-south-1 ap-southeast-1 ap-southeast-2 ca-central-1 eu-central-1 eu-north-1 eu-west-1 eu-west-2 eu-west-3 sa-east-1 us-east-2 us-west-1 
+
+Ejemplo literal (sa-east-1):
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region sa-east-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+Con --s3-bucket evitamos DescribeTrails, pero las llamadas regionales siguen denegadas (ensayo en sa-east-1):
+
+$ aws cloudtrail list-public-keys --region sa-east-1
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListPublicKeys operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:ListPublicKeys because no identity-based policy allows the cloudtrail:ListPublicKeys action
+
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region sa-east-1 --s3-bucket finlogix-auditoria-693764518517
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetBucketLocation operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: s3:GetBucketLocation on resource: "arn:aws:s3:::finlogix-auditoria-693764518517" with an explicit deny in an identity-based policy
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+
+
+Sin cloudtrail:ListPublicKeys en esas regiones no podemos verificar la firma de sus digests. Como
+complemento, verificacion_hash_regiones.py comprueba el SHA-256 de cada log contra su digest y el
+encadenamiento entre digests; no reemplaza a la verificación de firma. Resultado en 01c_hash_regiones.txt.
+
+Las llamadas denegadas de la primera ejecución y de estos ensayos quedaron registradas en CloudTrail después de
+las 2026-12-13T02:08:08Z, es decir, fuera de la ventana analizada. Las genera esta prueba.

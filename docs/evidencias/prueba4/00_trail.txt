@@ -1,0 +1,77 @@
+Prueba 4, configuración del trail. Ejecutado el 2026-12-13T02:08:08Z (UTC). Solo consultas de lectura.
+Las horas con desfase -03:00 las imprime así la CLI (hora local del operador); equivalen a UTC más 3 horas.
+
+$ aws cloudtrail describe-trails --trail-name-list finlogix-trail --region us-east-1 --output json
+{
+    "trailList": [
+        {
+            "Name": "finlogix-trail",
+            "S3BucketName": "finlogix-auditoria-693764518517",
+            "IncludeGlobalServiceEvents": true,
+            "IsMultiRegionTrail": true,
+            "HomeRegion": "us-east-1",
+            "TrailARN": "arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail",
+            "LogFileValidationEnabled": true,
+            "KmsKeyId": "arn:aws:kms:us-east-1:693764518517:key/9b776f56-2843-4d01-8db1-8e7c6930033f",
+            "HasCustomEventSelectors": true,
+            "HasInsightSelectors": false,
+            "IsOrganizationTrail": false,
+            "RecursiveLogging": true
+        }
+    ]
+}
+
+$ aws cloudtrail get-trail-status --name finlogix-trail --region us-east-1 --output json
+{
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-12T23:07:10.873000-03:00",
+    "StartLoggingTime": "2026-12-06T14:21:59.404000-03:00",
+    "LatestDigestDeliveryTime": "2026-12-12T22:30:24.774000-03:00",
+    "LatestDeliveryAttemptTime": "2026-12-13T02:07:10Z",
+    "LatestNotificationAttemptTime": "",
+    "LatestNotificationAttemptSucceeded": "",
+    "LatestDeliveryAttemptSucceeded": "2026-12-13T02:07:10Z",
+    "TimeLoggingStarted": "2026-12-06T17:21:59Z",
+    "TimeLoggingStopped": ""
+}
+
+$ aws cloudtrail get-event-selectors --trail-name finlogix-trail --region us-east-1 --output json
+{
+    "TrailARN": "arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail",
+    "AdvancedEventSelectors": [
+        {
+            "Name": "Eventos de administracion (lectura y escritura)",
+            "FieldSelectors": [
+                {
+                    "Field": "eventCategory",
+                    "Equals": [
+                        "Management"
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "Eventos de datos S3 - buckets finlogix-artefactos-*",
+            "FieldSelectors": [
+                {
+                    "Field": "eventCategory",
+                    "Equals": [
+                        "Data"
+                    ]
+                },
+                {
+                    "Field": "resources.ARN",
+                    "StartsWith": [
+                        "arn:aws:s3:::finlogix-artefactos-"
+                    ]
+                },
+                {
+                    "Field": "resources.type",
+                    "Equals": [
+                        "AWS::S3::Object"
+                    ]
+                }
+            ]
+        }
+    ]
+}

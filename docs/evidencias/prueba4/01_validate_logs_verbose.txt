@@ -1,0 +1,1052 @@
+Prueba 4, salida --verbose completa de validate-logs. Solo enmascaramos el nombre de sesión del Lab.
+us-east-1 y us-west-2 corresponden a la ejecución definitiva; las demás regiones, a la primera (denegadas).
+
+======== ventana completa, ap-northeast-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ap-northeast-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, ap-northeast-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ap-northeast-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, ap-northeast-3
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ap-northeast-3 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, ap-south-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ap-south-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, ap-southeast-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ap-southeast-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, ap-southeast-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ap-southeast-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, ca-central-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region ca-central-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, eu-central-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region eu-central-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, eu-north-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region eu-north-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, eu-west-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region eu-west-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, eu-west-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region eu-west-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, eu-west-3
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region eu-west-3 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, sa-east-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region sa-east-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, us-east-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-east-1 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/13/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261213T022159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0125Z_RaHP2SdRPPmM0yvr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0130Z_6iwCzSH1j4yBAM2d.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0135Z_9cDLbGNDZc5ixAWi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0135Z_uS7Pe8wk6XGKXBmf.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0140Z_QKO9SoATdjb8qfWG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0140Z_Or9btvgS76D334z4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0140Z_IqJlOxg3XsFLZZbe.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0145Z_Dqg0fzF6J9eyS5gz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0140Z_FCeRYTVtGPl5mqEZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0145Z_T3mDR3OkIwHOgonJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0150Z_tX0VO9YvTRrQaXcV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0145Z_TUYJV3gVjCdkU9bE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0155Z_ZgbvgWMZtem0bQ16.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0155Z_M2TH7EA7qqaoOZaa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0155Z_P9DM4FjOBY61rTpM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0155Z_YaTfG04pIJoFeAdi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0155Z_t2LUOqmmhJkRbtZR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0200Z_4JW7M7Dlrpb5Z4Nb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0200Z_9eL35vQol63s3NOk.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0200Z_93ODsT9wyPItjJOy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0200Z_YE8cobBdWabSbY0T.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0200Z_1aQKuSzWAdaafKMy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0200Z_sQmH288skkQTK1vm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0205Z_zjmFGRzyDlqzteQU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0210Z_kZcY3LGvFM0O4gOY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0210Z_4bHu3sobPQ4IhAwX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0215Z_Jhgc4WsahS3ZQOnY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0215Z_Nlbl3ZdKbCx3zgn3.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0215Z_w88CX1yYZXG9DzEw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0215Z_5MC3EY8pWyLggC2X.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0220Z_wIuHjHYQi8DUCeRr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0215Z_EDLsZpsbZuCYluaF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0220Z_z4tPcssC8P7uwuIT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0220Z_pws239KtOuf0XEg5.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/13/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261213T012159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0020Z_msIwdxjRgzcLjl5W.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0035Z_hyPykCpVlaNnzhaK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0035Z_STnbwOrJYGJHHLpG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0035Z_s8ybaQx8WwAwlsWb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0040Z_QPOD8u1xry4fHZZi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0045Z_vfbiG0DqOv616Zq4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0050Z_4GFryH8FWKsxl8PL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0050Z_ia2bztfDyHfhLbaR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0055Z_JSA2guI3S5SXLrYW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0105Z_5oxCbdsBNn9SID9C.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0105Z_kOsjMCtntSZVdkyY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0105Z_QXxj0QVsMcHCtdgN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0110Z_IQVKnP5xTOdXlfSr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0115Z_owYmkbvnYmWllQD6.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/13/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261213T002159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2320Z_mtMrpT8PXtlBietI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2330Z_N8yxZ7U1e6ZgibPU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2335Z_CN8s6Txd2mTrMZ43.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2335Z_7yrFxhQYnj8GAW2H.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0000Z_VauaLCRg8n4sDd4n.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0000Z_XMWwRRFt1OdkUxR8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0000Z_1M3dfgRoSeNA5Mu0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0005Z_6kLl5RaV2kevLBGb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0005Z_gE61oA4dgPfoUXUw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0010Z_nDEDGLCX719hqNNQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/13/693764518517_CloudTrail_us-east-1_20261213T0015Z_m6ovMqJlHBKJK4VY.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T232159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2225Z_2Mcg1X49nKIBPIx5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2225Z_SRXezJbLKMkNP4j9.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2225Z_HYwLW6jJdtelzCHy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2225Z_Kk5JeEOnFW5odiWR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2235Z_CmDpXK71v74uwtDH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2235Z_RnyD12lfA05hXv1P.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2235Z_h10zbTZto8F36Hpj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2240Z_nkVqNuYwkG0DJcrp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2240Z_ezDhssAshfzLeNTl.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2245Z_rzG7EGOISKfpov7f.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2250Z_qVshOTLwcXATu2jv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2250Z_SFS9dCCCcWqv9FuB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2255Z_jBE5OjL7VZYiV9qD.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2255Z_QBN2HtYTi7ROuMbN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2300Z_jPyagkzX1qzgGCkc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2305Z_LfJZEycFxtFk0YOj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2315Z_zElgBCzpRgPR70ri.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T222159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2120Z_eysmKjvMkBcqY9If.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2120Z_cCA84lgbX7tDig6X.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2120Z_g7bpwEjT2ZqRFBGn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2125Z_TCJPGPe4UE0pCGKL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2135Z_WUafhBKXsNtpgQyJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2135Z_f9ZAdfHr8zpvBifz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2140Z_wQqcrJMkWIifk8HJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2145Z_o1NKHIKfRI53DfiO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2145Z_WSbdTOqaTsEpfMHw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2155Z_hpit7ywtKJhwDxXg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2155Z_4gsi6bCUzzLcA76R.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2155Z_Oyk8YvzAXs1D9Nbd.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2200Z_TIsYaqQXBYJpbxDo.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2205Z_4OcrjlXXAn4VJOQg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2220Z_blc5VLSVAqOwhXhD.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2220Z_yYnghRXoLsRHupao.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2220Z_nWrbfmgZoiB6LM1Q.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T212159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2025Z_572YJ0e0Ieg1akse.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2020Z_DZ75aWc78Cd9AkWt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2025Z_ZERCityteAsmebRH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2025Z_WMXXE5jb6jPPgJov.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2025Z_xG1DNx99eew5LQCv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2035Z_8n3PYFnXzmKC3wgA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2035Z_bnGyOt1jOij6lOjF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2035Z_nRzSJnpp2hj1DDOS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2040Z_mI26sp1K48Ah6puw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2050Z_vrP9kzM1sk59LLty.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2050Z_8nA6Dba3QFHGS4jv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2055Z_2JkA6B2zu69Df7wn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2055Z_T0oMkc4fbXc1adwv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2100Z_KCgQY4Te1LaIIvHO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2110Z_WEFtJUuo6rhgMMJ2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2110Z_BkjtiagSI84LWhoU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2115Z_OMFjnof0lxGcEbXa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2115Z_LQyYPItr2uE2nSi5.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T202159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1925Z_rnyRShbEOM35ZeST.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1930Z_nZRxl98QnBpdVhxU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1925Z_CDGY2WPzpSYz5tDV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1935Z_4N1o7JLshEwbLmlU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1935Z_mNFGgpLdbOAlZ4iG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1930Z_5WQloPCaVJn0pwNO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1940Z_Vn5fnVbfhn0Pj98o.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1935Z_BwYZN9j7DHWEHNkb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1945Z_5jZxhjt7jBapubG5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1945Z_AY3WWzGhBGU54BXc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1950Z_b22jtG76tf3Rel9l.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1955Z_yrVlVqCv0LDyAr9f.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1955Z_UHGt73ezKYW1Lm25.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2005Z_mK2O8bhLapG4BJ8K.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2005Z_02YFJJkcKB0DXSEq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2005Z_HbwDCsuXybKHhtbn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2010Z_TroV30aDrudIQzWl.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2015Z_pmHtf7ES117Kz9ys.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2020Z_4UiXKYU1dL9RvmcA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2020Z_UOP6sN41xbXeI8La.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2020Z_xrhzw3QRoM40RH0s.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2020Z_iSzA4Pf8yFpEcVlv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T2020Z_J5nZsD7IoxceGMMh.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T192159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1820Z_kgIjGiGRDKILY6Pb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1830Z_jZrTX6C8KeaNyJbb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1825Z_GsCn9CMuTizZIGTa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1825Z_5w4USd192uC9kLcB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1830Z_UGdOBOqnsA5R5jd3.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1835Z_dciKu9IHwqOSRLVN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1830Z_gDD4v24Tv43fAAPb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1835Z_uKSA0C5OFq19O4X8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1835Z_Ir0KYBDRefXKstZt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1840Z_T7DIVhJlcyX7OxUO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1840Z_RliPDDJ8ljDK3TgR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1845Z_siBUPH177bJzJekJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1845Z_e6T9mTt3sjNTYSKk.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1850Z_XBGKsIPKyR4zPHWn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1845Z_2xLeP4ZHA3tVd6Tn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1850Z_z2Wm7RQ06qyhlJjU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1855Z_RChFcbmMbj8vDesP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1855Z_ltsLVrZmmJQTLUIy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1855Z_JBvqaa1GARFJxcET.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1905Z_Iq52gRi1DsAhyI6K.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1905Z_rVtWkRdpT5VZupt4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1905Z_4RxuXq2vsbSAWTkJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1905Z_CJ07Cn3fsLxiqtE3.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1915Z_t09MevSlgoCYfIPh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1915Z_WlwHRRVU7qMlCLAF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1910Z_yIjjOqX9ojT2zj1u.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1910Z_ohPy90mxRqGZERgK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1915Z_hTo2QnUU7KeCPhOp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1925Z_lCBF2kRHlsIYuUeq.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T182159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1725Z_NwcRKGf1dCK681YB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1725Z_KvqPtk89wkGitzoT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1725Z_JCU1oiLHs1Ns5GrW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1730Z_YuI3DFh1UBPM1VEo.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1735Z_RLSDfqYY1yRgdsgc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1735Z_6442M2nm7RSnRT6e.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1735Z_tYKekvls8CQPrs02.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1740Z_Fg5d5O82aLs9sbXN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1740Z_LGjNgOMmVLyOohvg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1745Z_JA0qBwLA0dNV9TkW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1745Z_qOtwxokBqBvYQhc5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1750Z_iJBhBMKf0UprmRGv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1750Z_oRZMoGSdtHfRvKB2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_MWhS8yVRcW5MKtzi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1800Z_md0ssVMXZJSG3VtJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_hftjSwosrVLQwYED.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_SgWFQUctaEJg35aP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_Ia0a0ZkN4bvVnTIq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_28YVsd8Hrd3IuQ0c.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_hqu6n3ccWkcvEJVh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_JBg1xAbPovJ7V8nS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_GFfiM08GA30r0mBs.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_oM82f0E5Xrym4JFb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_ypj4Dwgm9fzhbPIP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1755Z_Y8HQrqBVYnv76il8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1805Z_Ct9Hzh5lRT8S1CiE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1800Z_CEzYQ457qUl0rphS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1810Z_dGLTC6tjGgL7n30E.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1805Z_zEokYIZsNqckkU5U.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1805Z_O9emcneqI19aYNJK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1815Z_f9TOYAO31LlV9uUJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1815Z_9S5BX6LEr8xXCH51.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1820Z_3uXIEzgLP876D6s0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1825Z_bYZknLzoEGkDcvRT.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T172159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1630Z_4qiwioCshYSOx95H.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1625Z_6W2RWMkC1fwC1n5N.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1625Z_fMg3dzDlKkcaaiEy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1625Z_SHwgmsU4yhSaoABT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1635Z_h5jEstcjbXDYlHi8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1630Z_XFYX03RxkPEj7bZS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1635Z_xK11K5iDtFUMkAcA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1635Z_KgNu9NJFF3aDLzLq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1635Z_0zefm1A9HSASOlxr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1640Z_54xeyDH8GMXfv3FL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1640Z_Lt3govSe5xk8aidv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1650Z_0UzFTlRovEH52oqH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1655Z_yRlFtnNThzMviQq5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1655Z_8RpdcgoiOXabFcFs.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1655Z_f9vCb6TpptydI96N.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1655Z_meiJwxFq6xDdds2d.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1700Z_DuIrhVSNZtBkwiJr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1655Z_OMs5T7qQjvZ5kPje.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1655Z_bGfRBH1WmCjC9Yyp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1700Z_8NBdAWtdtMnrw1Cg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1700Z_wYB04FAEdXaZZndA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1705Z_H2lvASq6TNxbmR0C.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1700Z_GmVTxcEYTv4XgMmS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1705Z_TrZKgCy7MwrZmq2e.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1710Z_sF1LtuQay5pz0wNV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1710Z_r99LHMcjuzinhjv0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1710Z_VImEFEjjra77LHeJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1715Z_MEMCqJERZXQd2XAc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1710Z_djyfizMMV8dTP8NJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1715Z_so9To40zizuDiTJr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1720Z_AN7gwI7ZtcfPxwoJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1715Z_IpRZ9jctfKcIJflN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1720Z_bkhl9Q9cyTJLfvQ7.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T162159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1525Z_5IlLtn6DDAH6WB0C.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1525Z_Ih9BuBoIRemnWNko.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1530Z_TkRkTusaAuNKRYEW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1535Z_xQZYO1cyDrK5WsKe.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1545Z_bag55XDZo3zq1yae.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1545Z_CFcCtymdUSGTOcQ6.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1605Z_lHxAzFpb00VhQbMK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1605Z_eGtgtwUDdFSEqzJP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1605Z_poQKpcOb6g9qMSGv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1620Z_Ww4CbsDne0mhzrXs.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1620Z_uWu5Frt642Tc7eB7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1620Z_l3OvVTcuztGtPI14.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1620Z_VSm2TPrQ95K2L0pt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1625Z_C6rBW2iibj2RU30N.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1625Z_4VMRmuekgNWa177F.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T152159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1435Z_dpi5nV4SGgnQIlPG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1435Z_Ex3iiiiuLdq6hvnW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1435Z_7XsdZxkIqxHehshj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1440Z_WY5De4ALPoyJaTEP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1445Z_2jrPg6nvKt4Nucen.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1455Z_6ZlG0gkgspsvKqUL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1450Z_5FKaGHGv1s4Vusw8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1455Z_YrsQAOOIe55cdgsM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1510Z_ycLieq6WAjL6P48V.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1515Z_1tgvL7Yc1kvFcg8k.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1515Z_f03XXLbWuhEYM11r.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1520Z_CTBQoFKnbWvwTyxV.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T142159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1325Z_XR0N9s6TVrMxtfyj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1325Z_QECWd2zK952VpoG4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1330Z_WqDb0r7FRQYXI9H0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1335Z_9jV7PmXrzec9WnXB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1335Z_hOOEnlXVvcCX9wAI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1335Z_yaMcLPOG4ZyPgabd.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1340Z_bjBLRGXlK5u9cVUn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1340Z_fYmeB01HFqqowBvA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1345Z_goqcjNlTsodhRDaL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1345Z_n0OUHQvVF8McfcwS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1345Z_WBOvUNUQ2Xr6gXdL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1345Z_VcSYtdUJJEeBZXlm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1350Z_cg5GwZDPs6z2WcpG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1350Z_pqCPrvWd6ATl8h2M.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1350Z_y6e7ow3Qlexw1hyt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1350Z_0QHzMzWF9J4DccVk.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1350Z_4oBREI7MhzCa63jD.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1355Z_kF6ClRzbhH9BV94x.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1355Z_Jpz4zRQ8zRG9F9ST.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1355Z_Z6Tjg5aIfDWmMK4u.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1400Z_rQCHYVLphwiX0iq8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1400Z_LdCmOeswmVyExyT7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1405Z_YIDH6bI8ana8RC6m.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1400Z_7oZAa6mM90sPm4YG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1405Z_Pw66Kf19ONvgUxZj.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T132159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1235Z_iD3yLfI6d0vgWhU6.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1240Z_WPcSjqYgMdHRZ2ZS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1255Z_4QhNpvCbdJndbwjr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1250Z_5XiBgNOxb4yYSaRm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1255Z_C476hfs0APA8Hzvu.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1300Z_n0DZ4YWDhexedT50.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1300Z_xiK3hkc0gQY5gk4k.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1300Z_COaUnirjwLpccYMG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1310Z_JynunHwLkSUy8hvB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1310Z_OAOlIQvyoxsR35ab.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1310Z_LtJWQ9K3vzdNWmS4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1310Z_jErgCEN37Ja5Ha0A.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_oz5YXToClm85rRGK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_lW3Nm25kkgzrFMXC.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_spr4fcXE6jvQCVgT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1310Z_e5zh5nX9k2R5pDoA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_vRgUcfxuUJ4z4a5y.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_CK9cBszK0ogWKa2m.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_gfvAoX7QVliOyvB7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_AY240Ryv7xPnNHvL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1315Z_MMQSm0TFPZz3KakT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1320Z_T8atklUMvuSam5VP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1320Z_9erkAxtRmHaq9Gvd.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T122159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1135Z_6zM5AsFfnP1dRnof.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1135Z_MLURytfXuuZXENmY.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T112159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1035Z_gSyiYxA7FNOeXDhT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1035Z_fYC6cCggni6r0V03.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1035Z_KprFJzZ8Sn6hVwBE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1040Z_VpuDZDOKg9gldpvV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1040Z_eXKEl7i5Pt11PQO6.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1045Z_dA8Ur1dNbBSlbh3v.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1050Z_noh5zlqLv39dyPl7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1055Z_lSbNQVxajburVZfw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1100Z_z3S59tt6aBRZKAay.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1105Z_QlKVrZVabzBUKaXJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T1110Z_7iPdRoFX1NRmfP3S.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T102159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0925Z_uRA4slPxOsErllzQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0925Z_M8Nc4DdCS7WBKuZK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0935Z_9VGgmR2lHiVDb1WB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0935Z_caXdvMgVtmYnerdu.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0940Z_vw64A9wtS3Yd8EVL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0945Z_uNYFJipF2wpZbKaa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0950Z_pBmcsf7ZRJNodIdp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0955Z_PCVZjWYHRCNhSLTZ.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T092159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0835Z_IoEXHhYG0GZ9Skfz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0835Z_ZUvZ0SqrX7idHpzu.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0850Z_Vey7kQAjdq61gNtM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0850Z_SYkTWG8aMezv8sej.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0900Z_VnZLg3B5KJmvRPZV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0905Z_fChRfHw2VynzYCSv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0910Z_kPPkSlPiKF3EnikF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0915Z_viemmofyAUnIWC6j.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0920Z_ScX0TPtR7OX2Exkg.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T082159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0720Z_pB0xT5VbT6Y81FSJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0735Z_pKoamg1oMRzAGWlX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0740Z_61eb5W11VvTzqxCx.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0755Z_ObLWHdFMU4JfOtQq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0755Z_9SjVa8XfOKVVOfXA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0755Z_p8Y4wiQRv1kI2KYI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0810Z_iciYt2P2m171pCUQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0815Z_Tvl3WYEqAQdMrxl0.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T072159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0625Z_5Z5OCnaAbZwOWHGL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0625Z_EplHOSRmDccNMWCl.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0625Z_xZaipZzXnfj5jPAb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0625Z_X7yWG0IOMyWedU4G.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0625Z_8aakFdDzQT1UGpYx.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0635Z_4cdrmrPdQGnxmvXR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0635Z_91lU6BbbUTQjaU1I.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0640Z_IG3Y2nfmXCLtYq9p.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0650Z_9bePK8TM8lau7CAS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0650Z_ptQM4TdgX2tWykcJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0650Z_vFxgTuKhti3tvje2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0650Z_H2LLdtxnXGoOhB4v.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0655Z_dLEqp4ubmp7f1R0P.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0700Z_8MpI48UorhmbPKPl.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0705Z_RQsJd2UxDXml8Nci.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0705Z_XhjsZX4KprFdQzpG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0705Z_eA1YhCghiT6ZPQHo.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0710Z_hpyjxs5xnl0EcTml.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0715Z_Ae36V2dk3NXW0CiL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0720Z_VU5MGH1yfZZwJDcX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0720Z_vXTMyw6bF5uOR9XG.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T062159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0530Z_wGTOKhNdUZNAR0el.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0535Z_Pd6xvM3ZzteZnTLK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0535Z_UW1A1xFhQr1ErT3q.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0545Z_R5kkASD4hBnhDEPX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0550Z_9CBIxVXKCeka7RPq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0610Z_8LNHIYnXxA82Do2u.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0610Z_ZuqJVDqHMFatwa1K.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0610Z_QsznRhKfQMqB5326.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T052159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0420Z_3D35928HWKTriE5V.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0420Z_NpyO4IaVOiMecoIZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0420Z_I1LF7sPiwnTuiIOp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0435Z_eqe68GZrydYqs7gw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0440Z_K0HFo0Ykuf6kaoZe.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0440Z_gxMa6CSdN2QNfxN7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0440Z_0oaFKlbDOQSAqae0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0440Z_Mf6kOZR53k9vHLOn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0445Z_qPIiwuF7jHdGAJsK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0450Z_BVbmoU9IA82bC29O.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0450Z_Mcvni0zkEtjmdBXF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0455Z_Mgmem54KfnB8Ptuw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0505Z_u0796TxbHKCGm3ty.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0510Z_bbMkcAwEnAhIRsyZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0510Z_ceUmeeQabeMUiUMJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0515Z_ONLWgCuYMxOZYABc.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T042159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0320Z_dIPlKAU3GGm3DtTR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0325Z_rfVYNpcV1PyF34Pv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0325Z_NleRKtAouI8UrCm7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_WdEVZZ2yRZsH3bXA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_Wu4WhNuCGtSTQ9EN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_BbvpPTQjZUpoDcB4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_0sIXx8ilhYd3VTA3.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_6fowN3az2CvcqDYh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_irClktm8RW4MzPyt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0340Z_ecPoaDwo9rGq76Le.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_KhFRKUk4CZRJKaiA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_ofvpu7Q927tt5xbU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0335Z_KDbFuykMKbiWEZfL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0340Z_SArnd5qMjuuQDlzm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0340Z_n5tn8wM64wvLciMj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0340Z_DOd2Xgwg2pvcYClh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0350Z_3G3uTF6WJAwxAR2W.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0355Z_Z19l4wncq8qOUB5O.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0405Z_WNApZQMekK5MOTCC.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0405Z_wcbUlphSus2GtxmT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0410Z_yxSrVbgaw67nvx6y.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0410Z_qSuXq1WR0bgrtwcI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0415Z_X6D7uHY8adh1vBpr.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T032159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0220Z_nlOU8tUCByaVGF2D.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0220Z_HswKggBKSogcnnaS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0230Z_yejUYeTJhuHmKF4z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0230Z_iWy5egJJD4ACUCTN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0235Z_9gV024Onz8cPAubh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0240Z_ZEIAbKe9qXbCZsCO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0240Z_SJlAlPVA0sLYNgvh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0235Z_6QdmyHI0WtvRlVxa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0240Z_3BEPdCWZ8428lZyK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0245Z_jg0yMDoY0N3xcOjv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0250Z_I56P5U5EAeG9T3Zw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0250Z_p670RU3xIdEVQMn2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0245Z_Rvi9OTSuE4X1WrfO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0255Z_nbhcTInIlpTt8lxI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0250Z_Fs6myJtdQ1921Kwc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_kf23QjWsKn6pJIIK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0255Z_hLfZbJi0lNNtQs0c.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0305Z_p2Z0UZV2rjvIjrMH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_VO3MpREpeZgxbiEl.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0305Z_ZhlkwXUIHfPOXyE0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_ZxbBZtEWEiAuo3cT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_rDg64SoqtQc2rH0E.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_SdTIVyGCIEMNqTUl.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_AWPOOhnalQwpfrZp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_PcPzG7iVfU5FzM08.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_UYKSAovdVDyNGOgX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_2vA6dlFb06ffQoR2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_Bx7qqd3f2MkOk0aT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_7dEC3rYsLjBpXwyu.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_B4sH9KFD0jUBN6H0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0300Z_mooAcTvptNJBiyHg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0305Z_LpKftcW38KP7Veap.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0305Z_NqbnKX9vsoU2mKpD.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0305Z_wJBqBUdKYgObtoJd.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0310Z_fSFLWYkjJ8xPGWTw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0315Z_6tTd78WnGT2ZuR46.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0315Z_hTzPbhpoCj1Oqqvh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0320Z_0m2fa3PXSMqr6gIg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0320Z_BuUEClHoYWoKgZgV.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T022159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_2zPR1Q5tliyCu3AJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_gTytXHt3LEWUWq9G.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_zrerRIjfyJMxAZzt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_07g3si6TSpqZ4KgC.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_jU5wqKgn1K0vN9Rm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_w0pqxh2399EyZlA5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_iyzZI15VSjvC0OGb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0130Z_VoGaU6TeVVW3pUQA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0130Z_8OcgqA03cloicmbC.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0135Z_mvGrlT0sBIpHUEYW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0135Z_h1ObtEKxjyYtk08M.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0135Z_vfsujxJxyPDwImfr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0140Z_Nv3V6TJLJB5cKcvg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0135Z_RkLoivRpcUKQe08d.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0140Z_jwZRrsjXK6beNY05.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0140Z_t5mlGeuoRP3iWZvm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0140Z_co58ZO05eC1Btiiq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0145Z_yy8kTOR1RMdliXcD.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0145Z_UO1B7je0fceJwcga.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0145Z_gd92oUsb7myssWYD.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0150Z_rv9PO6LfKsrjMKdn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_qOjt0AC7i5VQnTxL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_Dp22F5zBmuWYBBGb.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0150Z_yOEZY43Hn8v4WhHM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_TWnDtIQzt1y1BxmQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_g48zuVwq8FQf6UrF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0150Z_rKkx1WMrRE3V5wfi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_fp0qIsYbA9O2ZYj5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_TTPOsk3TGxm7t3Xt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_KkB5cpvXH7za1KoW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0155Z_PRH8BSOrreJ38KNz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_4D8OSZhGOMZ0v9yT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_9QdbKjrCX6xDEH5x.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_CsvQGymiV3FOUndk.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_KI76HTtKUZDdVR0y.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0205Z_5dc6grnMaaUIzI9K.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_XaI3jWIi4nhgdFgj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0200Z_k7NXBdOCnBrTE6zn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0210Z_Y8o5kvxRj9iDBPhO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0205Z_lO48ba9n0SpMXqi7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0210Z_DBTezqPfNra8RCVF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_InemPdGSccDBwtbJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_4mKWtlPFmYh1kWEr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_6s8HCHLxfdQzQrwa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0210Z_otoRLDjJwqofcsOT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_KnJpZWYUtkYsP9FI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_yNMbQxKmiye0YKLv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0220Z_0makhZPA7DcEpoXH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0220Z_BrpduhG8lyXfQH2s.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_XxmrutjW5HAPMqvK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_oYWOTIbKU309S1fW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0215Z_p6brYkGoVMe0d21r.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0220Z_Pz8InDWJEZKhGkYE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0220Z_7E0zuP6viJ5JW5fT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0225Z_1GdBTv42W7GhaTMx.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0225Z_NmzaALCWTXUEUaf0.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T012159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_7SnWaWZoEo0huvVf.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_E3PPmk0zJhtOtam4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_SdUpK1KqyXjgZhEI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0030Z_TcnLZZK6BX9IEQKF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_XzmYdVF2qJSndmcn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_zLp5EKbBJJhtjmEE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_QCNP78z6LLo6poar.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0030Z_4hkqKRp0Csv3Xibc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_iCy4IDd9jfIHpUzE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_7y7Px65KxBWuviPv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0030Z_AChnlhgyFrskfsxG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_QoxFke4kt0R1ITw2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_eCZK7IJtyJvv8PFi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_dtGOK8qgLVgXjgl9.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_K8JvyN43bBSlsJov.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0040Z_DIKCEegO41RDFQGM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_XfsIZF0vbqlDVRM5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_PHZ1YClzXubqORQG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0040Z_eegLcMTlKb8u5Vas.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_vTwTLEHxKauiyQ5o.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_LU4Vj8TXDXGBXbMN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_Y1Mh7tyGR2S6Cvnh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_M66dRuXhYGYac6tT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_rGDqpuPVGWkrCzI2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_zqAwjF0UgGYNLaiU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_6sYcC1673DAiNULA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_IhGB2rCWx71panzp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_lgc5KEn2CLS6iJ3Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_s2MJzbMjz6srwGcm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_6bDREygStgGDajSd.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0100Z_yLq4VqIgodmrf3o5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0100Z_pC7oKs5iPsZCBxLZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0100Z_gMUbAdnvemF3LZcQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0105Z_Tdz1cpYW1fSdaP8O.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0105Z_OBPNnUQiBWsdnj6k.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0105Z_Vx7fbAoHxSRylsJE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0110Z_ImmDiZdceAaxnA6Q.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0110Z_VrBjVjlIWSd8AKvf.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0115Z_Vh4y0w3zESQfHJMH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0110Z_H2Nx9aG4mlrteqcT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0115Z_rvj5KXEJ1eiVwYMR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0120Z_9vtMRYvNTyQjHyuW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0120Z_GzM26vvQ8hUANBA0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_9psEb6Ey0Xv0m3ev.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0120Z_PcNLgA10qUQYNX01.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T002159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2325Z_WAAqKsLIVmDJEokz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2335Z_AIJMwTNCGy6Kf3mY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2335Z_P6LTiCmQLnoRNtoH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2335Z_DoTnSX2UGoDTwyYQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2335Z_ueljlIzTxz9hUsFa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2335Z_F4xUoLcLr3RRBWHZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2340Z_xtAhi9HBxRnURUkM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2340Z_Kzk2bcobF6shIFAV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2350Z_oGBH8FCwxviLp534.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2350Z_sUbBY8gKNcdAOfDJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2355Z_b5ljDJGrRBrp96q9.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2355Z_ey664ikqz4NvN9s1.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2350Z_uw9imvy3rMq5F3UW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2355Z_AGp5AYpE1ttTIggX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0000Z_ljew6Ud0DMLUNYZu.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0000Z_mD6qIkZFmZy7aqCV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0000Z_TsMouV6pxxiz5qUW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0005Z_YwJN9AY47fk4jzcc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0005Z_9WbV2xFsQwQxEYd7.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0010Z_oju2W1M93ArS4CK2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0010Z_x4ybmOPrzUPGb4SA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0005Z_w7rWgRjood2eH3ZV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0010Z_OQqLaM5h4rH4MyMB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0010Z_DIEnZUK58hRhpX0s.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0015Z_15CDPqjdfni45NhL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0010Z_zJB9H2WouQmY6DwX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0015Z_AcFZDQ4EvNAj2q8V.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0010Z_RWKz3WscQb4Zvt5p.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0015Z_HBfYPOEbZ5NQ4xpZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0015Z_vVqpibs9L4M9PBDC.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0015Z_2TEn12EOAoUlTf35.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0020Z_KTpDkb0cHQCHS5lq.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/11/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261211T232159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2225Z_zE3hqnNtNXRQs502.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2225Z_lpbZ6K6ak8vfPRe8.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2235Z_ABzNDvzhBRGlYmqU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2235Z_xdUFyRICr11fHnLx.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2235Z_rpcwehBNRzUi84T5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2240Z_Dhz6Q6vmhvGicdLv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2240Z_QLIkzXmrml20ZdBd.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/11/693764518517_CloudTrail_us-east-1_20261211T2245Z_VV4gDkY6PI3i9YpF.json.gz	valid
+
+Results requested for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z
+Results found for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z:
+
+28/28 digest files valid
+593/593 log files valid
+código de salida: 0
+
+======== ventana completa, us-east-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-east-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, us-west-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-west-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana completa, us-west-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-11T23:00:00Z --end-time 2026-12-13T02:08:08Z --region us-west-2 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-11T23:00:00Z and 2026-12-13T02:08:08Z
+
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/13/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261213T022159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/13/693764518517_CloudTrail_us-west-2_20261213T0125Z_mKAmFdGy7yk1f1fe.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/13/693764518517_CloudTrail_us-west-2_20261213T0135Z_3V02l3hRSNh5TZ7G.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/13/693764518517_CloudTrail_us-west-2_20261213T0155Z_mWNMnOOYoGlAHf8h.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/13/693764518517_CloudTrail_us-west-2_20261213T0155Z_EfJJyRllJmfwXGfx.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/13/693764518517_CloudTrail_us-west-2_20261213T0210Z_VSNfhtrvwhsU6ksX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/13/693764518517_CloudTrail_us-west-2_20261213T0210Z_ZnniT28hE69DhvHy.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/13/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261213T012159Z.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/13/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261213T002159Z.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T232159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2230Z_4MRygNS2NTFTRBCi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2230Z_joh4r7JgBtxnomP3.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2245Z_OmI83pohtqQk5iwt.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T222159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2125Z_9O8Hw9PgBLTsiDyS.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2140Z_F9sNuktGd9SioB1j.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2200Z_HxbZqCXZCefng6fp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2215Z_zQl4ciY2JCY7MxTq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2215Z_F49o1GfE6cbV9IFq.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T212159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2035Z_wq1l0V3TX95zcuop.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2035Z_eoKcJtk0gmX2LkRz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2050Z_8Oo9nSVWawU7uiMO.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2110Z_h03atOF4oBlM65FU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2110Z_Z6n9SjaJtuZ5BPWk.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T202159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1925Z_Y7UYSOzkq2NCE49H.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1940Z_MEP0MViLY2UCFWFB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2000Z_GoTOVqSNeBVBbEx3.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2015Z_aczL9JPwUCA7OyNB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T2015Z_EFSnEm8uPESFvomH.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T192159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1830Z_sQ7d2aaqIU4TxWtN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1830Z_7WHz1GTekzsKQn4B.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1850Z_8sxn6FC6Ewpij2QU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1905Z_R0Or3HxdMbeNY9Qm.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T182159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1730Z_X75GcevrTPcgKkRA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1750Z_UOpTjc56tCE7Dhpj.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1810Z_CSZCIppE6MfyH8sv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1810Z_hC4hZlHLsiybOCcP.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T172159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1625Z_m97cbYJePtl5T836.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1630Z_p54jyXf2ozWkVWJm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1635Z_m8Nh7s1i7FmrwMsA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1635Z_fqthF4RzDdZX3Bql.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1645Z_VNNNWlrGUYC0BvVY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1655Z_8VkZlu9raLzPatPL.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1655Z_DuuhCEnV7AslOOZs.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1700Z_O473XnFU8WwpwyqW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1715Z_R0zeHr2Ln05wFB3z.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T162159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1525Z_rEORAQlKOTJMjeRv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1525Z_NcuHIf97cHyfGy1G.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1545Z_r2EWxaZ4wmJvRS2B.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1600Z_M2TEFvVWzLhLtInH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1600Z_b7vhIibmFIfBf9xo.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1620Z_YibVxtoD6pRGzFE1.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1620Z_6RcrbcXGVQv07L7B.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1620Z_frHQ2HV8SMz4GkIt.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T152159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1430Z_i4lvXzsAwBaHNg4L.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1450Z_6WAXLW9LG4LVN2yI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1510Z_eAQ621WG6qUcknRa.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1510Z_gBeMA24mkj3xdnZ8.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T142159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1400Z_ZiGNQcqfBKkXixWy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1400Z_AHyogRdz6ZTRuPIH.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T132159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1250Z_mzuL2W2rpr0r0mwH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1250Z_oCWwpx7SmH75XW04.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1305Z_JQcbb82XJjnlLWEr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T1310Z_f2vgtDLW9Dp6uv1G.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T122159Z.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T112159Z.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T102159Z.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T092159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0830Z_FRAXgNdH7fpek3dt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0845Z_ghTlOiQwicNDvyQt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0845Z_gbdTqs6WTeaeURCV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0900Z_gRX1HPwQS6qBtFhX.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T082159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0735Z_9CcqA889TbNw6GqA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0750Z_EnLN7qykwub9KOw9.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0810Z_xlSdB5iF5kfTnRBc.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T072159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0620Z_df2ZFIvo42VelLWN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0640Z_RaIEZbdrqSkN0SlZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0650Z_FwGba2a4jz6xC7Dc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0650Z_BR2uYo1XKGQffCtM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0700Z_Iu73s2XLbLrmHlwA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0715Z_0XdRaQrfYjC4jHZF.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T062159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0530Z_HeXVVDjljxFbiHK5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0530Z_mzH3dgiItSXImR15.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0545Z_BbLHRoEnKWu9rLEk.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0605Z_LJnGZMMNI7zZU9bx.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T052159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0435Z_u4hadcwodPUli4js.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0450Z_2HV3ELVTVQ8AUCAq.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0450Z_EnYSjEoihF9Odb2l.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0505Z_zw4GLgZ6S1EZEunT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0510Z_PM1V4q3a7iRgThgx.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0510Z_vZQr1DXtVDfdQlye.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T042159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0320Z_mwP5xK2Ua34Hgi3J.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0320Z_9EpzQbJCDzY4kYAw.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0335Z_GyAO8vy1NtL4e1ng.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0335Z_hL8WVXF03iYSKwbr.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0355Z_3kF0o0ya2vi0WeNt.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0355Z_XpLowaZ8VXzcZQXY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0405Z_mEjQMylXjmZwDZhn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0415Z_Cb14JZAbGUbkg9Jz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0415Z_vSoza5AS5ZZEdVsz.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T032159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0225Z_T689R2tNPzzSIwlz.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0225Z_inUndwr7pngUwI0m.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0240Z_KerSiqwSHpZMEB3J.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0250Z_nrppwGuXxyf8sDgp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0250Z_v8yZX98yKoOmNwhg.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0305Z_EgMSj0g7t3cLADHN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0305Z_v5hMR0v7kOh22Rut.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T022159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0125Z_hkJdOnBOyPARRmqm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0130Z_zcbWKdxUPdt7I3SX.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0130Z_c7HaV0tKmuLJUCNi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0150Z_wUnVXkw7WAlqWSDG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0145Z_TFtPeK4yZKLGgNMP.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0155Z_BagGxgVoJuRf6PeA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0205Z_zSGd8JOTugrNYlxQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0205Z_lHPigeAOWgkNGNuf.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0205Z_HXXUKpP8D8RX3KZY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0210Z_sDB8nQBIFsrEnhqe.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0220Z_OylHvci8Oe2S995u.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T012159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0035Z_QuBDCKWPhjqHdjNR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0040Z_deFa9sOCnK59GOfB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0050Z_ZjsY2TbnTv4niIWo.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0110Z_tVFIuTuOK4l9s0TT.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T002159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/11/693764518517_CloudTrail_us-west-2_20261211T2320Z_nfpod7DVwBLHrYcJ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/11/693764518517_CloudTrail_us-west-2_20261211T2350Z_3RboJK94O8v818LV.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/11/693764518517_CloudTrail_us-west-2_20261211T2350Z_rknpQtVUx94RWroE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0000Z_s6XVG0FHvaNgiWFy.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0005Z_Hya23r7Z5MKBnG0z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0010Z_cAop5TY52guulz9b.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0020Z_fPBhGGqWccTsog7h.json.gz	valid
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/11/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261211T232159Z.json.gz	valid
+
+Results requested for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z
+Results found for 2026-12-11T23:00:00Z to 2026-12-13T02:08:08Z:
+
+28/28 digest files valid
+120/120 log files valid
+código de salida: 0
+
+======== ventana rotacion, ap-northeast-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ap-northeast-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, ap-northeast-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ap-northeast-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, ap-northeast-3
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ap-northeast-3 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, ap-south-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ap-south-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, ap-southeast-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ap-southeast-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, ap-southeast-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ap-southeast-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, ca-central-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region ca-central-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, eu-central-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region eu-central-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, eu-north-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region eu-north-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, eu-west-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region eu-west-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, eu-west-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region eu-west-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, eu-west-3
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region eu-west-3 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, sa-east-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region sa-east-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, us-east-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region us-east-1 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-12T00:43:00Z and 2026-12-12T00:50:00Z
+
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-east-1/2026/12/12/693764518517_CloudTrail-Digest_us-east-1_finlogix-trail_us-east-1_20261212T012159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_7SnWaWZoEo0huvVf.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_E3PPmk0zJhtOtam4.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_SdUpK1KqyXjgZhEI.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0030Z_TcnLZZK6BX9IEQKF.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_XzmYdVF2qJSndmcn.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_zLp5EKbBJJhtjmEE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0025Z_QCNP78z6LLo6poar.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0030Z_4hkqKRp0Csv3Xibc.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_iCy4IDd9jfIHpUzE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_7y7Px65KxBWuviPv.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0030Z_AChnlhgyFrskfsxG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_QoxFke4kt0R1ITw2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_eCZK7IJtyJvv8PFi.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_dtGOK8qgLVgXjgl9.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0035Z_K8JvyN43bBSlsJov.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0040Z_DIKCEegO41RDFQGM.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_XfsIZF0vbqlDVRM5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_PHZ1YClzXubqORQG.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0040Z_eegLcMTlKb8u5Vas.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_vTwTLEHxKauiyQ5o.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_LU4Vj8TXDXGBXbMN.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_Y1Mh7tyGR2S6Cvnh.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_M66dRuXhYGYac6tT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_rGDqpuPVGWkrCzI2.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_zqAwjF0UgGYNLaiU.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_6sYcC1673DAiNULA.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0045Z_IhGB2rCWx71panzp.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_emauRnFd13k31YvY.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0050Z_lgc5KEn2CLS6iJ3Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_s2MJzbMjz6srwGcm.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_6bDREygStgGDajSd.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0055Z_33Ymi9uAzhnNCqvK.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0100Z_yLq4VqIgodmrf3o5.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0100Z_pC7oKs5iPsZCBxLZ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0100Z_gMUbAdnvemF3LZcQ.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0105Z_Tdz1cpYW1fSdaP8O.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0105Z_OBPNnUQiBWsdnj6k.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0105Z_Vx7fbAoHxSRylsJE.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0110Z_ImmDiZdceAaxnA6Q.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0110Z_VrBjVjlIWSd8AKvf.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0115Z_Vh4y0w3zESQfHJMH.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0110Z_H2Nx9aG4mlrteqcT.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0115Z_rvj5KXEJ1eiVwYMR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0120Z_9vtMRYvNTyQjHyuW.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0120Z_GzM26vvQ8hUANBA0.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0125Z_9psEb6Ey0Xv0m3ev.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-east-1/2026/12/12/693764518517_CloudTrail_us-east-1_20261212T0120Z_PcNLgA10qUQYNX01.json.gz	valid
+
+Results requested for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z
+Results found for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z:
+
+1/1 digest files valid
+47/47 log files valid
+código de salida: 0
+
+======== ventana rotacion, us-east-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region us-east-2 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, us-west-1
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region us-west-1 --verbose
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTrails operation: User: arn:aws:sts::693764518517:assumed-role/voclabs/<usuario-lab> is not authorized to perform: cloudtrail:DescribeTrails because no identity-based policy allows the cloudtrail:DescribeTrails action
+código de salida: 254
+
+======== ventana rotacion, us-west-2
+$ aws cloudtrail validate-logs --trail-arn arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail --start-time 2026-12-12T00:43:00Z --end-time 2026-12-12T00:50:00Z --region us-west-2 --verbose
+Validating log files for trail arn:aws:cloudtrail:us-east-1:693764518517:trail/finlogix-trail between 2026-12-12T00:43:00Z and 2026-12-12T00:50:00Z
+
+Digest file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail-Digest/us-west-2/2026/12/12/693764518517_CloudTrail-Digest_us-west-2_finlogix-trail_us-east-1_20261212T012159Z.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0035Z_QuBDCKWPhjqHdjNR.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0040Z_deFa9sOCnK59GOfB.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0050Z_ZjsY2TbnTv4niIWo.json.gz	valid
+Log file	s3://finlogix-auditoria-693764518517/AWSLogs/693764518517/CloudTrail/us-west-2/2026/12/12/693764518517_CloudTrail_us-west-2_20261212T0110Z_tVFIuTuOK4l9s0TT.json.gz	valid
+
+Results requested for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z
+Results found for 2026-12-12T00:43:00Z to 2026-12-12T00:50:00Z:
+
+1/1 digest files valid
+4/4 log files valid
+código de salida: 0

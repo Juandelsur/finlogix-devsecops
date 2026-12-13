@@ -1,0 +1,41 @@
+Prueba 4, runs de GitHub Actions que respaldan los despliegues. Consultado el 2026-12-13T02:58:27Z (UTC). Solo lectura.
+
+$ gh run view 48904311158 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"failure","desplegar":[{"completedAt":"2026-12-12T00:31:23Z","conclusion":"failure","name":"Desplegar en produccion","startedAt":"2026-12-12T00:28:50Z"}],"event":"push","headBranch":"main","headSha":"9dd3f3e4554c5185a87f5e50f8eb4ad9c1c9a1d2"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48904311158/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado: stack base con bucket de código, Lambda de rotación del client secret de Cognito (4 pasos con propagación gradual) y rotación programada cada 30 días. Gates, linter de Python y 23 pruebas unitarias en verde.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 48906573028 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-12T00:42:22Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-12T00:36:40Z"}],"event":"push","headBranch":"main","headSha":"9f8bf19fa25f565949aece83945bd7ce9a5d220c"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48906573028/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado (reintento): corrige el separador de etiquetas no válido en AWS y dos defectos adicionales de la propagación, con pruebas de regresión. El intento anterior falló sin afectar el servicio y se revirtió automáticamente.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 48910333775 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-12T01:21:10Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-12T01:15:42Z"}],"event":"push","headBranch":"main","headSha":"80229948b85c883e3577d9cb99c6077c9e730fd9"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48910333775/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado: prueba de ausencia de deriva. Cambios en la Lambda (descarte de lo pendiente si testSecret falla y SetDesiredCapacity idempotente) y etiquetas, sin modificar el secreto. Gates y 30 pruebas unitarias en verde.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 48914451788 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-12T01:52:00Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-12T01:46:47Z"}],"event":"push","headBranch":"main","headSha":"b75243816646e813fa1c3107352434ce9b62f680"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48914451788/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado: detección de cambios contra el último despliegue exitoso, terminación de instancias por zona de disponibilidad en la Lambda de rotación y negación del borrado de buckets a las sesiones de las instancias en los buckets de logs y del WAF.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 48916652325 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-12T02:11:43Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-12T02:06:43Z"}],"event":"push","headBranch":"main","headSha":"37108ccd59dc8a07e5c3a1554cef127d4848c1c2"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48916652325/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado: corrección de la Lambda de rotación para retirar una instancia antigua solo si después quedan al menos dos instancias sanas. Defecto detectado en la rotación forzada de la 6R-3d, con prueba de regresión.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 48925990940 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-12T13:10:05Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-12T13:06:39Z"}],"event":"push","headBranch":"main","headSha":"514599ef9c9156a4fc066c77b203c2827dce6e03"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48925990940/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado: recreación completa del stack finlogix desde cero con la plantilla final (medición del RTO de reconstrucción). Gates en verde.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 48999228188 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-12T16:53:44Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-12T16:48:39Z"}],"event":"push","headBranch":"main","headSha":"51af61d0f3cd55f48ebe14a505b59f70d94e9b96"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/48999228188/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado tras verificar los gates en verde (Gitleaks, Checkov y Trivy). Aplica la corrección del hallazgo de la Prueba 2 (RNF-05): health check cada 5 s, timeout de 4 s y least_outstanding_requests en ambos target groups (commit 51af61d).","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
+
+$ gh run view 49052692108 --repo Juandelsur/finlogix-devsecops --json headSha,conclusion,event,headBranch,jobs --jq '{headSha, conclusion, event, headBranch, desplegar: [.jobs[] | select(.name|test("Desplegar")) | {name, conclusion, startedAt, completedAt}]}'
+{"conclusion":"success","desplegar":[{"completedAt":"2026-12-13T01:55:23Z","conclusion":"success","name":"Desplegar en produccion","startedAt":"2026-12-13T01:50:13Z"}],"event":"push","headBranch":"main","headSha":"43471aa43220228bbf75cdbde71b449e11d5fba0"}
+$ gh api repos/Juandelsur/finlogix-devsecops/actions/runs/49052692108/approvals --jq '[.[] | {state, comment, usuario: .user.login, environments: [.environments[].name]}]'
+[{"comment":"Aprobado tras verificar los gates en verde (Gitleaks, Checkov y Trivy). Aplica la corrección de la desviación D de la Prueba 3 (SC-8(1)): cabecera HSTS en el listener HTTPS del ALB para cubrir todas las rutas, incluidas las del backend.","environments":["produccion"],"state":"approved","usuario":"Juandelsur"}]
