@@ -12,3 +12,13 @@ $ gh api repos/Juandelsur/finlogix-devsecops/environments/produccion
 
 # Notas
 # - two_factor_authentication = null: la API no entregó el dato con los scopes del token usado (admin:public_key, gist, read:org, repo). No demuestra que el 2FA esté activo ni inactivo.
+
+## Tras desmarcar en la web "Allow administrators to bypass configured protection rules" (2026-12-13T01:44:25Z)
+# La salida de environments/produccion más arriba es el estado anterior.
+
+$ gh api repos/Juandelsur/finlogix-devsecops/environments/produccion --jq '{can_admins_bypass, protection_rules}'
+{"can_admins_bypass":false,"protection_rules":[{"id":75812266,"node_id":"GA_kwDOWEgbZM4EhM2q","prevent_self_review":false,"reviewers":[{"reviewer":{"avatar_url":"https://avatars.githubusercontent.com/u/163740868?v=4","events_url":"https://api.github.com/users/Juandelsur/events{/privacy}","followers_url":"https://api.github.com/users/Juandelsur/followers","following_url":"https://api.github.com/users/Juandelsur/following{/other_user}","gists_url":"https://api.github.com/users/Juandelsur/gists{/gist_id}","gravatar_id":"","html_url":"https://github.com/Juandelsur","id":163740868,"login":"Juandelsur","node_id":"U_kgDOCcJ8xA","organizations_url":"https://api.github.com/users/Juandelsur/orgs","received_events_url":"https://api.github.com/users/Juandelsur/received_events","repos_url":"https://api.github.com/users/Juandelsur/repos","site_admin":false,"starred_url":"https://api.github.com/users/Juandelsur/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/Juandelsur/subscriptions","type":"User","url":"https://api.github.com/users/Juandelsur","user_view_type":"public"},"type":"User"}],"type":"required_reviewers"},{"id":75812267,"node_id":"GA_kwDOWEgbZM4EhM2r","type":"branch_policy"}]}
+[exit 0]
+
+$ gh api repos/Juandelsur/finlogix-devsecops/environments/produccion/deployment-branch-policies
+{"total_count":1,"branch_policies":[{"id":70118090,"node_id":"MDE2OkdhdGVCcmFuY2hQb2xpY3k3MDExODA5MA==","name":"main","type":"branch"}]}[exit 0]
